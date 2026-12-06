@@ -1,0 +1,83 @@
+b8286b  I7 = I7 + -18 (sc3)
+b8286e  R2 = M2
+b82870  DM(pre I6,-8) = R2
+b82872  R2 = M3
+b82874  DM(pre I6,-7) = R2
+b82876  R2 = I2
+b82878  DM(pre I6,-6) = R2
+b8287a  R2 = I3
+b8287c  DM(pre I6,-5) = R2
+b8287e  I4 = R4
+b82880  R2 = I5
+b82882  DM(pre I6,-18) = R3
+b82884  DM(pre I6,-17) = R5
+b82886  DM(pre I6,-16) = R6
+b82888  DM(pre I6,-13) = R10
+b8288a  DM(pre I6,-10) = R14
+b8288c  DM(pre I6,-9) = R15
+b8288e  DM(pre I6,-4) = R2
+b82890  DM(pre I6,-15) = R7
+b82892  DM(pre I6,-14) = R9
+b82894  DM(pre I6,-12) = R11
+b82896  DM(pre I6,-11) = R13
+b82898  R1 = DM(pre I6,M6)
+b8289a  R3 = 0x1f (4.34403e-44)
+b8289c  I3 = R8 ; LEFTZ r14,r1,r0
+b8289f  R10 = 0x3ef646f1 (0.48101)
+b828a2  R15 = 0xbc427e95 (-0.011871)
+b828a5  R0 = 0x3d07ef17 (0.033187)
+b828a8  R2 = 0xbdc9a911 (-0.098467)
+b828ab  I5 = R12 ; FIXBY r14,r10,r3
+b828ae  FIXBY r15,r15,r3 ; R13 = DM(pre I4,22)
+b828b1  FIXBY r5,r0,r3 ; R7 = DM(pre I4,23)
+b828b4  FIXBY r6,r2,r3 ; R11 = DM(pre I4,27)
+b828b7  I2 = I4 + 72
+b828ba  R9 = DM(pre I4,24)
+b828bc  R4 = DM(pre I4,28)
+b828be  R8 = DM(pre I4,29)
+b828c0  R10 = DM(pre I4,26)
+b828c2  R12 = DM(pre I4,16)
+b828c4  DM(pre I6,-3) = R14
+b828c6  DM(pre I6,-2) = R15
+b828c8  IF SV: JUMP 0xb82913 (DB)
+b828cb  R0 = DM(pre I4,17)
+b828cd  R2 = DM(pre I4,25)
+b828cf  M2 = 0x2 (2.8026e-45)
+b828d1  DO 0xb8290f UNTIL  (a=1 b=1)
+b828d4  R3 = R4 ; PASS r4,r11,r0
+b828d7  PASS r1,r9,r0 ; R14 = DM(I3,M2) LW
+b828da  R11 = DM(pre I6,-2)
+b828dc  R9 = R7 ; MUL r0,r11,r14 mod=14
+b828df  R7 = R13 ; MUL r0,r5,r13 mod=14
+b828e2  MUL r0,r6,r9 mod=14 ; R13 = DM(pre I6,-3)
+b828e5  M4 = R12 ; MUL r0,r13,r1 mod=14
+b828e8  R13 = 0x7fffffff (nan)
+b828eb  MUL r0,r13,r2 mod=14 ; R2 = DM(pre I6,-3)
+b828ee  M3 = R0 ; MUL r0,r2,r10 mod=14
+b828f1  R2 = R1 ; INC r11,r12,r0
+b828f4  MUL r0,r6,r4 mod=14 ; R13 = DM(pre I2,M4)
+b828f7  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r12,r11,r0 imm=128
+b828fa  R11 = R10 ; MUL r0,r5,r3 mod=14
+b828fd  INC r0,r0,r0 ; R10 = DM(pre I6,-2)
+b82900  MUL r0,r10,r8 mod=14 ; DM(pre I2,M3) = R15
+b82903  MRSAT r10,r0,r0 mod=14
+b82906  R15 = 0xfffffff0 (nan)
+b82909  R13 = R14 ; ADD r8,r10,r13
+b8290c  R8 = R3 ; FLOATBY r15,r8,r15
+b8290f  FEXT r0,r0,r0 imm=128 ; DM(I5,M6) = R15
+b82912  PASS r13,r14,r0
+b82913  I12 = DM(pre I6,M7)
+b82915  DM(pre I4,16) = R12
+b82917  DM(pre I4,17) = R0
+b82919  DM(pre I4,22) = R13
+b8291b  DM(pre I4,23) = R7
+b8291d  DM(pre I4,24) = R9
+b8291f  DM(pre I4,25) = R2
+b82921  DM(pre I4,26) = R10
+b82923  DM(pre I4,27) = R11
+b82925  DM(pre I4,28) = R4
+b82927  DM(pre I4,29) = R8
+b82929  M2 = DM(pre I6,-8)
+b8292b  M3 = DM(pre I6,-7)
+b8292d  I2 = DM(pre I6,-6)
+b8292f  I3 = DM(pre I6,-5)

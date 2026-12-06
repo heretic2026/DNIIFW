@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitone II Preset Rename</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#6b6b70;--line:#e2e2e6;--acc:#c4501b;--card:#f6f6f8;--ok:#1d7a46;--warn:#a86a00;--err:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#ececf0;--mut:#9a9aa2;--line:#2c2c31;--acc:#ff8a4c;--card:#202024;--ok:#5fcf90;--warn:#e0a43a;--err:#ff7a6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:var(--mut);margin:0 0 20px}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:36px 16px;text-align:center;color:var(--mut);cursor:pointer;background:var(--card)}
+#drop.over{border-color:var(--acc);color:var(--fg)}
+#drop b{color:var(--fg)}
+h2{font-size:17px;margin:32px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.sum{color:var(--mut);margin:6px 0}
+.sum b{color:var(--fg)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.err{color:var(--err)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 24px;margin:8px 0;font-size:14px;align-items:center}
+.opts label{cursor:pointer;white-space:nowrap}
+input[type=text],input[type=number]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=text]{width:3.2em;text-align:center;text-transform:uppercase;font-weight:600}
+input[type=number]{width:4.5em}
+button.act{padding:9px 16px;font:inherit;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;cursor:pointer;font-weight:600}
+button.act:disabled{opacity:.45;cursor:default}
+button.sec{padding:9px 16px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+details.card summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"▸";color:var(--mut)}
+details.card[open] summary::before{content:"▾"}
+.cat{font-weight:700}
+.tag{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin-top:8px;font:13px/1.45 ui-monospace,monospace}
+td{padding:2px 8px 2px 0;vertical-align:top;border-top:1px solid var(--line)}
+td.o{color:var(--mut)}
+td.n{font-weight:600}
+td.n.same{font-weight:400;color:var(--mut)}
+td.f{color:var(--mut);font-size:12px;word-break:break-all}
+.arr{color:var(--mut)}
+.bk{font-weight:400;font-size:.85em;color:var(--mut);opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<h1>Digitone II Preset Rename</h1>
+<p class="sub">ZIP mit <code>.dn2pst</code>-Presets hier ablegen (oder die Dateien selbst). Alles läuft lokal im Browser, nichts wird hochgeladen. Schema: <code>CAT</code> + Soundpack-Buchstabe + <code>_</code> + Kategorie + zweistellige Nummer.</p>
+<div id="drop"><b>ZIP oder .dn2pst-Dateien hier ablegen</b><br>oder klicken zum Auswählen</div>
+<input id="file" type="file" multiple accept=".zip,.dn2pst" hidden>
+<div id="out"></div>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const drop=$("#drop"),inp=$("#file"),out=$("#out");
+drop.onclick=()=>inp.click();
+inp.onchange=()=>handle([...inp.files]);
+["dragenter","dragover"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",ev=>handle([...ev.dataTransfer.files]));
+
+const u32=(b,o)=>((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;
+const le16=(b,o)=>b[o]|(b[o+1]<<8);
+const le32=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- ZIP read / write ---------- */
+async function inflateRaw(u8){
+  const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function deflateRaw(u8){
+  const s=new Blob([u8]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+function zipEntries(buf){
+  let e=-1;
+  for(let i=buf.length-22;i>=Math.max(0,buf.length-65558);i--){ if(le32(buf,i)===0x06054b50){e=i;break} }
+  if(e<0) throw new Error("keine ZIP-Datei");
+  const n=le16(buf,e+10); let p=le32(buf,e+16); const res=[];
+  for(let k=0;k<n;k++){
+    if(le32(buf,p)!==0x02014b50) throw new Error("ZIP-Verzeichnis beschädigt");
+    const method=le16(buf,p+10),tm=le16(buf,p+12),dt=le16(buf,p+14),csize=le32(buf,p+20),nl=le16(buf,p+28),el=le16(buf,p+30),cl=le16(buf,p+32),lo=le32(buf,p+42);
+    const name=new TextDecoder().decode(buf.subarray(p+46,p+46+nl));
+    res.push({name,method,tm,dt,data:async()=>{
+      const ln=le16(buf,lo+26),le=le16(buf,lo+28),s=lo+30+ln+le;
+      const raw=buf.subarray(s,s+csize);
+      if(method===0) return raw;
+      if(method===8) return inflateRaw(raw);
+      throw new Error("Kompression "+method+" nicht unterstützt");
+    }});
+    p+=46+nl+el+cl;
+  }
+  return res;
+}
+let CT=null;
+function crcStd(d){                                  /* ZIP CRC-32 */
+  if(!CT){CT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}}
+  let c=0xffffffff;for(let i=0;i<d.length;i++)c=CT[(c^d[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;
+}
+function crcElk(d){                                  /* Elektron payload CRC: register starts at 0 (zlib.crc32(x, 0xffffffff)) */
+  crcStd(new Uint8Array(0));
+  let c=0;for(let i=0;i<d.length;i++)c=CT[(c^d[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;
+}
+function w16(a,v){a.push(v&255,(v>>8)&255)}
+function w32(a,v){a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255)}
+const cat=(...parts)=>{const n=parts.reduce((s,p)=>s+p.length,0),o=new Uint8Array(n);let i=0;for(const p of parts){o.set(p,i);i+=p.length}return o};
+/* files: [{name,data:Uint8Array,method,tm,dt}] -> Uint8Array ZIP */
+async function zipWrite(files){
+  const parts=[],cd=[];let off=0;
+  for(const f of files){
+    const nm=new TextEncoder().encode(f.name),crc=crcStd(f.data);
+    const comp=f.method===8?await deflateRaw(f.data):f.data,method=f.method===8?8:0;
+    const h=[];w32(h,0x04034b50);w16(h,20);w16(h,0);w16(h,method);w16(h,f.tm||0);w16(h,f.dt||0x21);w32(h,crc);w32(h,comp.length);w32(h,f.data.length);w16(h,nm.length);w16(h,0);
+    parts.push(Uint8Array.from(h),nm,comp);
+    const c=[];w32(c,0x02014b50);w16(c,20);w16(c,20);w16(c,0);w16(c,method);w16(c,f.tm||0);w16(c,f.dt||0x21);w32(c,crc);w32(c,comp.length);w32(c,f.data.length);w16(c,nm.length);w16(c,0);w16(c,0);w16(c,0);w16(c,0);w32(c,0);w32(c,off);
+    cd.push(Uint8Array.from(c),nm);
+    off+=h.length+nm.length+comp.length;
+  }
+  const cdb=cat(...cd),e=[];w32(e,0x06054b50);w16(e,0);w16(e,0);w16(e,files.length);w16(e,files.length);w32(e,cdb.length);w32(e,off);w16(e,0);
+  return cat(...parts,cdb,Uint8Array.from(e));
+}
+
+/* ---------- LZ4 ---------- */
+function lz4(src){
+  const out=[];let i=0;
+  while(i<src.length){
+    const t=src[i++];let l=t>>4;
+    if(l===15){let b;do{b=src[i++];l+=b}while(b===255)}
+    for(let k=0;k<l;k++) out.push(src[i++]);
+    if(i>=src.length) break;
+    const off=src[i]|(src[i+1]<<8);i+=2;
+    let m=t&15;
+    if(m===15){let b;do{b=src[i++];m+=b}while(b===255)}
+    m+=4;
+    for(let k=0;k<m;k++) out.push(out[out.length-off]);
+  }
+  return Uint8Array.from(out);
+}
+function lz4Literal(d){
+  const t=[],n=d.length;
+  if(n<15) t.push(n<<4); else{t.push(0xF0);let r=n-15;while(r>=255){t.push(255);r-=255}t.push(r)}
+  return cat(Uint8Array.from(t),d);
+}
+/* overwrite image bytes [pos,pos+len) inside the compressed block when they sit in one literal run */
+function lz4Patch(block,pos,nw){
+  let i=0,o=0;const n=block.length;
+  while(i<n){
+    const t=block[i++];let lit=t>>4;
+    if(lit===15){let b;do{b=block[i++];lit+=b}while(b===255)}
+    if(o<=pos&&pos+nw.length<=o+lit){const r=Uint8Array.from(block);r.set(nw,i+(pos-o));return r}
+    i+=lit;o+=lit;
+    if(i>=n) break;
+    i+=2;let ml=t&15;
+    if(ml===15){let b;do{b=block[i++];ml+=b}while(b===255)}
+    o+=ml+4;
+  }
+  return null;
+}
+
+/* ---------- preset ---------- */
+const NAME_AT=5+12,NAME_LEN=16;
+function parsePayload(p){
+  if(p[0]!==0xac||p[1]!==0x11||p[2]!==0xd3||p[3]!==0x03) throw new Error("kein Digitone-II-Preset");
+  const n=u32(p,0x1f);
+  const img=lz4(p.subarray(0x23,0x23+n));
+  if(u32(img,5)!==0xBEEFBACE) throw new Error("Preset-Objekt nicht erkannt");
+  if(crcElk(p.subarray(0x1f,p.length-12))!==u32(p,p.length-12)) throw new Error("CRC stimmt nicht");
+  let name="";for(let i=NAME_AT;i<NAME_AT+NAME_LEN&&img[i];i++) name+=String.fromCharCode(img[i]);
+  return {img,name};
+}
+async function loadPreset(bytes,fname){
+  const inner=zipEntries(bytes);
+  const man=inner.find(x=>/manifest\.json$/i.test(x.name));
+  if(!man) throw new Error("manifest.json fehlt");
+  const mj=JSON.parse(new TextDecoder().decode(await man.data()));
+  const pe=inner.find(x=>x.name===mj.Payload)||inner.find(x=>x!==man&&!x.name.endsWith("/"));
+  const pay=await pe.data();
+  const r=parsePayload(pay);
+  return {file:fname,bytes,name:r.name,img:r.img,pay,man:mj,mi:man,pi:pe};
+}
+async function readPresets(files,log){
+  const pres=[];
+  async function fromZip(buf,label){
+    for(const ent of zipEntries(buf)){
+      if(ent.name.includes("__MACOSX")||ent.name.split("/").pop().startsWith("._")||ent.name.endsWith("/")) continue;
+      const base=ent.name.split("/").pop();
+      if(/\.dn2pst$/i.test(base)){
+        try{pres.push(await loadPreset(await ent.data(),base))}catch(e){log.push(base+": "+e.message)}
+      }else if(/\.zip$/i.test(base)){
+        try{await fromZip(await ent.data(),base)}catch(e){log.push(base+": "+e.message)}
+      }
+    }
+  }
+  for(const f of files){
+    const buf=new Uint8Array(await f.arrayBuffer());
+    try{
+      if(/\.dn2pst$/i.test(f.name)) pres.push(await loadPreset(buf,f.name));
+      else await fromZip(buf,f.name);
+    }catch(e){log.push(f.name+": "+e.message)}
+  }
+  return pres;
+}
+/* new .dn2pst bytes with the name replaced in the sound object, the payload name and the manifest */
+async function rebuild(p,newName){
+  const nb=new Uint8Array(NAME_LEN);nb.set(new TextEncoder().encode(newName).subarray(0,NAME_LEN));
+  const n=u32(p.pay,0x1f),blk=p.pay.subarray(0x23,0x23+n);
+  const img2=Uint8Array.from(p.img);img2.set(nb,NAME_AT);
+  let nblk=lz4Patch(blk,NAME_AT,nb);
+  if(!nblk||lz4(nblk).join()!==img2.join()) nblk=lz4Literal(img2);
+  const sz=[];w32(sz,0);const szb=Uint8Array.from([nblk.length>>>24,(nblk.length>>>16)&255,(nblk.length>>>8)&255,nblk.length&255]);
+  const body=cat(szb,nblk,new Uint8Array(4));
+  const crc=crcElk(body),head=p.pay.subarray(0,0x1f);
+  const total=head.length+body.length+12,len=total-43;
+  const be=v=>Uint8Array.from([v>>>24,(v>>>16)&255,(v>>>8)&255,v&255]);
+  const pay2=cat(head,body,be(crc),be(len),Uint8Array.from([0xaa,0xa1,0xda,0xaa]));
+  const pname=newName.slice(0,15);
+  const m2=Object.assign({},p.man,{Payload:pname});
+  const zip=await zipWrite([
+    {name:"manifest.json",data:new TextEncoder().encode(JSON.stringify(m2,null,2)),method:p.mi.method,tm:p.mi.tm,dt:p.mi.dt},
+    {name:pname,data:pay2,method:p.pi.method,tm:p.pi.tm,dt:p.pi.dt}]);
+  return zip;
+}
+
+/* ---------- naming ---------- */
+const PAT=/^CAT([A-Za-z])_(.*?)(\d*)$/;
+function plan(items,pack,maxcat,takeAll){
+  const warn=[],groups=new Map();
+  items.forEach((it,k)=>{
+    it.order=k;it.nw=null;it.why="";it.letter=it.cat=null;
+    let m=PAT.exec(it.name),letter,cat,num;
+    if(m){letter=m[1];cat=m[2];num=m[3]}
+    else if(takeAll){
+      const m2=/^(?:CAT[A-Za-z]_)?(.*?)(\d*)$/.exec(it.name);
+      letter=/^CAT[A-Za-z]/.test(it.name)?it.name[3]:"";cat=m2[1];num=m2[2];
+    }
+    if(!cat){it.why="Name passt nicht zum Schema";return}
+    letter=(pack||letter||"X").toUpperCase();cat=cat.toUpperCase();
+    if(cat.length>maxcat){warn.push(`${it.name}: Kategorie „${cat}“ auf ${maxcat} Zeichen gekürzt → „${cat.slice(0,maxcat)}“`);cat=cat.slice(0,maxcat)}
+    it.letter=letter;it.cat=cat;it.num=num?parseInt(num,10):null;
+    if(!groups.has(cat)) groups.set(cat,[]);groups.get(cat).push(it);
+  });
+  for(const [cat,g] of groups){
+    g.sort((a,b)=>((a.num===null)-(b.num===null))||((a.num||0)-(b.num||0))||(a.order-b.order));
+    const w=g.length<=99?2:String(g.length).length;
+    if(w>2) warn.push(`Kategorie ${cat} hat ${g.length} Presets: dreistellige Nummern`);
+    g.forEach((it,i)=>{it.nw=`CAT${it.letter}_${cat}${String(i+1).padStart(w,"0")}`});
+  }
+  /* file names in the output (unique, also for duplicates and unchanged presets) */
+  const used=new Set();
+  for(const it of items){
+    let base=it.nw?it.nw.slice(0,15):it.file.replace(/\.dn2pst$/i,""),fn=base,k=2;
+    while(used.has(fn.toLowerCase())) fn=`${base} (${k++})`;
+    used.add(fn.toLowerCase());it.out=fn+".dn2pst";
+  }
+  return {warn,groups};
+}
+
+/* ---------- UI ---------- */
+let PRES=[],LOG=[],PACK="",MAXCAT=8,ALL=false,ONLYCH=false,PLAN=null;
+async function handle(files){
+  if(!files.length) return;
+  out.innerHTML='<p class="sum">Lese Presets …</p>';
+  LOG=[];PRES=await readPresets(files,LOG);
+  if(!PRES.length){out.innerHTML='<p class="err">Keine Presets gefunden.'+(LOG.length?"<br>"+LOG.map(esc).join("<br>"):"")+"</p>";return}
+  skeleton();refresh();
+}
+function skeleton(){
+  out.innerHTML=`<h2>Einstellungen</h2>
+  <div class="opts">
+   <label>Soundpack-Buchstabe <input type="text" id="pack" maxlength="1" placeholder="–"></label>
+   <label>Kategorie höchstens <input type="number" id="maxcat" min="1" max="8" value="${MAXCAT}"> Zeichen</label>
+   <label><input type="checkbox" id="all"> auch Namen ohne <code>CAT?_</code> umbenennen</label>
+   <label><input type="checkbox" id="onlych"> nur Änderungen zeigen</label>
+  </div>
+  <p class="sum" id="hint">Ohne Buchstabe behält jedes Preset seinen bisherigen Soundpack-Buchstaben.</p>
+  <div id="ov"></div>
+  <div class="bar"><button class="act" id="dl" disabled>ZIP herunterladen</button><button class="sec" id="cp">Zuordnung kopieren</button><span class="sum" id="msg"></span></div>
+  <div id="view"></div>`;
+  $("#pack").oninput=e=>{const v=e.target.value.replace(/[^A-Za-z]/g,"");e.target.value=v.toUpperCase();PACK=v;refresh()};
+  $("#maxcat").oninput=e=>{const v=Math.max(1,Math.min(8,parseInt(e.target.value)||8));MAXCAT=v;refresh()};
+  $("#all").onchange=e=>{ALL=e.target.checked;refresh()};
+  $("#onlych").onchange=e=>{ONLYCH=e.target.checked;view()};
+  $("#dl").onclick=download;$("#cp").onclick=copyMap;
+}
+function refresh(){
+  PLAN=plan(PRES,PACK,MAXCAT,ALL);
+  const ren=PRES.filter(p=>p.nw&&p.nw!==p.name).length,same=PRES.filter(p=>p.nw&&p.nw===p.name).length,un=PRES.filter(p=>!p.nw).length;
+  $("#ov").innerHTML=`<p class="sum"><b>${PRES.length}</b> Presets gelesen, <b>${PRES.length}</b> werden geschrieben (Anzahl bleibt gleich). <b>${ren}</b> bekommen einen neuen Namen, <b>${same}</b> behalten ihren Namen, <b>${un}</b> bleiben unverändert (Name passt nicht zum Schema).</p>`+
+   (PLAN.warn.length?`<p class="warn sum">Hinweise:<br>${PLAN.warn.map(esc).join("<br>")}</p>`:"")+
+   (LOG.length?`<p class="err sum">Übersprungen (nicht lesbar):<br>${LOG.map(esc).join("<br>")}</p>`:"");
+  $("#dl").disabled=false;
+  view();
+}
+function row(p){
+  const ch=p.nw&&p.nw!==p.name;
+  return `<tr><td class="o">${esc(p.name)}</td><td class="arr">→</td><td class="n${ch?"":" same"}">${p.nw?esc(p.nw):'<span class="warn">unverändert</span>'}</td><td class="f">${esc(p.file)}</td></tr>`;
+}
+function view(){
+  const v=$("#view"),cats=[...PLAN.groups.entries()].sort((a,b)=>a[0]<b[0]?-1:1);
+  const un=PRES.filter(p=>!p.nw);
+  let h="";
+  if(un.length) h+=`<details class="card" open><summary><span class="cat warn">Nicht erkannt</span><span class="tag">${un.length} Preset${un.length===1?"":"s"}, werden unverändert übernommen</span></summary><table>${un.map(row).join("")}</table></details>`;
+  for(const [cat,g] of cats){
+    const rows=ONLYCH?g.filter(p=>p.nw!==p.name):g;
+    if(ONLYCH&&!rows.length) continue;
+    h+=`<details class="card"><summary><span class="cat">${esc(cat)}</span><span class="tag">${g.length} Preset${g.length===1?"":"s"}, ${g[0].nw} … ${g[g.length-1].nw}</span></summary><table>${rows.map(row).join("")}</table></details>`;
+  }
+  v.innerHTML=h||'<p class="sum">Nichts zu ändern.</p>';
+}
+function mapText(){return PRES.map(p=>`${p.file}\t${p.name}\t${p.nw||"(unverändert)"}\t${p.out}`).join("\n")}
+async function copyMap(){
+  const m=$("#msg");
+  try{await navigator.clipboard.writeText(mapText());m.textContent="Liste kopiert."}catch(e){m.textContent="Kopieren wurde vom Browser verweigert."}
+}
+async function download(){
+  const m=$("#msg"),b=$("#dl");b.disabled=true;m.textContent="Schreibe Presets …";
+  try{
+    const files=[];
+    for(const p of PRES){
+      const data=p.nw?await rebuild(p,p.nw):p.bytes;
+      files.push({name:p.out,data,method:8});
+    }
+    if(new Set(files.map(f=>f.name.toLowerCase())).size!==PRES.length||files.length!==PRES.length) throw new Error("Anzahl stimmt nicht – abgebrochen");
+    /* check what was written: names read back, everything else identical */
+    for(let k=0;k<PRES.length;k++){
+      const p=PRES[k];if(!p.nw) continue;
+      const q=await loadPreset(files[k].data,files[k].name);
+      if(q.name!==p.nw||q.man.Payload!==p.nw.slice(0,15)) throw new Error("Prüfung fehlgeschlagen: "+p.nw);
+      for(let i=0;i<p.img.length;i++) if((i<NAME_AT||i>=NAME_AT+NAME_LEN)&&p.img[i]!==q.img[i]) throw new Error("Prüfung fehlgeschlagen (Inhalt): "+p.nw);
+    }
+    files.push({name:"rename_map.txt",data:new TextEncoder().encode(mapText()+"\n"),method:8});
+    const zip=await zipWrite(files);
+    const fname="presets_"+(PACK||"umbenannt")+".zip";
+    const dls=await claude.use("downloads").catch(()=>null);
+    if(!dls){m.innerHTML='<span class="err">Download ist in dieser Ansicht nicht verfügbar.</span>';b.disabled=false;return}
+    try{await dls.save({filename:fname,data:new Blob([zip],{type:"application/zip"})})}
+    catch(e1){ if(e1&&/declin|cancel|abort/i.test(String(e1.message||e1.code))) throw e1; await dls.save({filename:fname,data:zip}) }
+    m.innerHTML=`<span class="ok">${PRES.length} Presets geprüft und gespeichert (${esc(fname)}).</span>`;
+  }catch(e){m.innerHTML='<span class="err">'+esc(e.message||e)+"</span>"}
+  b.disabled=false;
+}
+</script>
+</body>
+</html>

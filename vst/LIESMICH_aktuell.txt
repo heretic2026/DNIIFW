@@ -1,0 +1,130 @@
+Digitone II Testbank - VST3 (privat, Elektron-Daten nicht weitergeben)
+=====================================================================
+
+Voraussetzungen (einmalig)
+  - Visual Studio 2022 Build Tools, Workload "Desktopentwicklung mit C++"
+  - CMake (winget install Kitware.CMake) und Git (winget install Git.Git)
+
+Bauen (PowerShell, in diesem Ordner)
+  cmake -S plugin -B build
+  cmake --build build --config Release --parallel
+
+  oder kurz:   .\build.ps1          (mit  .\build.ps1 -Install  wird das Plugin zusaetzlich nach
+                                     C:\Program Files\Common Files\VST3 kopiert - dazu PowerShell als Administrator)
+
+  Das Ergebnis liegt unter
+  build\DigitoneIITestBench_artefacts\Release\VST3\Digitone II Testbank.vst3
+
+  Der erste Lauf laedt JUCE per Git (einige Minuten); die grosse Klangdatei (dn2.c, 5 MB) braucht beim
+  Uebersetzen mit MSVC einige Minuten. Falls MSVC an den C-Dateien scheitert, ersatzweise mit Clang:
+  cmake -S plugin -B build -T ClangCL   (Komponente "C++-Clang-Tools fuer Windows" im Installer ankreuzen)
+
+In Reaper
+  Optionen > Einstellungen > Plug-ins > VST: Pfad zum Ordner hinzufuegen, der "Digitone II Testbank.vst3"
+  enthaelt (oder die Datei nach C:\Program Files\Common Files\VST3 legen), "Neu durchsuchen".
+  Als Instrument auf einer Spur einfuegen ("VST3i: Digitone II Testbank").
+
+Bedienung
+  - Oben: Maschine (FM TONE / WAVETONE / FM DRUM / SWARMER), Preset-Liste, "Importieren": .dn2pst oder .zip
+    (auch mit vielen Presets) waehlen; das erste neue Preset wird sofort geladen.
+  - Reiter = Parametergruppen (FM Tone, FM Drum, WaveTone, Swarmer, Filter, Amp, FX, LFO 1-3, Track, Key Tracking,
+    Velocity Mod, Global). Alle 172 Parameter sind in Reaper automatisierbar (Namen wie am Geraet; Maschine nicht).
+  - Doppelklick auf einen Regler = Standardwert.
+  - Zustand (alle Parameter + die vier Maschinen-Datensaetze) wird im Reaper-Projekt gespeichert.
+  - Host-Tempo wird fuer die LFO-Synchronisation uebernommen. Stimmenzahl 1-16 unter "Global".
+
+Stand: Klang bit-identisch zur Testbank-Seite (51 Presets geprueft). Oberflaeche in drei Schichten:
+  1 Klangkern + Parametermodell (core/), 2 portabler UI-Kern (core/ui/: 128x64-1-Bit-Framebuffer, Firmware-Schriften und
+  -Symbole, Seitenaufbau wie am Geraet; ohne JUCE, spaeter fuer Maschine MK3 / Move), 3 Host (JUCE-Editor).
+  Reiter "Display": Klick auf eine Zelle waehlt sie (Name+Wert oben rechts), Mausrad oder Ziehen nach oben/unten dreht
+  (Umschalt = fein), Doppelklick = Standardwert, < > blaettern die Seiten. Aenderungen laufen ueber die Host-Parameter
+  (Automation/Undo in Reaper funktionieren wie bei den Parameterfeldern).
+
+Display-Layout (v10): Kopfzeile, SYN-Kasten, LEV-Anzeige, Zellabstand (26 px), Schriften und Seitenpunkte sind nach den
+Handbuch-Screenshots (10-fach vergroesserte 128x64-Bilder) pixelgenau gesetzt. ref_ui/ enthaelt die 93 Handbuch-Displays
+als Bitmaps (scr.npy) und Vergleichsskripte. Noch offen: seitenspezifische Gruppengrafiken (Huellkurven ATK/DEC/SUS/REL,
+FREQ/RESO, BASE/WDTH, Algorithmus-Diagramm, WAVE/SPH) und die Zellbelegung mit leeren Feldern.
+
+v11: Display-Grafiken (Huellkurven ATK/DEC/SUS/REL,
+Filter-Grafiken je Filtertyp, BASE/WDTH, LFO-Wellenform, AHD). 3000/3000 Pruefvektoren bit-genau. Filter, Amp, MOD, FX gelten
+fuer alle Maschinen (eine Seitendefinition). Noch offen: Notch-Grafik, Algorithmus-Diagramm und Zellraster der Maschinenseiten,
+zweizeilige DEST-Anzeige, Pan/Sends, leere Felder (gepunktet) - Quelle: Testbank-HTML.
+
+v12: Maschinenseiten nach den Handbuch-Displays: FM Tone (Algorithmus-Diagramm aus der Firmware, 20-px-Raster, Gruppenbeschriftung
+RATIO / RATIO OFFSET / KEY TRACK), FM Drum, WaveTone, Swarmer inkl. Hüllkurven (env/ahd), BASE/WDTH, DET/MIX-Grafik;
+LEV-Balken, gepunktete leere Felder, Notch-Grafik. Hit-Test der Maus richtet sich nach dem Seitenraster.
+Bekannt: FM Drum 4/4 zeigt am Geraet zusaetzlich TRAN und TLEV (im Parametermodell der Testbank nicht vorhanden); Pan und die
+Sends DEL/REV/CHR (Amp/FX-Seite) fehlen ebenfalls im Modell; DEST-Anzeige noch einzeilig.
+
+v13: Keine interpretierte Firmware mehr. Die zehn Gruppengrafiken (ADSR, AHD, ENV, BW, FMM, FLP, FCOMB, LFO, WAV, DETMIX) sind
+nativ in C++ geschrieben (core/ui/gfx.cpp: Linie, Rechteck, Rahmen, punktierte Linie, Bitmap-Blit + je Grafik die Rechenregeln).
+Die ColdFire-VM und das Firmware-Speicherabbild (cfvm.*, cfmem.inc) sind aus Quellen und Plugin entfernt. Uebrig bleiben nur
+Datentabellen (core/ui/gfx_data.inc: kleine Bitmaps fuer Wellenformen/LFO/Hold-Symbol und zwei Kammfilter-Tabellen).
+Pruefung: core/test/gfx_test.cpp vergleicht gegen 3000 aufgezeichnete Referenzbilder, 0 Abweichungen ; alle 60 Display-Seiten der vier Maschinen sind pixelgleich zur Version mit VM.
+Klang weiterhin bit-identisch (Host-Test). Entfallen laut Vorgabe: TRAN, TLEV, PAN und die Sends DEL/REV/CHR.
+
+v14: WaveTone 1/3 zeigt die Wellenform-Symbole (WAV): Primaer-Wavetable (Satz A, 60 Bilder) und Harmonik-Wavetable (Satz B, 128 Bilder),
+je Oszillator eine Zeile. gfx_test: 3000/3000 Referenzbilder ohne Abweichung.
+v15: FM Drum 1/4: bei TABLE = 1 zeigen OP.C und OP.AB das Wellenform-Symbol (Satz A), wie in der Testbank-HTML.
+
+v16: Schicht 3, erste Huelle: neues VST3 "Digitone II Panel" (Ordner build\DigitoneIIPanel_artefacts\Release\VST3\
+Digitone II Panel.vst3). Eigener Name, eigener Plugin-Code (Dn2P) und eigene Klassen-ID - laeuft neben der Testbank, ohne Konflikt.
+In Reaper: "VST3i: Digitone II Panel". Gleicher Klangkern, gleiche Parameter (automatisierbar), gleiches Preset-Import.
+Bedienung wie am Geraet:
+  - Display 128x64, ganzzahlig vergroessert (Fenster frei skalierbar, Seitenverhaeltnis fest).
+  - Encoder A-H rechts (A-D obere Reihe, E-H untere Reihe = Zellen im Display): ziehen oder Mausrad, Shift = fein,
+    Doppelklick = Standardwert. Im Display selbst geht dasselbe direkt auf der Zelle.
+  - Seitentasten SYN, FLTR, AMP, FX, MOD, SETUP mit LED; erneutes Druecken blaettert in der Gruppe
+    (z.B. MOD 1/3 -> 2/3 -> 3/3 -> 1/3). SETUP: Module, Track Setup, Portamento, Key Tracking, Velocity Mod.
+Die Seitentasten-Logik liegt im portablen UI-Kern (core/ui/ui.*: pressPageKey), damit MK3/Move sie spaeter mitnutzen.
+build.ps1 baut beide Plugins, -Install kopiert beide. Test: plugin/tests/panel_test.cpp (Seitentasten, Encoder -> Host-Parameter,
+Standardwert, Maschinenwechsel, Bilder).
+
+v17: Panel ohne Bildschirmtastatur. Display im Look der Handbuch-Abbildungen (weisse, durchgehende Punkte auf Schwarz, kein Raster).
+Direkt in die Grafiken klicken wie in der Testbank-HTML: die waagerechte Position in einer Grafik waehlt den Parameter
+(Huellkurve: ATK/DEC/SUS/REL, BW: BASE/WDTH, LFO usw.), senkrecht ziehen aendert ihn stufenlos (Shift = fein),
+Klick ohne Bewegung schaltet kleine Auswahlparameter (2-5 Stufen) weiter, Doppelklick = Standardwert.
+Kurzbezeichnungen ergaenzt: TYPE (Filter), PLAY, PRIO, VEL (Track Setup) - vorher stand der lange Name in der Zelle.
+
+v18 (Panel):
+  - BR hat jetzt wie in der HTML 128 Stufen (OFF, 16.0, 15.5 ... 1.00); vorher endete der Parameter bei 11.6.
+  - Encoder zaehlen vom aktuellen Host-Wert aus weiter: schnelles Drehen verliert keine Schritte mehr.
+  - Drehknopf-Symbole wie in der HTML fuer PORT, PTIM, AMOUNT (Portamento) und DPT1-4 (Key Tracking / Velocity Mod).
+  - Seitenpunkte rechts sind klickbar und springen direkt zur Seite. Die Punkte gelten je Seitentaste,
+    daher hat auch SETUP jetzt Punkte (Module, Track Setup, Portamento, Key Tracking, Velocity Mod).
+  - Klick auf die Titelleiste: naechste Seite ueber alle Gruppen (SYN 1.., FLTR 1/2, AMP, FX, MOD 1-3, SETUP ...),
+    Shift-Klick oder Rechtsklick: vorige Seite.
+  - Extras: FM Drum 3/4 unten links TABLE (Prim./Harm.), Swarmer: PD auf der ersten SETUP-Seite (Module).
+
+v19: Klangkorrektur FM DRUM, Pitch-Sweep (STIM/SDEP). Abgleich mit Hardware-Aufnahme 909BD3 (A041):
+  Der Sweep fiel im Plugin um den Faktor 48000/44100 zu schnell ab (Sweep-Zeitkonstante 1174 statt 1290 Samples,
+  der Koerper wurde dadurch zu frueh tief). Korrigiert in der Kette (dn2v.wasm, eine Konstante im Sweep-Koeffizienten;
+  core/gen/dn2.c daraus neu mit wasm2c erzeugt). Nulldurchgaenge jetzt Hardware 187/408/664/964/1323/1758/2291/2944,
+  Plugin 189/411/667/969/1330/1768/2306/2966. Presets ohne Sweep bleiben bit-identisch (A039 geprueft).
+
+
+v20: Klangkorrektur Filtermaschine EQ (Anschlag). Der EQ fuehrte seine Neu-Initialisierung nach dem Anschlag erst im
+  zweiten 32er-Block aus: der erste Block lief mit altem Filterzustand, bei Sample 32 sprang das Signal.
+  Jetzt wird im selben Block initialisiert (dn2w.wasm = dn2u + Sweep-Korrektur v19 + diese Korrektur; core/gen/dn2.c neu erzeugt).
+  909BD3 gegen Hardware: Fehler Sample 32-100 von 0,42 auf 0,08. Betroffen nur Presets mit Filtermaschine EQ; alle anderen
+  bit-identisch (A039 geprueft, Regression ueber alle 57 Presets). Testbank-HTML mit beiden Korrekturen:
+  digitone_fm_tone_drum_fix2.html. Offen: die ersten 32 Samples (0,7 ms): Einschwingen des EQ etwas tiefer als am Geraet.
+
+v21: Test-Schalter "Test: Sweep im ersten Block" (beide VST3: Testbank und Panel). Standard AUS = Klang bit-identisch zu v20
+  (60 Presets geprueft). Der Schalter ist ein normaler Host-Parameter (nicht automatisierbar), im Panel nur in der
+  Parameterliste des Hosts sichtbar, nicht auf dem Display.
+  AN: der Pitch-Sweep wirkt im ersten 32er-Block mit 16 % seiner Staerke. Messung (A041, Filter Multimode offen, OVER 0):
+  die ersten Nulldurchgaenge am Geraet kommen 4-5 Samples frueher als im Plugin; mit 16 % stimmen die ersten 12
+  Nulldurchgaenge auf +-1 Sample, Fehler der ersten 100 Samples 0,108 -> 0,042.
+  Der Wert ist EMPIRISCH (ein Preset); der Firmware-Mechanismus ist noch nicht gefunden. Gedacht zum Ausprobieren mit eigenen Presets.
+  Technik: Feld dn2_start_sweep in w2c_dn2 (core/gen/dn2.h), Block am Anfang von f52 in core/gen/dn2.c, Setter Engine::setStartSweep.
+  Panel-Seitenpunkte (klickbar, auch SETUP) und Titelleisten-Weiterschalten sind seit v18 enthalten und im Panel-Test geprueft.
+
+v22: zwei Fehler aus dem Reaper-Betrieb behoben (Klang unveraendert, Schalter aus = v20, A041 geprueft).
+  1) Parameterliste: JUCE haengt bei VST3 standardmaessig 2080 Dummy-Parameter "MIDI CC 0|0 ... 15|129" an die Liste.
+     Abgeschaltet (JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0, beide Plugins). Noten und Pitchbend laufen unveraendert ueber
+     die normalen MIDI-Ereignisse. Die 172 Parameter + Schalter stehen jetzt mit ihren Namen am Anfang der Liste.
+  2) Knackser/Aussetzer im Live-Playback (im Render nicht): der Audio-Thread liess den GANZEN Block stumm, wenn die Oberflaeche
+     gerade das Modell gesperrt hatte (Bildaufbau 30x pro Sekunde, Klicks, Parameter-Abgleich). Jetzt wartet der Audio-Thread
+     kurz auf die Sperre (Bildaufbau braucht 0,01 ms), und der Parameter-Abgleich meldet seine Werte erst ausserhalb der Sperre an den Host.
+  Ausserdem: Compiler-Warnung C4458 (Parametername sr) behoben.

@@ -1,0 +1,81 @@
+b8028c  I7 = I7 + -6 (sc3)
+b8028f  DM(pre I6,-7) = R7
+b80291  DM(pre I6,-6) = R10
+b80293  DM(pre I6,-5) = R11
+b80295  DM(pre I6,-4) = R13
+b80297  DM(pre I6,-3) = R14
+b80299  DM(pre I6,-2) = R15
+b8029b  R7 = 0x42fe0000 (127)
+b8029e  R0 = M5 ; FMUL r2,r12,r7
+b802a1  R12 = 0x42fe0000 (127)
+b802a4  FMAX r11,r2,r0 ; R2 = DM(pre I6,M6)
+b802a7  R1 = 0x4f000000 (2.14748e+09)
+b802aa  FMUL r11,r2,r7 ; FMIN r2,r11,r12 ; R15 = DM(pre I6,2)
+b802ad  FMUL r10,r15,r7 ; R15 = DM(pre I6,4)
+b802b0  FSUB r14,r2,r1 ; R13 = DM(pre I6,3)
+b802b3  I4 = R4 ; FMUL r15,r15,r7
+b802b6  IF GE: FSUB r2,r14,r1
+b802b9  FMAX r4,r11,r0
+b802bb  TRUNC r14,r2,r0
+b802bd  FMIN r2,r4,r12
+b802bf  R11 = 0x3f800000 (1)
+b802c2  FSUB r4,r2,r1 ; DM(I4,M5) = R14
+b802c5  SHIFTIMM a=0 b=0 c=0 imm=0 ; BTGL r14,r8,r0 imm=0
+b802c8  IF GE: FSUB r2,r4,r1
+b802cb  FMAX r4,r10,r0
+b802cd  TRUNC r2,r2,r0
+b802cf  FMIN r2,r4,r12 ; DM(pre I4,M6) = R2
+b802d2  R4 = DM(pre I6,5)
+b802d4  FSUB r14,r2,r1
+b802d6  I12 = 0x0 (0)
+b802d8  IF GE: FSUB r2,r14,r1
+b802db  FMAX r15,r15,r0
+b802dd  FMAX r14,r13,r0
+b802df  FMIN r0,r15,r12
+b802e1  TRUNC r2,r2,r0
+b802e3  FMIN r12,r14,r11 ; DM(pre I4,2) = R2
+b802e6  FSUB r12,r0,r1 ; DM(pre I4,3) = R12
+b802e9  IF GE: FSUB r0,r12,r1
+b802ec  IF NOT SZ: JUMP 0xb802f7 (DB)
+b802ef  TRUNC r1,r0,r0
+b802f1  DM(pre I4,4) = R1
+b802f3  DM(pre I4,3) = I12
+b802f5  DM(pre I4,4) = R2
+b802f7  I12 = DM(pre I6,M7)
+b802f9  DM(pre I4,5) = R4
+b802fb  DM(pre I4,6) = R8
+b802fd  R7 = DM(pre I6,-7)
+b802ff  R10 = DM(pre I6,-6)
+b80301  R11 = DM(pre I6,-5)
+b80303  R13 = DM(pre I6,-4)
+b80305  R14 = DM(pre I6,-3)
+b80307  JUMP ind(12,14) (DB)
+b80309  R15 = DM(pre I6,-2)
+b8030b  RFRAME a=0 b=0 c=0 imm=0
+b8030c  I4 = R4 ; SUB r12,r12,r12
+b8030f  I7 = I7 + M7 (sc2)
+b80312  DM(I7,M7) = R0
+b80314  DM(I7,M7) = #0x3e99999a (0.3)
+b80317  DM(I7,M7) = #0x3f800000 (1)
+b8031a  DM(I7,M7) = #0x3e99999a (0.3)
+b8031d  I12 = 0x5 (7.00649e-45)
+b8031f  I13 = 0x0 (0)
+b80321  R8 = M6
+b80323  DM(pre I4,8) = M13
+b80325  DM(I7,M7) = R0
+b80327  DM(pre I4,7) = I12
+b80329  DM(pre I4,10) = I13
+b8032b  JUMP 0xb8028c (DB)
+b8032e  DM(I7,M7) = R2
+b8032f  DM(I7,M7) = #0xb80331 (1.68989e-38)
+b80332  I12 = DM(pre I6,M7)
+b80334  JUMP ind(12,14) (DB)
+b80336  RFRAME a=0 b=0 c=0 imm=0
+b80337  NOP a=0 b=0 c=0 imm=0
+b80338  JUMP 0xb8030c (DB)
+b8033b  DM(I7,M7) = R2
+b8033c  DM(I7,M7) = #0xb8033e (1.68989e-38)
+b8033f  I12 = DM(pre I6,M7)
+b80341  JUMP ind(12,14) (DB)
+b80343  RFRAME a=0 b=0 c=0 imm=0
+b80344  NOP a=0 b=0 c=0 imm=0

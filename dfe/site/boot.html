@@ -1,0 +1,301 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boot Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<meta name="description" content="Put your own mark in the Digitone II start-up animation, still or flashing.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tool.css">
+<style>
+  /* The OLED is white on black whatever the page theme: this depicts the
+     instrument's screen, not a page surface. */
+  .screens { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .screen { display: grid; gap: .4rem; }
+  .screen canvas {
+    width: 384px; max-width: 100%; aspect-ratio: 2 / 1; height: auto;
+    image-rendering: pixelated; background: #000;
+    border: 6px solid #1b1c1f; border-radius: 6px;
+  }
+  .screen .cap { font-family: var(--mono); font-size: .74rem; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; }
+  .timeline { font-family: var(--mono); font-size: .82rem; color: var(--ink-soft); margin-top: .8rem; }
+  .help-text { color: var(--ink-soft); max-width: 42rem; }
+  .control input[type="text"] {
+    font: inherit; font-family: var(--mono); font-size: .9rem; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 6px; padding: .35rem .5rem; width: 100%; white-space: pre;
+  }
+  .err { color: #c33; font-family: var(--mono); font-size: .82rem; min-height: 1.2em; }
+  #glyphList { word-break: break-all; }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="index.html">Digitone II Mods</a> / boot screen</p>
+  <h1><span class="glyph" data-glyph="bootscreen" aria-hidden="true"></span>Boot Screen</h1>
+  <p class="lede">
+    Put your own mark in the Digitone&nbsp;II start-up animation. The mark can scatter in the
+    tunnel of the intro, stay still, flash, break into glitching ASCII, or spin in like a 1960s
+    TV transition. Select your firmware file and a picture. Then download a signed image.
+  </p>
+</header>
+
+<div class="note">
+  <p><strong>Make sure that you can go back to stock before you flash a modified file.</strong>
+  The Early Start-up Menu flashes the stock firmware over MIDI. Do this one time with the stock
+  file, <em>before</em> you flash a modified file. Back up your +Drive. No tool here can recover it.</p>
+  <p><strong>Go to 1.11 from 1.10E.</strong> If your unit has OS 1.10D, install the stock OS 1.10E
+  first. Then install OS 1.11, stock or modified. Do not go from 1.10D directly to 1.11.</p>
+</div>
+
+<section class="changes">
+  <h2>Version and changes</h2>
+  <p>This mod is at <strong><!-- dnfw:version bootscreen -->v1.0.0<!-- /dnfw:version --></strong>.
+  What changed in each version, newest first.</p>
+<!-- dnfw:changes bootscreen -->
+<dl class="changes">
+  <dt><span class="version">v1.0.0</span> <time datetime="2026-10-11">2026-10-11</time></dt>
+  <dd><ul><li>First numbered version.</li></ul></dd>
+</dl>
+<!-- /dnfw:changes -->
+</section>
+
+<section class="combines">
+  <h2>Combines with</h2>
+  <p>The table below is the row of this mod in the
+  <a href="index.html#compatibility">compatibility table</a>. <code>dnfw mods matrix</code> generates it.</p>
+  <p>&#10003;: you can combine the two mods in either order. &#10003;*: you can combine them in one order
+  only. &#10007;: you cannot combine them. To see the reason, put the pointer on a cell.</p>
+  <p>Three combinations with this mod passed on an instrument (2026-09-30, 2026-10-02 and
+  2026-10-03). The list is on the <a href="index.html#compatibility">index</a>.</p>
+<!-- dnfw:matrix-row bootscreen -->
+<div class="scroll">
+<table class="matrix">
+  <thead><tr><th></th><th scope="col"><code>arpmodes</code></th><th scope="col"><code>arpplocks</code></th><th scope="col"><code>arpscale</code></th><th scope="col"><code>bootscreen</code></th><th scope="col"><code>degreetranspose</code></th><th scope="col"><code>directjump</code></th><th scope="col"><code>fxmod</code></th><th scope="col"><code>layermidi</code></th><th scope="col"><code>lfo4</code></th><th scope="col"><code>lfolength</code></th><th scope="col"><code>lfowaves</code></th><th scope="col"><code>midiarp</code></th><th scope="col"><code>moddest</code></th><th scope="col"><code>reloadconfirm</code></th><th scope="col"><code>sendloop</code></th><th scope="col"><code>songguard</code></th><th scope="col"><code>transients</code></th><th scope="col"><code>usbprobe</code></th><th scope="col"><code>waverider</code></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Boot screen <code>bootscreen</code></th><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-self">&mdash;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td></tr>
+  </tbody>
+</table>
+</div>
+<!-- /dnfw:matrix-row -->
+  <p><!-- dnfw:combines bootscreen -->This mod combines with Arpeggiator SHUF and RAND, Arpeggiator p-locks, Arp offsets in scale, Degree transpose, Direct jump, LFO modulation of the FX, Layering onto MIDI tracks, A fourth LFO, LFO ONE/HALF fix, New LFO waveforms, Arpeggiator on MIDI tracks, More modulation destinations, Reload confirm, Send loop, Song guard, FM drum transients, USB SysEx probe (diagnostic) and Waverider, a sixth machine. See the compatibility table<!-- /dnfw:combines -->.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-num">1</span><h2>Your mark</h2></div>
+  <p>The screen is 128&nbsp;×&nbsp;64 pixels, one bit each. Any picture is fitted to it and
+  cut to black and white at the threshold you choose. The chimera is ours, drawn for this
+  project.</p>
+
+  <div class="choice" role="radiogroup" aria-label="Mark">
+    <label><input type="radio" name="source" id="srcPreset" value="preset" checked><span>Chimera (ours)</span></label>
+    <label><input type="radio" name="source" id="srcFile" value="file"><span>Your picture</span></label>
+  </div>
+  <input type="file" id="picture" accept="image/*,.pgm" hidden>
+
+  <div class="controls">
+    <div class="control">
+      <label for="threshold">Threshold <span id="thresholdVal"></span></label>
+      <input type="range" id="threshold" min="1" max="254" value="128">
+      <span class="help">Brighter than this lights a pixel</span>
+    </div>
+    <div class="control">
+      <label for="invertMark">Invert</label>
+      <select id="invertMark"><option value="no">No</option><option value="yes">Yes (swap lit and dark)</option></select>
+    </div>
+  </div>
+
+  <div class="screens">
+    <div class="screen"><canvas id="frameA" width="128" height="64"></canvas><span class="cap" id="capA">The mark</span></div>
+    <div class="screen" id="screenB"><canvas id="frameB" width="128" height="64"></canvas><span class="cap" id="capB">Alternates with</span></div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-num">2</span><h2>Animation</h2></div>
+  <div class="choice" role="radiogroup" aria-label="Animation">
+    <label><input type="radio" name="mode" id="modeStatic" value="static"><span>Tunnel, still mark</span></label>
+    <label><input type="radio" name="mode" id="modeFlash" value="flash" checked><span>Tunnel, flashing mark</span></label>
+    <label><input type="radio" name="mode" id="modeAscii" value="ascii"><span>ASCII glitch</span></label>
+    <label><input type="radio" name="mode" id="modeSpin" value="spin"><span>Spin (1966)</span></label>
+  </div>
+  <div class="controls" id="timing">
+    <div class="control">
+      <label for="slow">Flash every</label>
+      <select id="slow"></select>
+      <span class="help">Frames per swap at first</span>
+    </div>
+    <div class="control">
+      <label for="fast">Then every</label>
+      <select id="fast"></select>
+      <span class="help">Frames per swap once it speeds up</span>
+    </div>
+    <div class="control">
+      <label for="rush">Speed up at frame</label>
+      <input type="number" id="rush" min="0" max="1000" value="48">
+      <span class="help">Intro frame number</span>
+    </div>
+    <div class="control">
+      <label for="stop">Hold the mark from frame</label>
+      <input type="number" id="stop" min="0" max="1000" value="72">
+      <span class="help">Stops flashing here</span>
+    </div>
+  </div>
+  <div id="asciiControls" class="hidden">
+    <p class="help-text">The mark breaks into characters in place of the tunnel. First comes noise
+    that tears and slips like lost video sync. Then the cells lock into the picture one by one. Then
+    a small glitch flickers until the Digitone is ready. After the <a href="https://noiseandmatter.github.io/DNX/">DNX</a> start-up screen.</p>
+    <div class="controls">
+      <div class="control">
+        <label for="ramp">Picture characters</label>
+        <input type="text" id="ramp" value=" .:+#" spellcheck="false">
+        <span class="help">Dark to bright. The coverage of a cell selects one</span>
+      </div>
+      <div class="control">
+        <label for="glitchChars">Glitch characters</label>
+        <input type="text" id="glitchChars" value="01/:=+&lt;&gt;[]{}#%*?_|-\" spellcheck="false">
+        <span class="help">What the noise is made of</span>
+      </div>
+      <div class="control">
+        <label for="glitch">Glitch <span id="glitchVal"></span></label>
+        <input type="range" id="glitch" min="0" max="2" step="0.05" value="1">
+        <span class="help">Tearing and scramble while it resolves</span>
+      </div>
+      <div class="control">
+        <label for="idle">Residual glitch <span id="idleVal"></span></label>
+        <input type="range" id="idle" min="0" max="1" step="0.05" value="0.3">
+        <span class="help">Once the picture has resolved</span>
+      </div>
+      <div class="control">
+        <label for="resolve">Resolve over</label>
+        <input type="number" id="resolve" min="1" max="175" value="96">
+        <span class="help">Frames. The intro lasts about 175</span>
+      </div>
+      <div class="control">
+        <label for="seed">Seed</label>
+        <input type="number" id="seed" min="0" max="99999" value="26">
+        <span class="help">A different pattern of noise</span>
+      </div>
+    </div>
+    <p class="help">The font is 3&nbsp;&times;&nbsp;5 pixels, so only these can be used: <code id="glyphList"></code></p>
+    <p class="err" id="asciiErr"></p>
+  </div>
+  <div id="spinControls" class="hidden">
+    <p class="help-text">The mark spins and zooms towards you, back and forth, in place of the tunnel.
+    Behind it turns a swirl of smeared stars, like a 1960s television transition. Then the mark stops
+    while the swirl continues to turn.
+    A mark that does not fill the screen leaves more of the swirl in view.</p>
+    <div class="controls">
+      <div class="control">
+        <label for="turns">Turns <span id="turnsVal"></span></label>
+        <input type="range" id="turns" min="0" max="12" step="0.5" value="3">
+        <span class="help">How far the mark spins before it settles</span>
+      </div>
+      <div class="control">
+        <label for="zoom">Back and forth <span id="zoomVal"></span></label>
+        <input type="range" id="zoom" min="0" max="2" step="0.05" value="1">
+        <span class="help">How much its size swings on the way in</span>
+      </div>
+      <div class="control">
+        <label for="smear">Smear <span id="smearVal"></span></label>
+        <input type="range" id="smear" min="0" max="3" step="0.05" value="1">
+        <span class="help">Length of the stars' trails</span>
+      </div>
+      <div class="control">
+        <label for="stars">Stars</label>
+        <input type="number" id="stars" min="0" max="400" value="90">
+        <span class="help">Points in the swirl</span>
+      </div>
+      <div class="control">
+        <label for="spinResolve">Settle after</label>
+        <input type="number" id="spinResolve" min="2" max="175" value="120">
+        <span class="help">Frames. The intro lasts about 175</span>
+      </div>
+      <div class="control">
+        <label for="spinSeed">Seed</label>
+        <input type="number" id="spinSeed" min="0" max="99999" value="26">
+        <span class="help">A different field of stars</span>
+      </div>
+    </div>
+    <p class="err" id="spinErr"></p>
+  </div>
+  <p class="timeline" id="timeline"></p>
+</section>
+
+<section class="step" id="tunnelStep">
+  <div class="step-head"><span class="step-num">3</span><h2>Tunnel density</h2></div>
+  <p>The intro draws the mark through a tunnel. A denser tunnel tiles it more times.</p>
+  <div class="controls">
+    <div class="control">
+      <label for="tunnel">Density</label>
+      <select id="tunnel">
+        <option value="0.5">× 0.5 (sparser)</option>
+        <option value="0.75">× 0.75</option>
+        <option value="1" selected>× 1 (stock, 128 × 64)</option>
+        <option value="1.5">× 1.5</option>
+        <option value="2">× 2 (denser)</option>
+        <option value="3">× 3</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-num">4</span><h2>Your firmware</h2></div>
+  <p>Use a Digitone&nbsp;II OS 1.11 <code>.syx</code> file from Elektron. You can also use a file
+  from the Modulation Destinations, MIDI Arpeggiator, LFO Waves or A Fourth LFO page. These mods share
+  one start-up loader, and this page adds the mark to the data that the loader already copies.</p>
+
+  <div class="drop" id="drop">
+    <p><label class="filebtn" for="syx">Choose a .syx file</label>
+      <input type="file" id="syx" accept=".syx,.SYX" hidden></p>
+    <p class="hint">or drag it here</p>
+  </div>
+
+  <div id="loaded" class="hidden">
+    <dl class="facts" id="facts"></dl>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section class="step hidden" id="step3">
+  <div class="step-head"><span class="step-num">5</span><h2>Build it</h2></div>
+  <p>
+    The image is rebuilt, re-signed with the key derived from your own file, and
+    every integrity field is checked again. Nothing downloads unless all of them pass.
+  </p>
+  <div class="verdict" id="buildVerdict"></div>
+</section>
+
+<div class="bar hidden" id="bar">
+  <button class="primary" id="buildBtn">Build firmware</button>
+  <button id="resetBtn">Start over</button>
+  <span class="status" id="status"></span>
+</div>
+
+<div class="note">
+  <p><strong>Confirmed on a Digitone&nbsp;II.</strong> A flashing mark from this mod booted and
+  played on the instrument on 2026-09-17. The ASCII glitch and the spin did the same on 2026-09-18.
+  They were upright and fluent, and they did not delay the start-up. The page and the command line
+  make the same bytes.</p>
+  <p><strong>Combines</strong> with Modulation Destinations, the MIDI Arpeggiator, the
+  Transient Swapper, LFO Waves and A Fourth LFO. Since 2026-09-30, the mark and its code are chunks
+  in the one appended area that every mod shares. One start-up loader copies them. This version
+  passed on the instrument on 2026-09-30, with LFO Waves and A Fourth LFO.</p>
+</div>
+
+<footer>
+  <p>
+    Part of <a href="https://github.com/angellinares/dn2_firmware_explore">dn2_firmware_explore</a>,
+    AGPL-3.0-or-later. Not affiliated with or endorsed by Elektron.
+    Use your own art: the Elektron logo is theirs, and this page will not supply it.
+  </p>
+  <p>Site build <span data-site-build>web-local</span>. Quote it when you report a problem with a build.</p>
+  <script type="module" src="js/build.js"></script>
+</footer>
+
+</div>
+
+<script type="module" src="js/app/boot-page.js"></script>
+<script type="module" src="js/app/glyphs-page.js"></script>

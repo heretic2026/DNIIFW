@@ -1,0 +1,648 @@
+"""Waverider on the ColdFire: machine type 5, offered by MACHINE SEL, a WaveTone clone
+everywhere else (`docs/waverider-feasibility.md`, "Milestone 5").
+
+The DSP renders type 5 with our own code (section 7, `dnfw.waverider.dsp`). The
+ColdFire's job is smaller and is only this:
+
+1. **offer it** -- MACHINE SEL lists the machine types from a static list
+   (`{0, 2, 1, 3, 4}` at `0x401ddd58`, copied into a `std::vector` by
+   `0x4004d8b6`) and draws a divider wherever the group `0x40059274(type)`
+   changes. The list gains a 5 before MIDI, and 5 (with 6, reserved for
+   a second sample machine) is a group of its own, so it reads synths | WAVERIDER | MIDI;
+2. **name it** -- the three name accessors (`0x400dc332` long, `0x400dc358`
+   short, `0x400dc37e` the third column) are bounded at 4 and read 12-byte rows
+   at `0x401f77f4`. The 192 zero bytes after that table are a live 16-long
+   array (`0x400dc1fe`, `docs/machine-list.md`), so the table moves to a cave
+   with a sixth row, `Waverider` / `WVR`;
+3. **permit it** -- the per-type attribute rows at `0x401f7930` (a byte, then a
+   16-bit track mask) are read by the permission test `0x400dc19a(type, track)`
+   that the machine setter `0x4004cc08` asks before it writes `sound+0xDE`, and
+   by two neighbours. Row 5 would be the 16-long table at `0x401f7944`, so these
+   move too, with WaveTone's row as the sixth;
+4. **behave as WaveTone** -- the one place the sound's machine parameters are
+   resolved, `param_set_slot_to_id(slot, type, filter)` (`0x400dc02a`), sends
+   type 5 to WaveTone's forty machine slots. So the SYN pages are WaveTone's
+   pages, WaveTone's defaults load when the machine is chosen, and the frame
+   carries WaveTone's machine parameters -- `WAV1` (index 26) is Waverider's
+   POS and `TBL1` (27) its SLOT on the DSP side.
+
+What is **not** changed: the sound's machine type byte stays 5 (so it is saved
+and loaded by the stock mechanism, and the frame builder `0x400274ba` sends 5
+at frame offset `148 + 2t` from the per-track mirror it already keeps), and no
+new storage is added anywhere.
+
+Pure: `compose(stock, assemble)` takes the stock MAIN OS and an assembler
+(`dnfw.patch.assemble.assemble`), and returns the edits. Every edit carries the
+stock bytes it replaces, and every cave must be zero, with a 4-byte margin.
+"""
+
+from __future__ import annotations
+
+import struct
+
+from . import drive, pages, wave
+from dataclasses import dataclass
+
+BASE = 0x40000400
+NEW_TYPE = 5
+CLONE = 1                               # WaveTone
+LONG_NAME, SHORT_NAME = "Waverider", "WVR"
+
+# -- 1. the MACHINE SEL list -------------------------------------------------------------
+LIST_STOCK_VA = 0x401DDD58             # {0, 2, 1, 3, 4}, five longs
+LIST_STOCK = (0, 2, 1, 3, 4)
+LIST_NEW = (0, 2, 1, 3, NEW_TYPE, 4)    # Waverider after Swarmer, before MIDI's divider
+LIST_ALLOC = 0x4004D8E0                 # pea 0x14 -- the vector's storage, 5 longs
+LIST_END = 0x4004D900                   # pea 0x401ddd6c -- the copy's end
+LIST_CAP = 0x4004D906                   # lea %a0@(20),%a0 -- the vector's capacity
+LIST_BEGIN = 0x4004D90A                 # pea 0x401ddd58 -- the copy's start
+
+GROUP_FN = 0x40059274                   # group(type): <0 or >4 -> 0, 0..3 -> 1, 4 -> 2
+GROUP_STOCK = bytes.fromhex("202f00046d147203b2806c0a123c0004b280670a600470014e7542004e7570024e75")
+
+# -- 2. the name table -------------------------------------------------------------------
+NAMES_STOCK_VA = 0x401F77F4             # 5 rows of {long, short, third}
+NAME_ROW = 12
+NAME_SITES = (                          # (bound site, base site, stock base, column)
+    (0x400DC332, 0x400DC342, "41f9", 0),     # long:  moveq #4 / lea table,%a0
+    (0x400DC358, 0x400DC36A, "0680", 4),     # short: moveq #4 / addil table+4,%d0
+    (0x400DC37E, 0x400DC390, "0680", 8),     # third: moveq #4 / addil table+8,%d0
+)
+
+# -- 3. the per-type attribute rows ------------------------------------------------------
+ATTR_STOCK_VA = 0x401F7930              # 5 rows of {byte, 0, u16 track mask}
+ATTR_ROW = 4
+ATTR_BOUNDS = (0x400DC15C, 0x400DC19C)  # moveq #4 (byte getter), moveq #4 (permission)
+ATTR_BASES = ((0x400DC166, 0), (0x400DC180, 2), (0x400DC1B2, 2))   # lea site, column
+
+# -- 4. param_set_slot_to_id: type 5 resolves as WaveTone ---------------------------------
+SLOT_TO_ID = 0x400DC02A
+SLOT_HOOK = 0x400DC032                  # movel %sp@(12),%d0 ; moveal %sp@(16),%a1
+SLOT_HOOK_STOCK = bytes.fromhex("202f000c226f0010")
+SLOT_RESUME = 0x400DC03A
+
+# -- 5. the stored-sound LOAD (0x400dd1ea) --------------------------------------------------
+# `d1 = (stored[244] + 1) & 0xff; keep the type if 6 > d1, else 0`. The bound is
+# a `moveq #6,%d2` reused for nothing else before the compare (the filter type
+# loads its own `moveq #7`). SAVE copies `sound+0xDE` to `stored+244` as it is.
+LOAD_BOUND = 0x400DD286
+
+# the caves: clean runs from `dnfw cave scan` that no other mod writes, entered
+# 4 bytes in and left 4 bytes short, as arpmodes does (docs/memory-map.md).
+DATA_CAVE = (0x4028E958, 128)           # the run 0x4028e952, 138 B; long-aligned
+CODE_CAVE = (0x4029037C, 129)           # the run 0x40290378, 137 B: the shims
+NAME_CAVE = (0x4028DB24, 120)           # the run 0x4028db1d, 131 B: the two names
+
+# Read, never written: what the edits rely on.
+GUARDS = (
+    (0x400DC02A, "2f027264206f0008", "slot_to_id: saves d2, d1 = 100, a0 = slot"),
+    (0x400DC03A, "b288", "slot_to_id resumes with cmpl %a0,%d1"),
+    (0x400DC040, "7402", "... and overwrites d2 before it reads it"),
+    (0x4004CC42, "4eb9400dc19a", "the machine setter asks the permission test"),
+    (0x4004CC94, "114200de", "... and writes the type byte at sound+0xDE"),
+    (0x4002757C, "10280d8c", "the frame builder takes each track's type from its mirror"),
+    (0x40027582, "37400092", "... and writes it at frame offset 148 + 2t"),
+    (0x4005B35C, "2a1b", "MACHINE SEL walks the list..."),
+    (0x4005B364, "4eb940059274", "... and asks the group of each type"),
+    (0x4005B6C2, "4eb94003134e", "MACHINE SEL's current machine (view +412) is 0x4003134e"),
+)
+
+
+@dataclass(frozen=True)
+class Edit:
+    va: int
+    stock: bytes
+    new: bytes
+    what: str
+
+    def to_json(self) -> dict:
+        return {"va": self.va, "stock": self.stock.hex(), "new": self.new.hex(), "what": self.what}
+
+
+class ComposeError(ValueError):
+    """The image is not the one these edits were read from."""
+
+
+def _read(content: bytes, va: int, n: int) -> bytes:
+    return bytes(content[va - BASE:va - BASE + n])
+
+
+def _need(content: bytes, va: int, want: bytes, why: str) -> None:
+    have = _read(content, va, len(want))
+    if have != want:
+        raise ComposeError(f"{va:#010x}: expected {want.hex()}, found {have.hex()} ({why})")
+
+
+def _long(v: int) -> bytes:
+    return struct.pack(">I", v & 0xFFFFFFFF)
+
+
+SAMPLE_GROUP = 3                        # the sample-based machines: Waverider (5), 6 reserved
+SAMPLE_TYPES_LAST = 6                   # 6 is reserved; no row for it in this build
+
+# MACHINE SEL (and the second list at 0x40059cdc) inserts a divider row -- an
+# unlabelled row of value -1, drawn as dots -- wherever this group changes. The
+# groups are only compared for equality, so a third one is just another section.
+GROUP_SOURCE = f"""
+| group(type), rewritten in place at {GROUP_FN:#010x}: the synths 0..3 -> 1, MIDI (4)
+| -> 2, the sample machines {NEW_TYPE}..{SAMPLE_TYPES_LAST} -> {SAMPLE_GROUP}, anything else 0
+| (stock: 0..3 -> 1, 4 -> 2). d0 holds the answer to each test before it is made,
+| and every branch follows the instruction that set its flags: `moveq` clears C,
+| so it never sits between a `subq` and its `bcs` (the first version of this did,
+| and put the synths in group 0 -- the emulator caught it). Borrows are unsigned,
+| after the sign test. Callers read the low byte.
+    move.l  %sp@(4),%d1
+    blt.s   0f
+    moveq   #1,%d0
+    subq.l  #4,%d1
+    bcs.s   9f
+    moveq   #2,%d0
+    tst.l   %d1
+    beq.s   9f
+    moveq   #{SAMPLE_GROUP},%d0
+    subq.l  #{SAMPLE_TYPES_LAST - 4},%d1
+    bls.s   9f
+0:  moveq   #0,%d0
+9:  rts
+"""
+
+
+def group_function(assemble) -> bytes:
+    code = assemble(GROUP_SOURCE, base=GROUP_FN)
+    if len(code) > len(GROUP_STOCK):
+        raise ComposeError(f"the group function grew: {len(code)} > {len(GROUP_STOCK)}")
+    return code + bytes(len(GROUP_STOCK) - len(code))
+
+
+TRACK_TYPE_EXIT = 0x4004B81E            # getMachineType(track): its common exit
+
+SHIMS = f"""
+| param_set_slot_to_id, entered from {SLOT_HOOK:#010x}: the two loads it displaced,
+| then type {NEW_TYPE} -> {CLONE} (WaveTone), then back. d2 is saved at entry and
+| overwritten before it is read ({SLOT_TO_ID + 0x16:#010x}).
+slot_shim:
+    move.l  %sp@(12),%d0
+    movea.l %sp@(16),%a1
+    moveq   #{NEW_TYPE},%d2
+    cmp.l   %d0,%d2
+    bne.s   1f
+    moveq   #{CLONE},%d0
+1:  jmp     {SLOT_RESUME:#010x}
+
+| A one-argument per-machine UI accessor whose first two instructions were
+| `moveq #4,%d1 ; move.l %sp@(4),%d0`, now `jsr` here: the same two loads, with
+| type {NEW_TYPE} read as {CLONE}. The jsr's return address sits on top, so the
+| caller's argument is at 8. The accessor goes on to `cmp.l %d0,%d1`.
+canon_arg:
+    move.l  %sp@(8),%d0
+    moveq   #{NEW_TYPE},%d1
+    cmp.l   %d0,%d1
+    bne.s   1f
+    moveq   #{CLONE},%d0
+1:  moveq   #4,%d1
+    rts
+
+| The page accessor 0x400c24ee(type, page): its `move.l %sp@(8),%d1 ; move.l
+| %sp@(12),%d0` (after its own push of d2), now `jsr` here, with type {NEW_TYPE}
+| read as {CLONE}. d2 holds its bound 4 and is left alone; it compares next.
+canon_page:
+    move.l  %sp@(12),%d1
+    move.l  %sp@(16),%d0
+    subq.l  #{NEW_TYPE},%d1
+    bne.s   1f
+    moveq   #{CLONE},%d1
+    rts
+1:  addq.l  #{NEW_TYPE},%d1
+    rts
+
+| getMachineType(track) 0x4004b7f2, from its read of sound+0xDE: the UI's view of
+| a track's machine. Type {NEW_TYPE} is reported as {CLONE}, so the ~60 places the UI
+| asks behave as they do for WaveTone. Back to its common exit.
+canon_track:
+    mvs.b   %a0@(222),%d0
+    moveq   #{NEW_TYPE},%d1
+    cmp.l   %d0,%d1
+    bne.s   1f
+    moveq   #{CLONE},%d0
+1:  jmp     {TRACK_TYPE_EXIT:#010x}
+
+| The same question, answered with the machine the track really has: for the
+| few callers that show or keep the identity (see IDENTITY_SITES). The body of
+| 0x4004b7f2 as it stands in stock: the sound through vtable +40, or -1.
+raw_track:
+    move.l  %a2,%sp@-
+    movea.l %sp@(8),%a2
+    movea.l %a2@,%a0
+    move.l  %a2,%sp@-
+    movea.l %a0@(40),%a0
+    jsr     %a0@
+    addq.l  #4,%sp
+    tst.l   %d0
+    beq.s   1f
+    movea.l %d0,%a0
+    mvs.b   %a0@(222),%d0
+    bra.s   2f
+1:  moveq   #-1,%d0
+2:  movea.l %sp@+,%a2
+    rts
+"""
+SHIM_LABELS = ("slot_shim", "canon_arg", "canon_page", "canon_track", "raw_track")
+
+# -- 8. the sound's "is this parameter mine?" (vtable +0x50, 0x40036bfa) --------------------
+# For a machine parameter it answers `sound+0xDE == record[param].page`. WaveTone's
+# records are page 1, so a Waverider sound would disown its own machine parameters
+# (the p-lock, LFO-destination and CC paths ask this). The read becomes a jsr to a
+# shim that reads the type as WaveTone's and replays the push it displaced.
+VALID_SITE = 0x40036C24                 # mvs.b %a0@(222),%d3 ; move.l %d2,-(%sp)
+VALID_STOCK = bytes.fromhex("772800de2f02")
+VALID_NEXT = bytes.fromhex("4eb9400dbce8")   # jsr record page(param)
+SHIMS2 = f"""
+| from {VALID_SITE:#010x} by jsr: the type byte into d3, 5 read as 1, then the
+| displaced `move.l %d2,-(%sp)` under the return address. a1 is free: the jsr
+| that follows (0x400dbce8) is a scratch-register call.
+canon_valid:
+    mvs.b   %a0@(222),%d3
+    moveq   #{NEW_TYPE},%d0
+    cmp.l   %d3,%d0
+    bne.s   1f
+    moveq   #{CLONE},%d3
+1:  movea.l %sp@+,%a1
+    move.l  %d2,%sp@-
+    jmp     %a1@
+"""
+SHIM2_LABELS = ("canon_valid",)
+
+# -- 7. getMachineType(track): WaveTone for the UI, the real type for identity ----------
+TRACK_TYPE_READ = 0x4004B816            # mvs.b %a0@(222),%d0 ; bra.s exit
+TRACK_TYPE_READ_STOCK = bytes.fromhex("712800de6002")
+TRACK_TYPE_FN = 0x4004B7F2
+TRACK_TYPE_FN_STOCK = bytes.fromhex("2f0a246f00082052" "2f0a20680028" "4e90588f4a806714"
+                                    "20522f0a20680028" "4e90588f2040712800de600270ff245f4e75")
+# The callers that must see the real type, each an absolute reference to 0x4004b7f2
+# (the pc-relative ones in 0x4004b822..0x4004dde0 cannot reach a cave, and are all
+# behavioural: the permission test, the parameter reset, the list position).
+IDENTITY_SITES = (
+    (0x4005A4AC, "47f9", "MACHINE SEL: the current machine's marker (lea into a3)"),
+    (0x40071912, "4eb9", "the track's machine name, drawn from the long-name table"),
+    (0x4002DB2C, "4eb9", "re-commit of the track's own machine type (0x40031880)"),
+    (0x400D5A72, "4eb9", "the track state message: machine type byte"),
+    (0x400D675E, "4eb9", "an incoming machine type, compared with the track's before commit"),
+)
+# CLEAR TRK PRESET (TRK + PLAY, 0x40071e80) asks the machine its new preset keeps at
+# drive.CLEAR_SITE: the real type there too (owner, 2026-10-05: a cleared Waverider
+# track came back as WaveTone). With the +Drive chunk, the call goes to its
+# wr_clear_type, which also counts the clear for the page; without it, to raw_track.
+
+# -- 7b. getMachineType(model, track) 0x4003134e: the real type -------------------------
+# The model-level question -- "what machine does track t have?" -- is 0x4003134e,
+# which finds the track and ends in a tail `jmp 0x4004b7f2`. A `jmp`, not a `jsr`,
+# so the identity search above never saw it, and the answer came back canonical:
+# a Waverider track read as WaveTone to every one of its twelve callers. Four of
+# them are MACHINE SEL: the machine it marks and puts the cursor on (view +412,
+# set at open, after every commit and on every model change). So YES on WAVERIDER
+# wrote 5, and the view at once re-read 1 and marked WAVETONE; a second YES found
+# 1 != 5 and committed 5 again; reopening marked WAVETONE (hardware, 2026-09-27;
+# `out/fix-select/`, emulator). Three more re-commit the type they read: the track
+# swap `0x40041bca`, and the two "restore the old machine" paths `0x400a7f92` /
+# `0x400b15e8` -- each would turn a Waverider track into a WaveTone one for real.
+# The rest ask "is it MIDI?" (compare 4), or hand the type to the SYN overview and
+# page accessors (0x400c248e, 0x400c24ee), which read 5 as WaveTone's rows already.
+# So the tail jump goes to raw_track, and all twelve see 5.
+MODEL_TRACK_TYPE_JMP = 0x40031394      # jmp 0x4004b7f2, the tail of 0x4003134e
+
+# -- 6. the per-machine UI tables (0x42432ad4, 0x42432b24): the SYN pages ---------------
+# `pages(type)`, `page(type, n)` and `overview(type)` read five-row tables built
+# at boot and fall back to an empty page above 4 -- which is what a type-5 track's
+# SYN page showed in the emulator before this. Type 5 reads WaveTone's rows.
+CANON_ARG_SITES = (
+    (0x400C248E, "overview descriptor(type): 0x42432b24 + 44 type"),
+)
+# Milestone 7 (dnfw.waverider.pages): the page count and the page reader answer a
+# Waverider track with its own two pages, and the SYN page's label fetch gives it
+# its own labels. Everything else behaves as the M5 shims did.
+COUNT_SITE = 0x400C24D2                 # SYN page count(type): 0x42432ad4[type].count
+LABEL_SITE = 0x40064622                 # the SYN page's jsr getShortName(this, id)
+LABEL_STOCK = bytes.fromhex("4eb9400372da")
+MINILABEL_SITE = 0x400C267C             # the LFO page's DEST cell: movel %a0@(30,%d2:l),%sp@- ; pea 0x40219c2d
+MINILABEL_STOCK = bytes.fromhex("2f302830487940219c2d")
+LONG_SITE = 0x400365F2                  # the long-name getter: push record+0x28, push d2
+LONG_STOCK = bytes.fromhex("2f3018282f02")
+# the LFO destination list (owner, 2026-10-13): one SYN group, page and knob order, numbered names
+DESTGROUP_SITE = 0x400DBCE8                 # entry -> group: movel %sp@(4),%d0 ; cmpil #321,%d0
+DESTGROUP_STOCK = bytes.fromhex("202f00040c8000000141")
+TIE_SITE = 0x400390D0                   # the sort comparator's tie-break: cmpl %d3,%d2 ; sgt %d0 ; bras
+TIE_STOCK = bytes.fromhex("b4835ec06004")
+LISTNAME_SITE = 0x40105AF2              # the list: push the name's char*, push the format
+LISTNAME_STOCK = bytes.fromhex("2f2f004048794021f244")
+CANON_ARG_STOCK = bytes.fromhex("7204202f0004")
+PAGE_SITE = 0x400C24F2                  # 0x400c24ee: after `move.l %d2,-(%sp) ; moveq #4,%d2`
+PAGE_STOCK = bytes.fromhex("222f0008202f000c")
+# the SYN page draw (0x40018118), after the grid of a type-1 page: page id 7 (WaveTone's
+# OSC page) goes on to draw WaveTone's two oscillator icons at B and F from WAV1/TBL1
+# and WAV2/TBL2. A Waverider track is type 1 to it: wr_icons takes the page id test.
+ICON_SITE = 0x4001821E                  # moveq #7,%d0 ; cmp.l %d3,%d0 ; bne.w 0x400182c6
+ICON_STOCK = bytes.fromhex("7007b083660000a2")
+# the same draw, a type-1 page other than page id 9: push the canvas and the view, call
+# the grid 0x40017428 (a pc-relative jsr), pop them. wr_grid draws Waverider's own page.
+GRID_SITE = 0x40018214
+GRID_STOCK = bytes.fromhex("2f022f0a4ebaf20e508f")
+# its page-id-9 arm (WaveTone's page 3): push the canvas and the view, call 0x400175e4,
+# then `bra.w 0x400182c4`, the shared exit, which pops the two. Waverider's page 3 (M10a)
+# arrives here: wr_grid9 pushes and pops its own, and `subq.l #8,%sp` keeps the exit's pop.
+GRID9_SITE = 0x40018208
+GRID9_STOCK = bytes.fromhex("2f022f0a4ebaf3d6")
+# the UI task's loop asks its screen `isDirty()` (0x4011d2f4, the byte at screen +32) once
+# a pass, and redraws every view on it when set (0x4011d32a). The stock UI sets it on a
+# change: at rest a shown page redraws once a second, and a modulation never redraws it
+# (instrument, modview1). wr_poll asks the same question, first setting the byte through
+# the stock 0x4011d2fe while a modulation marker on Waverider's page would move.
+POLL_SITE = 0x4002E464                  # jsr 0x4011d2f4 (isDirty), its argument the screen
+POLL_STOCK = bytes.fromhex("4eb94011d2f4")
+# M10b: a value's text and its limits. The header's value is made by 0x400c243c(id,
+# value), which calls the record's naming routine (table + 60 id + 0x34) with the value
+# and the buffer 0x4243298c: turning PRST, the routine it reached read RSET's
+# Off/On/Random (emulator, 2026-10-03, --access on the name table). Every clamp asks
+# 0x400dbff0(id) for {min, max, default} (the knob turn 0x40036adc, 14 callers).
+FMT_SITE = 0x400C2464                   # movea.l %a0@(0x34,%d0:l),%a0 ; jsr %a0@
+FMT_STOCK = bytes.fromhex("207008344e90")
+# ... and the parameter set's own value text (vtable +0x5c, 0x40036692), which the SYN
+# page's readouts reach: every value text in a trace of turns went that way (emulator,
+# 2026-10-03, --regs-at 0x400645cc: a1 = 0x40036692), ending in a tail call of the
+# record's routine at 0x40036708.
+VFMT_SITE = 0x40036708                  # movea.l %a2@(0x34),%a1 ; movem.l ; lea ; jmp %a1@
+VFMT_STOCK = bytes.fromhex("226a00344cd7041c4fef00104ed1")
+RANGE_SITE = 0x400DBFF0                 # move.l %d2,-(%sp) ; move.l %sp@(8),%d1
+RANGE_STOCK = bytes.fromhex("2f02222f0008")
+# The knob turn reads its current value at 0x40036aec; the caller (0x4003786c, the set's
+# vtable +32) passes it sign-extended, so TBL at 0x8000 and up turned to Prim. wr_turn
+# reads TBL's as unsigned on a Waverider track.
+TURN_SITE = 0x40036AEC                  # move.l %sp@(56),%d2 ; move.l %sp@(60),%d7
+TURN_STOCK = bytes.fromhex("242f00382e2f003c")
+# The header line ("Osc1 Table=Prim.") is printed once, at 0x4006782a, as "%s=%s" with the
+# control's long name and its value text; d2 = the id. wr_head drops the name for TBL.
+HEAD_SITE = 0x4006781C                  # move.l %fp@(-36),%sp@- ; pea 0x40216cee
+# param_set_slot_to_id(slot, type, filter): the per-type list (the table at 0x42c64d18)
+# behind p-locks, LFO destinations and CC. wr_slot_id adds page 3's eight on a Waverider
+# track (docs/waverider-pages34.md).
+SLOT_ID_SITE = 0x400DC02A               # move.l %d2,-(%sp) ; moveq #100,%d1 ; movea.l %sp@(8),%a0
+SLOT_ID_STOCK = bytes.fromhex("2f027264206f0008")
+HEAD_STOCK = bytes.fromhex("2f2effdc487940216cee")
+# MIDI (docs/waverider-midi.md). The synth track's parameter setter (its vtable +52), where an
+# incoming CC or NRPN arrives once the bus's handler has found the record, asks the limits
+# getter; wr_set marks the track being set, so wr_range answers for it, not the active track.
+# The parameter send 0x400379dc(track, id) asks the record for its NRPN, CC and CC LSB;
+# wr_out_* answer a Waverider track's knob place instead.
+OUT_SITES = ((0x40037A74, "4eb9400dc2ea", "wr_out_nrpn", "NRPN"),
+             (0x40037AB2, "4eb9400dc2a2", "wr_out_cc", "CC"),
+             (0x40037AD2, "4eb9400dc2c6", "wr_out_lsb", "CC LSB"))
+
+
+def _cave_free(content: bytes, cave: tuple[int, int]) -> None:
+    at, cap = cave
+    if any(_read(content, at - 4, cap + 8)):
+        raise ComposeError(f"the cave at {at:#010x} (+{cap}) is not free")
+
+
+def compose(stock: bytes, assemble, compile_c, build_drive=None) -> dict:
+    """-> {"content", "edits", "layout", "chunk", "drive"}. ASSEMBLE(source, base=...) ->
+    bytes; COMPILE_C(header, base=...) -> (image, symbols, bss): csrc/waverider/page.c
+    linked at BASE with `header` as its generated `wr_gen.h`. BUILD_DRIVE (cbuild.build)
+    links the +Drive chunk (`dnfw.waverider.drive`) and hooks it in; without it "drive"
+    is None and the page finds no drive chunk (its head check)."""
+    content = bytearray(stock)
+    for va, want, why in GUARDS + (drive.GUARDS if build_drive else ()):
+        _need(content, va, bytes.fromhex(want), why)
+    edits: list[Edit] = []
+
+    # Milestone 7: Waverider's pages, as one platform CODE chunk in RAM (pages.LOAD)
+    # the C page renderer first (the assembly calls it), at C_LOAD
+    cimage, csyms, cbss = compile_c(pages.c_header() + wave.c_source(), base=pages.C_LOAD)
+    if cbss:
+        raise ComposeError(f"the page renderer has {cbss} bytes of BSS; nothing zeroes it")
+    if pages.C_LOAD + len(cimage) > pages.C_END:
+        raise ComposeError(f"the page renderer ({len(cimage)} B at {pages.C_LOAD:#x}) ends past {pages.C_END:#010x}")
+    ptable = "\n    .align 2\n" + "\n".join(f"    .long {n}" for n in pages.LABELS_OUT) + "\n"
+    pblob = assemble(pages.source(csyms["wr_page_draw"], csyms["wr_tbl_range"], csyms["wr_tbl_fmt"],
+                                  csyms["wr_rate_fmt"])
+                     + ptable, base=pages.LOAD)
+    asm = pblob[:-4 * len(pages.LABELS_OUT)]
+    if len(asm) > pages.C_LOAD - pages.LOAD:
+        raise ComposeError(f"the pages assembly ({len(asm)} B) runs into the renderer")
+    chunk = asm + bytes(pages.C_LOAD - pages.LOAD - len(asm)) + cimage
+    playout = dict(zip(pages.LABELS_OUT, struct.unpack(f">{len(pages.LABELS_OUT)}I",
+                                                       pblob[-4 * len(pages.LABELS_OUT):])))
+
+    def edit(va: int, new: bytes, what: str, stock_bytes: bytes | None = None) -> None:
+        old = _read(content, va, len(new)) if stock_bytes is None else stock_bytes
+        _need(content, va, old, what)
+        content[va - BASE:va - BASE + len(new)] = new
+        edits.append(Edit(va, old, new, what))
+
+    # the code cave: the three shims, then the two name strings
+    _cave_free(content, CODE_CAVE)
+    _cave_free(content, DATA_CAVE)
+    table = "\n    .align 2\n" + "\n".join(f"    .long {n}" for n in SHIM_LABELS) + "\n"
+    blob = assemble(SHIMS + table, base=CODE_CAVE[0])
+    shim = blob[:-4 * len(SHIM_LABELS)]
+    layout = dict(zip(SHIM_LABELS, struct.unpack(f">{len(SHIM_LABELS)}I",
+                                                 blob[-4 * len(SHIM_LABELS):])))
+    if len(shim) > CODE_CAVE[1]:
+        raise ComposeError(f"the code cave overflows: {len(shim)} > {CODE_CAVE[1]}")
+    edit(CODE_CAVE[0], shim, "the shims: type 5 resolves as WaveTone in slot_to_id, the SYN "
+                             "page tables and getMachineType; the real type for identity")
+
+    # the name cave: the two strings, then the second shim block
+    _cave_free(content, NAME_CAVE)
+    names = LONG_NAME.encode("ascii") + b"\0" + SHORT_NAME.encode("ascii") + b"\0"
+    names += bytes(-len(names) % 4)
+    layout["long_name"] = NAME_CAVE[0]
+    layout["short_name"] = NAME_CAVE[0] + len(LONG_NAME) + 1
+    at2 = NAME_CAVE[0] + len(names)
+    table2 = "\n    .align 2\n" + "\n".join(f"    .long {n}" for n in SHIM2_LABELS) + "\n"
+    blob2 = assemble(SHIMS2 + table2, base=at2)
+    shim2 = blob2[:-4 * len(SHIM2_LABELS)]
+    layout.update(zip(SHIM2_LABELS, struct.unpack(f">{len(SHIM2_LABELS)}I",
+                                                  blob2[-4 * len(SHIM2_LABELS):])))
+    names += shim2
+    if len(names) > NAME_CAVE[1]:
+        raise ComposeError(f"the name cave overflows: {len(names)} > {NAME_CAVE[1]}")
+    edit(NAME_CAVE[0], names, f"Waverider's names ({LONG_NAME!r}, {SHORT_NAME!r}) and the "
+                              "parameter-ownership shim")
+
+    # the data cave: the six-row name table, the six attribute rows, the list
+    _need(content, LIST_STOCK_VA, b"".join(_long(t) for t in LIST_STOCK), "the MACHINE SEL list")
+    names_rows = _read(content, NAMES_STOCK_VA, NAME_ROW * 5)
+    attr_rows = _read(content, ATTR_STOCK_VA, ATTR_ROW * 5)
+    layout["names"] = DATA_CAVE[0]
+    layout["attributes"] = layout["names"] + NAME_ROW * 6
+    layout["list"] = layout["attributes"] + ATTR_ROW * 6
+    row5 = _long(layout["long_name"]) + _long(layout["short_name"]) + _long(0)
+    blob = (names_rows + row5
+            + attr_rows + attr_rows[ATTR_ROW * CLONE:ATTR_ROW * (CLONE + 1)]
+            + b"".join(_long(t) for t in LIST_NEW))
+    if len(blob) > DATA_CAVE[1]:
+        raise ComposeError(f"the data cave overflows: {len(blob)} > {DATA_CAVE[1]}")
+    edit(DATA_CAVE[0], blob, "Waverider's data: the six-row name table, the six attribute "
+                             "rows (the sixth is WaveTone's), the six-entry MACHINE SEL list")
+
+    # 1. the list: its length is LIST_NEW's, so a seventh machine is one entry there
+    n = len(LIST_NEW)
+    edit(LIST_ALLOC, bytes.fromhex("4878") + struct.pack(">H", 4 * n),
+         f"MACHINE SEL list: storage for {n} longs", bytes.fromhex("48780014"))
+    edit(LIST_END, bytes.fromhex("4879") + _long(layout["list"] + 4 * n),
+         "MACHINE SEL list: the copy's end", bytes.fromhex("4879") + _long(LIST_STOCK_VA + 20))
+    edit(LIST_CAP, bytes.fromhex("41e8") + struct.pack(">H", 4 * n),
+         f"MACHINE SEL list: the vector's capacity, {n} longs", bytes.fromhex("41e80014"))
+    edit(LIST_BEGIN, bytes.fromhex("4879") + _long(layout["list"]),
+         "MACHINE SEL list: the copy's start", bytes.fromhex("4879") + _long(LIST_STOCK_VA))
+    edit(GROUP_FN, group_function(assemble), f"the MACHINE SEL group: types {NEW_TYPE}.."
+         f"{SAMPLE_TYPES_LAST} are a section of their own ({SAMPLE_GROUP}), divided off like MIDI",
+         GROUP_STOCK)
+
+    # 2. the names. Their bounds (4 -> 5), the attribute rows' and the LOAD's are the
+    # bus's machine count (dnfw.mods.bus): the mod adds one machine, the platform writes them.
+    for bound, base, op, col in NAME_SITES:
+        _need(content, bound, bytes.fromhex("7204"), f"name column {col // 4}: the bound")
+        edit(base + 2, _long(layout["names"] + col), f"name column {col // 4}: the six-row table",
+             _long(NAMES_STOCK_VA + col))
+        _need(content, base, bytes.fromhex(op), "the name accessor's base instruction")
+
+    # 3. the attribute rows
+    for bound in ATTR_BOUNDS:
+        _need(content, bound, bytes.fromhex("7404" if bound == 0x400DC19C else "7204"),
+              "attribute rows: the bound")
+    for site, col in ATTR_BASES:
+        _need(content, site, bytes.fromhex("41f9"), "the attribute accessor's lea")
+        edit(site + 2, _long(layout["attributes"] + col), "attribute rows: the six-row copy",
+             _long(ATTR_STOCK_VA + col))
+
+    # 5. the stored-sound LOAD keeps type 5 (stock turns it into FM Tone): the machine
+    # count's bound, which the platform writes
+    _need(content, LOAD_BOUND, bytes.fromhex("7406"), "stored-sound LOAD: the bound")
+
+    # 4. slot_to_id
+    edit(SLOT_HOOK, bytes.fromhex("4ef9") + _long(layout["slot_shim"]) + bytes.fromhex("4e71"),
+         "param_set_slot_to_id: detour to the shim", SLOT_HOOK_STOCK)
+
+    # 6. the SYN page tables
+    for site, what in CANON_ARG_SITES:
+        edit(site, bytes.fromhex("4eb9") + _long(layout["canon_arg"]),
+             f"{what}: type 5 reads WaveTone's row", CANON_ARG_STOCK)
+    edit(COUNT_SITE, bytes.fromhex("4eb9") + _long(playout["wr_count"]),
+         "SYN page count(type): 2 for a Waverider track (M7); otherwise type 5 reads WaveTone's",
+         CANON_ARG_STOCK)
+    edit(PAGE_SITE, bytes.fromhex("4eb9") + _long(playout["wr_page"]) + bytes.fromhex("4e71"),
+         "SYN page(type, n): Waverider's own pages for a Waverider track (M7); otherwise "
+         "type 5 reads WaveTone's", PAGE_STOCK)
+    edit(LABEL_SITE, bytes.fromhex("4eb9") + _long(playout["wr_label"]),
+         "the SYN page's label fetch: Waverider's labels for a Waverider track (M7)", LABEL_STOCK)
+    edit(MINILABEL_SITE, bytes.fromhex("4eb9") + _long(playout["wr_minilabel"]) + bytes.fromhex("4e714e71"),
+         "the LFO page's destination cell: Waverider's label for a Waverider track (the cell read "
+         "the record's short name inline: 3A Sub Level showed PITCH)", MINILABEL_STOCK)
+    edit(LONG_SITE, bytes.fromhex("4eb9") + _long(playout["wr_long"]),
+         "the long-name getter: Waverider's long names for a Waverider track (the header, "
+         "the LFO destination browser)", LONG_STOCK)
+    edit(DESTGROUP_SITE, bytes.fromhex("4ef9") + _long(playout["wr_group"]) + bytes.fromhex("4e714e71"),
+         "the destination list's group getter: one SYN group for the records a Waverider track's "
+         "pages hold", DESTGROUP_STOCK)
+    _need(content, TIE_SITE + 6, bytes.fromhex("b0845ec0"), "the comparator's else arm, 4 bytes")
+    edit(TIE_SITE, bytes.fromhex("4eb9") + _long(playout["wr_tie"]),
+         "the destination sort's tie-break: page and knob order on a Waverider track", TIE_STOCK)
+    edit(LISTNAME_SITE, bytes.fromhex("4eb9") + _long(playout["wr_list_name"]) + bytes.fromhex("4e714e71"),
+         "the destination list's name text: the page and knob number in front, on a Waverider "
+         "track", LISTNAME_STOCK)
+    edit(GRID_SITE, bytes.fromhex("4eb9") + _long(playout["wr_grid"]) + bytes.fromhex("4e714e71"),
+         "the SYN page draw: Waverider's own page for a Waverider track (M8.1)", GRID_STOCK)
+    edit(GRID9_SITE, bytes.fromhex("4eb9") + _long(playout["wr_grid9"]) + bytes.fromhex("518f"),
+         "the SYN page draw's page-3 arm: Waverider's own page 3 for a Waverider track (M10a)",
+         GRID9_STOCK)
+    _need(content, GRID9_SITE + 8, bytes.fromhex("600000b2"), "... then bra.w to the shared exit")
+    _need(content, 0x400182C4, bytes.fromhex("508f"), "the shared exit pops the two arguments")
+    edit(ICON_SITE, bytes.fromhex("4eb9") + _long(playout["wr_icons"]) + bytes.fromhex("4e71"),
+         "the SYN page draw: no WaveTone oscillator icons on a Waverider track (M7)", ICON_STOCK)
+    _need(content, PAGE_SITE - 4, bytes.fromhex("2f027404"), "0x400c24ee's push of d2 and its bound")
+    _need(content, POLL_SITE - 2, bytes.fromhex("2f0a"), "the UI loop pushes the screen")
+    _need(content, POLL_SITE + 6, bytes.fromhex("588f4a00"), "... and tests the answer's low byte")
+    _need(content, FMT_SITE + 6, bytes.fromhex("508f"), "0x400c243c pops the value and the buffer")
+    edit(FMT_SITE, bytes.fromhex("4eb9") + _long(playout["wr_fmt"]),
+         "the header's value text: Waverider's names for MOVE and TRIG on a Waverider "
+         "track (M10b); every other value through its record's routine", FMT_STOCK)
+    edit(VFMT_SITE, bytes.fromhex("4ef9") + _long(playout["wr_vfmt"]) + bytes.fromhex("4e71") * 4,
+         "the parameter set's value text: Waverider's names for MOVE and TRIG on a Waverider "
+         "track (M10b); every other value through its record's routine", VFMT_STOCK)
+    _need(content, RANGE_SITE + 6, bytes.fromhex("0c8100000141"), "the limits getter's id bound")
+    edit(RANGE_SITE, bytes.fromhex("4eb9") + _long(playout["wr_range"]),
+         "the limits getter: MOVE 0..4 and TRIG 0..1 on a Waverider track (M10b); every "
+         "other parameter its record's", RANGE_STOCK)
+    _need(content, TURN_SITE + 8, bytes.fromhex("0c8400000140"), "the knob turn's id bound")
+    edit(TURN_SITE, bytes.fromhex("4eb9") + _long(playout["wr_turn"]) + bytes.fromhex("4e71"),
+         "the knob turn's current value: TBL1 and TBL2 read unsigned on a Waverider track, "
+         "so a turn from the pool's last tables steps instead of falling to Prim.", TURN_STOCK)
+    edit(pages.SETTER_SLOT, _long(playout["wr_set"]),
+         "a synth track's parameter setter (vtable +52): wr_set, so MIDI CC and NRPN to a "
+         "track that is not on the screen clamp to that track's limits", _long(pages.SETTER))
+    for site, stock_hex, entry, what in OUT_SITES:
+        _need(content, site - 2, bytes.fromhex("2f02"), f"the parameter send pushes the id ({what})")
+        edit(site, bytes.fromhex("4eb9") + _long(playout[entry]),
+             f"the parameter send's {what}: a Waverider track's knob place (pages 1..4 as "
+             "stock's knob numbers, page 5 CC 12, 15, 35..37, 83, 93, 119 and NRPN 1:112..119)",
+             bytes.fromhex(stock_hex))
+    _need(content, pages.KNOB_DESC_SITE - 2, bytes.fromhex("2f02"), "the encoder handler pushes the id")
+    edit(pages.KNOB_DESC_SITE, bytes.fromhex("4eb9") + _long(playout["wr_knob_desc"]),
+         "the SYN page encoder's knob descriptor: Waverider's short lists turn as stock's ALGO "
+         "does", bytes.fromhex("4eb9") + _long(pages.KNOB_DESC))
+    # MIDI in is the bus's ev_param_cc and ev_param_nrpn (wr_cc_id, wr_nrpn_id): the
+    # platform owns the lookups' entries
+    # the per-type parameter list (page 3's and page 5's records on a Waverider track) is
+    # wr_slot_id, the bus's ev_param_slot handler: the platform owns the site
+    _need(content, SLOT_ID_SITE, SLOT_ID_STOCK, "param_set_slot_to_id's entry, the bus's site")
+    _need(content, SLOT_ID_SITE + 8, bytes.fromhex("4ef9") + _long(layout["slot_shim"]),
+          "param_set_slot_to_id's type load, already the type-5 shim's jmp (step 4)")
+    _need(content, HEAD_SITE + 10, bytes.fromhex("2f2a006c4eb9400562e6"), "the header's printf")
+    edit(HEAD_SITE, bytes.fromhex("4eb9") + _long(playout["wr_head"]) + bytes.fromhex("4e714e71"),
+         "the header: TBL1 and TBL2 on a Waverider track show their value only (the pool "
+         "position and name), without the control's name", HEAD_STOCK)
+    edit(POLL_SITE, bytes.fromhex("4eb9") + _long(csyms["wr_poll"]),
+         "the UI loop's redraw test: wr_poll asks for a redraw while a modulation marker on "
+         "Waverider's page would move, then answers as stock", POLL_STOCK)
+
+    # 7. getMachineType(track): WaveTone for the UI, the real type where it is identity
+    _need(content, TRACK_TYPE_FN, TRACK_TYPE_FN_STOCK, "getMachineType(track), as raw_track copies it")
+    edit(TRACK_TYPE_READ, bytes.fromhex("4ef9") + _long(layout["canon_track"]),
+         "getMachineType(track): type 5 is reported as WaveTone", TRACK_TYPE_READ_STOCK)
+    for op_va, op, what in IDENTITY_SITES:
+        _need(content, op_va, bytes.fromhex(op), f"{what}: the instruction")
+        edit(op_va + 2, _long(layout["raw_track"]), f"{what}: asks for the real type",
+             _long(TRACK_TYPE_FN))
+    if not build_drive:
+        _need(content, drive.CLEAR_SITE, bytes.fromhex("4eb9"), "CLEAR TRK PRESET's getter call")
+        edit(drive.CLEAR_SITE + 2, _long(layout["raw_track"]),
+             "CLEAR TRK PRESET (TRK + PLAY): asks for the real type", _long(TRACK_TYPE_FN))
+
+    # 7b. getMachineType(model, track): the real type, for MACHINE SEL and the re-commits
+    _need(content, MODEL_TRACK_TYPE_JMP, bytes.fromhex("4ef9"), "0x4003134e's tail jump")
+    edit(MODEL_TRACK_TYPE_JMP + 2, _long(layout["raw_track"]),
+         "getMachineType(model, track) 0x4003134e: the real type (MACHINE SEL's marker and "
+         "cursor, the track swap, the machine restores)", _long(TRACK_TYPE_FN))
+
+    # 8. the sound's "is this parameter mine?"
+    _need(content, VALID_SITE + len(VALID_STOCK), VALID_NEXT, "the ownership test's record-page call")
+    edit(VALID_SITE, bytes.fromhex("4eb9") + _long(layout["canon_valid"]),
+         "the sound's parameter-ownership test: type 5 owns WaveTone's machine parameters",
+         VALID_STOCK)
+    # 9. the +Drive chunk: the route, the loader and the pool (dnfw.waverider.drive)
+    dchunk = None
+    if build_drive:
+        dimage, dsyms = drive.compile_drive(build_drive, layout["raw_track"])
+        for va, new, old, what in drive.hooks(dsyms):
+            edit(va, new, what, old)
+        dchunk = {"load": drive.LOAD, "code": dimage}
+        layout.update({k: dsyms[k] for k in drive.ENTRIES + list(drive.STATUS)})
+    layout.update(playout)
+    # the wave spans are data (signed sample bytes): where they lie, so the RAM check
+    # (dnfw.mods.ramcheck) can tell four of their bytes from an address
+    if pages.SET_CTX != drive.SPANS + drive.SPANS_BYTES:
+        raise ComposeError("the setter's mark is not right after the pool's display spans")
+    layout["set_ctx"] = pages.SET_CTX
+    return {"content": bytes(content), "edits": edits, "layout": layout,
+            "chunk": {"load": pages.LOAD, "code": chunk}, "drive": dchunk}

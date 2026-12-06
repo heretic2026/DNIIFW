@@ -1,0 +1,22 @@
+Digitone-II-Firmware-Schriften (OS 1.12) - privat, Elektron-Daten nicht weitergeben
+
+Je Schrift drei Formate:
+  DN2-Fnn*.ttf   TrueType (jedes Pixel ein Quadrat; scharf bei ganzzahligen Vielfachen der Pixelhöhe,
+                 z. B. Schriftgröße = Pixelhöhe x 2, x 3 ... ohne Kantenglättung)
+  DN2-Fnn*.bdf   Bitmap-Schrift (X11/Embedded, 1:1 Pixel)
+  dn2_fonts.h    alle als C-Tabellen (für den nativen Kern: Plugin, Move, Maschine MK3)
+Zeichen 32..255 wie in der Firmware kodiert (weitgehend Latin-1), Laufweite = Glyphenbreite + 1 Pixel (wie drawText).
+
+Zuordnung (pixelgenau mit dem Handbuch abgeglichen):
+  F14 Head         Seitenkopf ("FM Tone (1/4)")            6 px
+  F16 Label        Parameternamen unter den Zellen          5 px
+  F05 LabelNarrow  Parameternamen auf den FM-Tone-Seiten    5 px
+  F12 Value        Zahlen/Werte in den Symbolen             6 px
+Die übrigen (F00-F04, F06-F09, F11, F13, F15) sind weitere Firmware-Schriften ohne feste Zuordnung (u. a. große Ziffern F03/F04 22 px).
+F10 fehlt: ihre Tabellen ließen sich nicht sauber dekodieren (vermutlich ein Symbolsatz in anderem Format).
+Musterblatt: dn2_schriften.png
+
+v3: In den TTF/BDF-Dateien sind leere Platzhalter-Glyphen jetzt weggelassen. Die Firmware
+hinterlegt dort nur Leerraum. Fehlende Kleinbuchstaben werden auf die Großbuchstaben gelegt
+(betrifft F00, F03, F04, F07, F08, F09; F04 behält sein echtes kleines m).
+dn2_fonts.h ist unverändert firmwaregetreu.

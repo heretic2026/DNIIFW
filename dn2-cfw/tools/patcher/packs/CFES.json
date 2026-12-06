@@ -1,0 +1,25 @@
+{
+ "title": "Compressor, flanger and spring",
+ "description": "Base 0.3 with the 3-band compressor, the flanger and the spring reverb; Elektron's delay.",
+ "tested_on_unit": "",
+ "effects": [
+  "cmp3",
+  "flng",
+  "spng"
+ ],
+ "base": [
+  "djvu",
+  "key",
+  "onehalf",
+  "arp",
+  "midiarp",
+  "intro",
+  "usb",
+  "overbridge"
+ ],
+ "dsp": {
+  "code_bytes": 65718,
+  "state_bytes": null,
+  "load_percent": null
+ }
+}

@@ -1,0 +1,98 @@
+1c413e  I4 = R4 ; LEFTZ r2,r12,r0
+1c4141  FLOAT r1,r12,r0 ; I12 = DM(pre I6,M7)
+1c4144  IF SV: JUMP 0x1c4151
+1c4147  R2 = DM(pre I4,M6)
+1c4149  FMUL r2,r8,r2
+1c414b  JUMP ind(12,14) (DB) ; FMUL r2,r2,r1
+1c414e  DM(pre I4,7) = R2
+1c4150  RFRAME a=0 b=0 c=0 imm=0
+1c4151  I12 = 0x0 (0)
+1c4153  DM(pre I4,7) = I12
+1c4155  DM(pre I4,6) = I12
+1c4157  I12 = DM(pre I6,M7)
+1c4159  JUMP ind(12,14) (DB)
+1c415b  RFRAME a=0 b=0 c=0 imm=0
+1c415c  NOP a=0 b=0 c=0 imm=0
+1c415d  I4 = R4
+1c415f  I7 = I7 + -4 (sc3)
+1c4162  DM(pre I6,-4) = I11
+1c4164  DM(pre I6,-3) = I14
+1c4166  DM(pre I6,-2) = I15
+1c4168  CALL 0x1c06ba (DB)
+1c416b  R4 = 0x3f800000 (1)
+1c416e  DM(I4,27) = R8
+1c4170  I12 = 0x3d000000 (0.03125)
+1c4173  I15 = 0x0 (0)
+1c4175  I14 = 0x20 (4.48416e-44)
+1c4177  R2 = DM(pre I4,-8)
+1c4179  I11 = 0x3f7eb852 (0.995)
+1c417c  I13 = 0x42c80000 (100)
+1c417f  M12 = 0x3f000000 (0.5)
+1c4182  DM(pre I4,14) = I12
+1c4184  DM(pre I4,-24) = M13
+1c4186  DM(pre I4,-23) = M13
+1c4188  DM(pre I4,-26) = R0
+1c418a  DM(pre I4,19) = I15
+1c418c  DM(pre I4,20) = I15
+1c418e  DM(pre I4,-9) = I15
+1c4190  DM(pre I4,10) = I15
+1c4192  DM(pre I4,-6) = I15
+1c4194  DM(pre I4,-5) = I15
+1c4196  DM(pre I4,-4) = I15
+1c4198  DM(pre I4,13) = I14
+1c419a  DM(pre I4,12) = I14
+1c419c  DM(pre I4,M7) = I14
+1c419e  DM(pre I4,-2) = I14
+1c41a0  DM(pre I4,8) = R2
+1c41a2  DM(pre I4,9) = R2
+1c41a4  DM(pre I4,11) = I11
+1c41a6  DM(pre I4,-3) = I11
+1c41a8  DM(pre I4,-25) = I13
+1c41aa  DM(pre I4,-17) = M12
+1c41ac  DM(I4,M6) = #0x3d000000 (0.03125)
+1c41af  DM(I4,M6) = #0x3f800000 (1)
+1c41b2  DM(I4,M6) = #0x3f800000 (1)
+1c41b5  DM(I4,M6) = R0
+1c41b7  DM(I4,M6) = #0x3f7eb852 (0.995)
+1c41ba  DM(pre I4,M6) = I14
+1c41bc  DM(I4,M6) = R0
+1c41be  DM(pre I4,M6) = I12
+1c41c0  I12 = DM(pre I6,M7)
+1c41c2  I11 = DM(pre I6,-4)
+1c41c4  I14 = DM(pre I6,-3)
+1c41c6  JUMP ind(12,14) (DB)
+1c41c8  I15 = DM(pre I6,-2)
+1c41ca  RFRAME a=0 b=0 c=0 imm=0
+1c41cb  I4 = R4
+1c41cd  I12 = 0x0 (0)
+1c41cf  I4 = I4 + 144
+1c41d2  R2 = DM(pre I4,-29)
+1c41d4  DM(pre I4,-28) = R2
+1c41d6  R2 = DM(pre I4,-27)
+1c41d8  DM(pre I4,-22) = R2
+1c41da  R2 = DM(pre I4,-23)
+1c41dc  DM(pre I4,-19) = R2
+1c41de  R2 = DM(pre I4,-25)
+1c41e0  DM(pre I4,-21) = R2
+1c41e2  R2 = DM(pre I4,-24)
+1c41e4  DM(pre I4,-30) = I12
+1c41e6  DM(pre I4,-13) = I12
+1c41e8  DM(pre I4,-6) = I12
+1c41ea  DM(pre I4,M6) = I12
+1c41ec  I12 = DM(pre I6,M7)
+1c41ee  DM(pre I4,-20) = R2
+1c41f0  R2 = DM(pre I4,-14)
+1c41f2  DM(pre I4,-15) = R2
+1c41f4  R2 = DM(pre I4,-11)
+1c41f6  DM(pre I4,-10) = R2
+1c41f8  R2 = DM(pre I4,-7)
+1c41fa  DM(pre I4,-8) = R2
+1c41fc  R2 = DM(pre I4,-4)
+1c41fe  DM(pre I4,-3) = R2
+1c4200  R2 = DM(I4,M5)
+1c4201  DM(pre I4,M7) = R2
+1c4203  R2 = DM(pre I4,3)
+1c4205  DM(pre I4,-33) = M13
+1c4207  JUMP ind(12,14) (DB)
+1c4209  DM(pre I4,4) = R2
+1c420b  RFRAME a=0 b=0 c=0 imm=0

@@ -1,0 +1,15 @@
+--- /tmp/wt/sharcvm.c.bak	2026-11-24 22:27:51.695082323 +0200
++++ sharcvm.c	2026-11-24 22:27:56.054121404 +0200
+@@ -1393,6 +1393,12 @@
+                 uint32_t vy = hi32(ureg_rd(vm, cc));
+                 int ry = in->b == 4 ? ((vy & mask) == mask) : (vy == mask);
+                 vm->pe[1].astat = (vm->pe[1].astat & ~BTF) | (ry ? BTF : 0);
++            } else if (sim) {
++                /* no complementary register (e.g. MODE1): PEy tests the same register (PRM Type 18a:
++                 * "operates the same in SISD and SIMD"), so BTF is set on both PEs. Without this, the
++                 * float division 0x1c070a run in SIMD (WaveTone table normalisation 0x1c45de) took the
++                 * ELSE branch on PEy only and doubled every odd table sample. */
++                vm->pe[1].astat = (vm->pe[1].astat & ~BTF) | (r ? BTF : 0);
+             }
+             break; }
+         default: trapf(vm, 13, "Type 18 bop %d not supported", in->b); return;

@@ -1,0 +1,11 @@
+node_modules/
+build/
+*.o
+*.a
+__pycache__/
+# Elektron-Firmware (nie ins Repo): Update-Dateien, entschluesselte Abbilder, Zip-Distributionen
+*.syx
+fw/
+*OS*dist*.zip
+*MAIN_OS*.bin
+sec/*.bin

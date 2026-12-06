@@ -1,0 +1,8 @@
+b8135a  I4 = R4
+b8135c  I12 = 0x0 (0)
+b8135e  DM(pre I4,6) = I12
+b81360  DM(pre I4,7) = I12
+b81362  I12 = DM(pre I6,M7)
+b81364  JUMP ind(12,14) (DB)
+b81366  RFRAME a=0 b=0 c=0 imm=0
+b81367  NOP a=0 b=0 c=0 imm=0

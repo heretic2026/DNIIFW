@@ -1,0 +1,30 @@
+1c8560  R2 = DM(0x26739c)
+1c8563  R1 = DM(0x267398)
+1c8566  I4 = R4 ; ADD r1,r1,r2
+1c8569  ADD r2,r1,r2 ; I12 = DM(pre I6,M7)
+1c856c  ADD r0,r1,r2
+1c856e  ADD r2,r0,r2
+1c8570  ADD r12,r0,r2
+1c8572  ADD r2,r12,r2
+1c8574  ADD r8,r12,r2
+1c8576  M4 = 0x21 (4.62428e-44)
+1c8578  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r1,r1,r0 imm=1664
+1c857b  I4 = I4 + 20
+1c857e  ADD r2,r8,r2 ; DM(I4,M4) = R1
+1c8581  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r0,r0,r0 imm=1664
+1c8584  ADD r1,r8,r2 ; DM(I4,M4) = R0
+1c8587  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r12,r12,r0 imm=1664
+1c858a  ADD r2,r1,r2 ; DM(I4,M4) = R12
+1c858d  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r0,r8,r0 imm=1664
+1c8590  ADD r12,r1,r2 ; DM(I4,M4) = R0
+1c8593  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r1,r1,r0 imm=1664
+1c8596  ADD r2,r12,r2 ; DM(I4,M4) = R1
+1c8599  ADD r1,r12,r2
+1c859b  ADD r2,r1,r2
+1c859d  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r0,r12,r0 imm=1664
+1c85a0  DM(0x26739c) = R2
+1c85a3  FEXT r2,r1,r0 imm=1664 ; DM(I4,M4) = R0
+1c85a6  DM(0x267398) = R1
+1c85a9  JUMP ind(12,14) (DB)
+1c85ab  DM(I4,M4) = R2
+1c85ac  RFRAME a=0 b=0 c=0 imm=0

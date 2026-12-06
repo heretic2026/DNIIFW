@@ -1,0 +1,186 @@
+import re,sys,base64,glob,json,zipfile
+def b(p): return base64.b64encode(open(p,'rb').read()).decode()
+s=open('/tmp/hz/pkg/fmdrum-web/synth.html').read()
+def rep(a,b_,cnt=1):
+    global s
+    assert s.count(a)==cnt,(a,s.count(a))
+    s=s.replace(a,b_)
+# default FM TONE rec (Init Patch) from build2
+exec(open('build2.py').read().split("rep={")[0].replace("t=open('tpl_ft2.html').read()",""))   # defines rec
+# ---------- CSS ----------
+rep("</style>","""
+.machines{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.machines button{padding:7px 16px;font-weight:600;letter-spacing:.03em}
+.machines button.cur{background:var(--acc);border-color:var(--acc);color:#1a1205}
+.machines button:disabled{opacity:.4;cursor:not-allowed}
+.machines .hint{margin-left:6px}
+#loadl{display:none}
+body.tone #loadl{display:inline}
+.tonesec{grid-column:1/-1;margin:6px 0 -2px;color:var(--mut);font-size:12px}
+</style>""")
+# ---------- HTML ----------
+rep('<p class="sub">','''<div class="machines" id="machines">
+ <button data-m="tone">FM TONE</button><button data-m="drum" class="cur">FM DRUM</button>
+ <button data-m="wave" disabled title="noch nicht portiert">WAVETONE</button><button data-m="swarm" disabled title="noch nicht portiert">SWARMER</button>
+ <span class="hint" id="mhint"></span>
+</div>
+<p class="sub">''')
+rep(' <label>Lautstärke <b id="volV">60</b>',' <label id="loadl">CPU-Last <b id="load">–</b></label>\n <label id="vcl" style="display:none">Stimmen <select id="voices"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>\n <label>Lautstärke <b id="volV">60</b>')
+# ---------- extra script blocks ----------
+ftlib=open('ftlib.js').read();synth=open('synthcore2.js').read();wk=open('worklet2.js').read()
+for n,v in (('ftlib',ftlib),('synth',synth),('wk',wk)): assert '</script' not in v.lower()
+extra=f'''<script>{ftlib}</script>
+<script type="text/plain" id="synthsrc">{synth}</script>
+<script type="text/plain" id="wksrc">{wk}</script>
+<script>
+const FT_WASM_B64="{b('ft12h.wasm')}",DN2F_B64="{b('dn2f.wasm')}",FT_IMG_B64="{b('ft_img.bin')}",DEF_TONE_REC="{rec.hex()}";
+</script>
+'''
+rep("<script>\nconst WASM_B64=",extra+"<script>\nconst WASM_B64=")
+# ---------- setP forwards chain changes to the FM TONE engine ----------
+rep('const setP=(k,v)=>{put(k,String(v));X.set()};','const setP=(k,v)=>{put(k,String(v));X.set();if(CURM==="tone"&&nodeT)nodeT.port.postMessage({type:"chain",k,v:String(v)});else if(CURM==="tone"&&synthT)synthT.setChain(k,String(v))};')
+rep('let X=null,AC=null,node=null,','let CURM="drum",nodeT=null,synthT=null,analyser=null,tReady=false,X=null,AC=null,node=null,')
+# ---------- tabs / levels ----------
+rep('function buildUI(){\n  const t=$("#tabs");\n  for(const id of Object.keys(HIER)){const b=document.createElement("button");b.textContent=HIER[id].name;b.dataset.id=id;b.onclick=()=>showLevel(id);t.append(b)}\n  showLevel("root");',
+'''const TONE_PAGES={t1:["FM TONE 1",[["ALGO",94,1],["RATIO C",96],["RATIO A",98],["RATIO B",100],["HARM",102],["DTUN",104],["FDBK",106],["MIX",108]]],
+ t2:["FM TONE 2",[["A ATK",114],["A DEC",116],["A END",118],["A LEV",120],["B ATK",122],["B DEC",124],["B END",126],["B LEV",128]]],
+ t3:["FM TONE 3",[["PHRT",110],["A DEL",130],["A TRG",132],["A RST",134],["B DEL",136],["B TRG",138],["B RST",140]]],
+ t4:["FM TONE 4",[["FTUN C",160],["FTUN A",162],["FTUN B1",164],["FTUN B2",166],["KTRK A",168],["KTRK B1",170],["KTRK B2",172]]]};
+const DRUM_OSC=["root","p2","p3","p4"];
+let TREC=Uint8Array.from(DEF_TONE_REC.match(/../g),x=>parseInt(x,16)),DEFTONE={name:"FM TONE Init",rec:Uint8Array.from(TREC),machine:0};
+function buildTabs(){
+  const t=$("#tabs");t.innerHTML="";
+  const add=(id,n)=>{const b=document.createElement("button");b.textContent=n;b.dataset.id=id;b.onclick=()=>showLevel(id);t.append(b)};
+  if(CURM==="tone")for(const id in TONE_PAGES)add(id,TONE_PAGES[id][0]);
+  for(const id of Object.keys(HIER)){if(CURM==="tone"&&DRUM_OSC.includes(id))continue;add(id,HIER[id].name)}
+}
+function buildUI(){
+  buildTabs();
+  showLevel("root");''')
+rep('function showLevel(id){\n  cur=id;cells=[];const g=$("#grid");g.innerHTML="";',
+'''let toneT=0;
+function toneChanged(){clearTimeout(toneT);toneT=setTimeout(postTone,15)}
+function postTone(){if(!tReady)return;const m={type:"preset",words:FTLIB.presetToRecord(TREC),rec:Array.from(TREC),keepChain:true};if(nodeT)nodeT.port.postMessage(m);else if(synthT)synthT.setPreset(m.words,m.rec,true)}
+function toneCell(label,off,plus1){
+  const mx=plus1?7:127,el=document.createElement("div");el.className="cell";
+  const cv=document.createElement("canvas");cv.className="oled";const ctx=mkCtx(cv,32,15);
+  const h=document.createElement("div");h.className="nm";const sp=document.createElement("span");sp.textContent=label;const bb=document.createElement("b");h.append(sp,bb);
+  const r=document.createElement("input");r.type="range";r.min=0;r.max=mx;r.step=1;r.value=Math.min(mx,TREC[off]);
+  const upd=()=>{bb.textContent=TREC[off]+(plus1?1:0)};upd();
+  r.oninput=()=>{TREC[off]=+r.value;TREC[off+1]=0;upd();toneChanged()};
+  el.append(cv,h,r);
+  cells.push({el,cv,ctx,k:null,viz:null,group:null,draw:c=>{const f=Math.min(1,TREC[off]/mx);for(let x=0;x<c.width;x+=2)c.fillRect(x,c.height-2,1,1,1);c.fillRect(0,5,Math.max(1,Math.round(f*(c.width-1))+1),4,1)}});
+  return el;
+}
+function showLevel(id){
+  if(TONE_PAGES[id]){
+    if(CURM!=="tone")return;
+    cur=id;cells=[];const g=$("#grid");g.innerHTML="";
+    for(const [l,o,p] of TONE_PAGES[id][1])g.append(toneCell(l,o,p));
+    for(const b of document.querySelectorAll(".tabs button")) b.classList.toggle("cur",b.dataset.id===id);
+    return;
+  }
+  if(CURM==="tone"&&DRUM_OSC.includes(id))id="p5";
+  cur=id;cells=[];const g=$("#grid");g.innerHTML="";''')
+rep('function drawCell(c){\n  const ctx=c.ctx;ctx.c.fillStyle="#050506";ctx.c.fillRect(0,0,ctx.width,ctx.height);',
+    'function drawCell(c){\n  const ctx=c.ctx;ctx.c.fillStyle="#050506";ctx.c.fillRect(0,0,ctx.width,ctx.height);\n  if(c.draw){c.draw(ctx);return}')
+rep('function drawScope(){\n','function drawScope(){\n  if(CURM==="tone"&&analyser){analyser.getFloatTimeDomainData(scopeBuf);scopeW=0}\n')
+# ---------- audio ----------
+i=s.index('/* ---- audio ---- */');j=s.index('$("#start").onclick=start;')
+audio=r'''/* ---- audio ---- */
+let held=new Set();
+const inflateRawU8=async u8=>new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+async function start(){
+  if(AC) return;
+  AC=new (window.AudioContext||window.webkitAudioContext)({sampleRate:44100,latencyHint:"interactive"});
+  analyser=AC.createAnalyser();analyser.fftSize=2048;analyser.connect(AC.destination);
+  node=AC.createScriptProcessor(1024,0,2);
+  node.onaudioprocess=e=>{
+    const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1);
+    for(let b=0;b<L.length;b+=128){
+      X.render();const o=new Int16Array(X.memory.buffer,X.outbuf(),256);
+      for(let i=0;i<128;i++){L[b+i]=o[2*i]/32768*gain;R[b+i]=o[2*i+1]/32768*gain;scopeBuf[scopeW]=o[2*i]/32768;scopeW=(scopeW+1)%scopeBuf.length}
+    }
+  };
+  if(CURM==="drum")node.connect(AC.destination);
+  await AC.resume();
+  $("#start").textContent="Audio läuft";$("#start").classList.remove("go");
+}
+async function ensure(){if(!AC) await start();else if(AC.state!=="running") await AC.resume()}
+const tcfg=()=>{const m={type:"cfg",voices:+$("#voices").value,gain,bypass:false};if(nodeT)nodeT.port.postMessage(m);else if(synthT){synthT.maxVoices=m.voices;synthT.gain=gain}};
+async function startTone(){
+  if(tReady||startTone.busy)return;startTone.busy=true;
+  const msg=$("#mhint");msg.textContent="FM-TONE-Engine wird geladen …";
+  try{
+    const img=await inflateRawU8(b64(FT_IMG_B64));
+    const SYN=$("#synthsrc").textContent,WK=$("#wksrc").textContent,src=SYN+"\n"+WK;
+    let ok=false;
+    if(AC.audioWorklet){for(const u of [()=>URL.createObjectURL(new Blob([src],{type:"text/javascript"})),()=>"data:text/javascript;base64,"+btoa(unescape(encodeURIComponent(src)))]){try{await AC.audioWorklet.addModule(u());ok=true;break}catch(e){}}}
+    if(ok){
+      nodeT=new AudioWorkletNode(AC,"ft-synth",{outputChannelCount:[2]});
+      await new Promise((res,rej)=>{
+        nodeT.port.onmessage=e=>{const d=e.data;if(d.type==="load"){const l=$("#load");l.textContent=d.pct+" %";l.style.color=d.pct>85?"#ff7a59":""}else if(d.type==="ready")res();else if(d.type==="error")rej(new Error(d.msg))};
+        const w=b64(FT_WASM_B64),dd=b64(DN2F_B64);nodeT.port.postMessage({type:"init",wasm:w.buffer,img:img.slice().buffer,dn2:dd.buffer});
+      });
+    }else{   /* Rückfall: Hauptthread */
+      const Synth=new Function(SYN+";return Synth")();
+      const ex=(await WebAssembly.instantiate(b64(FT_WASM_B64),{})).instance.exports;
+      synthT=new Synth(ex,img,AC.sampleRate,b64(DN2F_B64));
+      const sp=AC.createScriptProcessor(1024,0,2);let ms=0,fr=0;
+      sp.onaudioprocess=e=>{const t0=performance.now();synthT.render(e.outputBuffer.getChannelData(0),e.outputBuffer.getChannelData(1),1024);ms+=performance.now()-t0;fr+=1024;if(fr>=AC.sampleRate/2){const pc=Math.round(100*ms/(1000*fr/AC.sampleRate)),l=$("#load");l.textContent=pc+" %";l.style.color=pc>85?"#ff7a59":"";ms=0;fr=0}};
+      nodeT=null;synthT.spNode=sp;
+    }
+    tReady=true;msg.textContent=ok?"":"(Hauptthread-Modus: Audio-Worklet nicht verfügbar)";
+    tcfg();
+  }catch(err){msg.textContent="Fehler: "+err.message;throw err}
+  finally{startTone.busy=false}
+}
+function wireTone(on){const tgt=nodeT||(synthT&&synthT.spNode);if(!tgt)return;try{tgt.disconnect()}catch(e){}if(on)tgt.connect(analyser)}
+async function switchMachine(m){
+  if(m===CURM)return;
+  await ensure();
+  allNotesOff();
+  if(m==="tone"){
+    $("#mhint").textContent="";
+    await startTone();
+    try{node.disconnect()}catch(e){}
+    CURM="tone";wireTone(true);
+    /* aktuelle Kettenparameter + FM-TONE-Satz an die Engine */
+    const m1={type:"chain",k:"state",v:JSON.stringify(V)};if(nodeT)nodeT.port.postMessage(m1);else synthT.setChain("state",m1.v);
+    postTone();
+  }else{
+    wireTone(false);CURM="drum";
+    try{node.disconnect()}catch(e){}node.connect(AC.destination);
+  }
+  document.body.classList.toggle("tone",CURM==="tone");
+  $("#vcl").style.display=CURM==="tone"?"":"none";
+  for(const b of document.querySelectorAll("#machines button"))b.classList.toggle("cur",b.dataset.m===CURM);
+  buildTabs();showLevel(CURM==="tone"?"t1":"root");
+}
+function allNotesOff(){for(const n of [...held])off(n);held.clear();if(CURM==="tone"){if(nodeT)nodeT.port.postMessage({type:"panic"});else if(synthT)synthT.allOff()}}
+function mOn(n,v){if(CURM==="tone"){const m={type:"on",note:n,vel:(v||+$("#vel").value)/127};if(nodeT)nodeT.port.postMessage(m);else if(synthT)synthT.noteOn(m.note,m.vel)}else X.midi(0x90,n,v||+$("#vel").value)}
+function mOff(n){if(CURM==="tone"){if(nodeT)nodeT.port.postMessage({type:"off",note:n});else if(synthT)synthT.noteOff(n)}else X.midi(0x80,n,0)}
+async function on(n,v){await ensure();if(CURM==="tone"&&!tReady)return;mOn(n,v);held.add(n)}
+function off(n){mOff(n);held.delete(n)}
+for(const b of document.querySelectorAll("#machines button"))b.onclick=()=>{if(!b.disabled)switchMachine(b.dataset.m).catch(e=>{$("#mhint").textContent="Fehler: "+e.message})};
+$("#voices").onchange=tcfg;
+'''
+s=s[:i]+audio+s[j:]
+# loop/hit helper
+rep('const tick=()=>{const n=+$("#note").value;X.midi(0x90,n,+$("#vel").value);setTimeout(()=>X.midi(0x80,n,0),Math.min(300,+$("#gap").value*0.45))};',
+    'const tick=()=>{const n=+$("#note").value;mOn(n);setTimeout(()=>mOff(n),Math.min(300,+$("#gap").value*0.45))};')
+rep('$("#vol").oninput=e=>{gain=+e.target.value/100;$("#volV").textContent=e.target.value};','$("#vol").oninput=e=>{gain=+e.target.value/100;$("#volV").textContent=e.target.value;if(CURM==="tone"&&tReady)tcfg()};')
+# ---------- presets ----------
+rep('''function applyPreset(p){
+  const st=toState(p.rec);setP("state",JSON.stringify(st));''','''const CURMN=["FM TONE","WAVETONE","FM DRUM","SWARMER"];
+async function applyPreset(p){
+  if(p.machine===0||p.machine===2){const want=p.machine===0?"tone":"drum";if(want!==CURM){try{await switchMachine(want)}catch(e){$("#pmsg").textContent="Fehler: "+e.message;return}}}
+  const st=toState(p.rec);if(p.machine===0)st.l1dest=st.l2dest=st.l3dest=0;setP("state",JSON.stringify(st));
+  if(p.machine===0){TREC=Uint8Array.from(p.rec);postTone()}''')
+rep('$("#pmsg").textContent="Preset: "+p.name+(p.machine===2?"":"  (Achtung: keine FM-DRUM-Maschine, Klang kann abweichen)");',
+    '$("#pmsg").textContent="Preset: "+p.name+" ("+(CURMN[p.machine]||"?")+")"+(p.machine===0||p.machine===2?"":"  – diese Maschine ist noch nicht portiert, Klang weicht ab");')
+rep('o.textContent=p.name||p.file;','o.textContent=(p.name||p.file)+" · "+(CURMN[p.machine]||"?");')
+rep('$("#init").onclick=()=>{','$("#init").onclick=()=>{if(CURM==="tone"){applyPreset(DEFTONE);return}')
+rep('<title>Digitone II FM DRUM – Testbank</title>','<title>Digitone II – FM TONE / FM DRUM Testbank</title>')
+rep('<h1>Digitone II FM DRUM – Testbank</h1>','<h1>Digitone II – Testbank (FM TONE · FM DRUM)</h1>')
+open(sys.argv[1],'w').write(s);print(len(s))

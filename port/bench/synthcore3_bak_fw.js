@@ -1,0 +1,340 @@
+/* Synth v2: FM-TONE-Stimme (gelifteter Firmware-Code, Wasm) -> Stimmenkette (Filter, Amp, LFO, BR, OD, BW ...) aus dem
+   bitgleichen FM-DRUM-Port (dn2x.wasm). Je Stimme eine Ketteninstanz; die Oszillatorstufe der Kette wird durch die FM-TONE-Stimme ersetzt. */
+class Synth {
+  static NV = 16;   /* Stimmen (wie am Gerät); wie viele davon gespielt werden, entscheidet der Selbsttest */
+  constructor(wasmBytes, imgBytes, sampleRate, dn2Bytes) {
+    this.e = (wasmBytes && wasmBytes.ft_init) ? wasmBytes : new WebAssembly.Instance(new WebAssembly.Module(wasmBytes), {}).exports; this.e.ft_init();
+    const mem = this.e.memory.buffer, l1p = this.e.ft_l1(), ddp = this.e.ft_ddr();
+    new Uint8Array(mem, l1p, 0x160000).set(imgBytes.subarray(0, 0x160000));
+    new Uint8Array(mem, ddp, 0x200000).set(imgBytes.subarray(0x160000, 0x360000));
+    if (imgBytes.length > 0x360000 && this.e.ft_l2) new Uint8Array(mem, this.e.ft_l2(), 0x100000).set(imgBytes.subarray(0x360000, 0x360000 + Math.min(0x100000, imgBytes.length - 0x360000)));   /* L2: WaveTone-Wellentabellen */
+    this.mach = 0;   /* 0 = FM TONE, 1 = WAVETONE, 3 = SWARMER */
+    this.L1 = new Uint32Array(mem, l1p, 0x160000 / 4); this.DF = new Float32Array(mem, ddp, 0x200000 / 4);
+    this.sr = sampleRate; this.maxVoices = 3; this.gain = 0.6; this.vol = 110; this.volMod = new Float32Array(Synth.NV); this.oscGain = 1; this.age = 0; this.oct = 0;
+    this.vs = []; this.chain = []; this.ov = [];
+    this.dmod = new WebAssembly.Module(dn2Bytes);
+    for (let v = 0; v < Synth.NV; v++) {
+      this.vs.push({ on: false, held: false, note: 60, vel: 1, pendOn: false, pendOff: false, age: 0, quiet: 0 });
+      this.chain.push(this.mkChain(v));
+    }
+    this.state = null;
+    this.qL = new Float32Array(8192); this.qR = new Float32Array(8192); this.qw = 0; this.qr = 0; this.frac = 0;
+    this.mixL = new Float32Array(128); this.mixR = new Float32Array(128);
+    /* Die gelifterte FM-TONE-Engine rechnet wie die Hardware mit 48 kHz, die Kette (FM-DRUM-Port) mit 44,1 kHz:
+       Oszillatorsignal je Stimme mit einem Sinc-Interpolator (32 Taps, Kaiser) von 48 auf 44,1 kHz umrechnen. */
+    this.rsStep = 48000 / 44100; this.rsBuf = []; this.rsW = []; this.rsPos = []; this.rsTmp = new Float32Array(32);
+    for (let v = 0; v < Synth.NV; v++) { this.rsBuf.push(new Float32Array(2048)); this.rsW.push(0); this.rsPos.push(0); this.rsReset(v); }
+    if (!Synth.RSH) Synth.RSH = Synth.mkKernel();
+    this.lfoG = { ph: [0, 0, 0], inc: [0, 0, 0], rng: null };
+    /* VELOCITY TO VOL: fünf Tabellen à 128 Werte (OFF, LOG, LIN, EXP, EXP 2) im DDR des DSP (0x8045a6c8); der DSP multipliziert
+       den Stimmpegel mit Tabelle[Kurve][Velocity] (Kurve je Stimme im Frame-Wort 0x54+2r, Velocity in 0x34+2r) */
+    this.vcT = new Float32Array(640); { const o = 0x160000 + (0x8045a6c8 - 0x80400000), dv = new DataView(imgBytes.buffer, imgBytes.byteOffset + o, 2560); for (let i = 0; i < 640; i++) { const x = dv.getFloat32(4 * i, true); this.vcT[i] = isFinite(x) ? x : 1; } }
+    this.ts = Synth.defTS(); this.held = []; this.monoV = -1; this.lastV = -1; this.bpmV = 120; this.stObj = null;
+  }
+  static defTS() { return { play: 0, prio: 0, vcur: 4, port: 0, ptim: 39, ptype: 0, pslope: 0, pamt: 100, pstyle: 0, pgate: 0, kt: [], vm: [], ptab: null }; }
+  /* Spur-Einstellungen des Presets (Spielmodus, Notenpriorität, Anschlagskurve, Portamento, Keytracking, Velocity-Mod) */
+  setTrack(ts) { const o = Synth.defTS(); for (const k in ts) if (ts[k] !== undefined) o[k] = ts[k]; this.ts = o; if (o.play < 2) { this.held = []; this.monoV = -1; } }
+  setBpm(b) { this.bpmV = +b || 120; if (!this.kv) this.kv = new Map(); this.kv.set('bpm', String(this.bpmV)); for (const X of this.chain) X.bpm(this.bpmV); }
+  static mkKernel() {   /* 1024 Phasen x 32 Taps, Grenzfrequenz 20,6 kHz (bezogen auf 48 kHz), jede Phase auf Gleichanteil 1 normiert */
+    const P = 1024, T = 32, fc = 0.43, beta = 8, h = new Float32Array(P * T);
+    const I0 = x => { let s = 1, t = 1; for (let k = 1; k < 30; k++) { t *= (x / (2 * k)) * (x / (2 * k)); s += t; } return s; }, i0b = I0(beta);
+    for (let p = 0; p < P; p++) { const fr = p / P; let sum = 0;
+      for (let k = 0; k < T; k++) { const d = k - 15 - fr, x = 2 * fc * d, sn = Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x), r = d / 16.5;
+        const w = Math.abs(r) >= 1 ? 0 : I0(beta * Math.sqrt(1 - r * r)) / i0b; h[p * T + k] = 2 * fc * sn * w; sum += h[p * T + k]; }
+      for (let k = 0; k < T; k++) h[p * T + k] /= sum; }
+    return h;
+  }
+  rsReset(v) { this.rsBuf[v].fill(0); this.rsW[v] = 32; this.rsPos[v] = 16; }
+  osc(v, out) {       // 32 Samples bei 44,1 kHz (aus dem 48-kHz-Signal der FM-TONE-Stimme)
+    const B = this.rsBuf[v], H = Synth.RSH, st = this.rsStep; let pos = this.rsPos[v], w = this.rsW[v];
+    for (let i = 0; i < 32; i++) {
+      const ip = Math.floor(pos);
+      while (w <= ip + 17) { const t = this.rsTmp; this.oscBlock(v, t); for (let k = 0; k < 32; k++) { const j = (w + k) & 1023; B[j] = t[k]; B[j + 1024] = t[k]; } w += 32; }   /* gespiegelt: Lesen ohne Maskierung */
+      const ph = Math.round((pos - ip) * 1024); let base = ip - 15, hp;
+      if (ph >= 1024) { base++; hp = 0; } else hp = ph * 32;
+      const b0 = base & 1023; let acc = 0; for (let k = 0; k < 32; k++) acc += B[b0 + k] * H[hp + k];
+      out[i] = acc; pos += st;
+    }
+    this.rsPos[v] = pos; this.rsW[v] = w;
+  }
+  mkChain(vi) {   /* frische Instanz: kein Speicherleck wie bei wiederholtem init(), und feste Adressen der Parameter-Strukturen */
+    let mref = null; const self = this;
+    const imp = { env: { js_cos: Math.cos, js_sin: Math.sin, js_tan: Math.tan, js_acos: Math.acos, js_atan: Math.atan, js_pow: Math.pow, js_exp: Math.exp, js_log: Math.log, js_tanh: Math.tanh, js_atan2: Math.atan2,
+      ext_osc: (p0, buf) => self.osc(vi, new Float32Array(mref.buffer, buf, 32)) } };
+    const X = new WebAssembly.Instance(this.dmod, imp).exports; mref = X.memory; X.init(); new DataView(X.memory.buffer).setInt32(504492, 1, true);   /* FM-DRUM-Oszillator der Kette überspringen (wird durch FM TONE ersetzt) */
+    if (!this.snap) this.snap = new Uint8Array(X.memory.buffer).slice(); this.writeFine(X, 'type', 0); return X;
+  }
+  static utf8(s) { const o = []; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c < 128) o.push(c); else if (c < 2048) o.push(192 | (c >> 6), 128 | (c & 63)); else o.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); } return Uint8Array.from(o); }   /* TextEncoder gibt es im AudioWorklet nicht */
+  l1i(a) { return (a - 0x240000) >> 2; }
+  put(X, a, b) { const m = new Uint8Array(X.memory.buffer), p = X.iobuf(); let o = 0; for (const s of b === undefined ? [a] : [a, b]) { const u = Synth.utf8(s); m.set(u, p + o); o += u.length; m[p + o++] = 0; } }
+  /* Feinauflösung: die gepatchte Kette liest diese Felder als Bruchteil (Float) aus einem reservierten Bereich (Ende des iobuf) */
+  static FINE = { type: 0, freq: 4, reso: 8, atk: 12, dec_f: 16, sus_f: 20, rel_f: 24, del_f: 28, env: 32, over: 104 };
+  static DEF = { type: 0, freq: 127, reso: 0, atk: 0, dec_f: 64, sus_f: 127, rel_f: 64, del_f: 0, env: 64, over: 0 };
+  static AREA = 504368;
+  static LFO_ST = 570672 + 143432;     /* LFO-Zustand Stimme 0, je LFO 28 Bytes: Phase (0..21600000), Fade, Ausgang ... */
+  static LFO_FLAG = 570672 + 143768;   /* je LFO 1 Byte: Zustand initialisiert */
+  static LFO_RNG = 0xae6d4;            /* gemeinsamer Zufallsgenerator der LFOs (2 Wörter) */
+  writeFine(X, k, v) {
+    if (Synth.FINE[k] === undefined || !isFinite(v)) return;
+    const W = this.fineTab || (this.fineTab = new WeakMap()); let t = W.get(X); if (!t) W.set(X, t = { ...Synth.DEF });
+    t[k] = Math.max(0, Math.min(127.99, v));
+    const dv = new DataView(X.memory.buffer);
+    for (const f in Synth.FINE) dv.setFloat32(Synth.AREA + Synth.FINE[f], t[f] - Math.min(127, Math.max(0, Math.round(t[f]))), true);   /* Bruchteil zur Ganzzahl der Kette (Modulationen bleiben erhalten) */
+  }
+  /* Keytrack beim Comb-Filter: die Kette rechnet den Keytrack in Frequenz-Einheiten des Multimode-Filters (10,57 Einheiten/Oktave).
+     Der Comb hat ~11,9 Einheiten/Oktave, deshalb lief er bei KEY.T 100 nur mit 0,89 Oktaven pro Oktave mit; am Gerät folgt er 1:1
+     (F017 ORCH17: Comb bei ~705 Hz statt ~560 Hz). Tabelle Keytrack-Wert -> Faktor (414896) für Comb-Typen 3/5 entsprechend skalieren. */
+  static KT_TAB = 414896;
+  combKT(X, ft) {
+    if (!this.ktab0) this.ktab0 = new Float32Array(this.snap.buffer.slice(Synth.KT_TAB, Synth.KT_TAB + 512));
+    const t = new Float32Array(X.memory.buffer, Synth.KT_TAB, 128), sc = (ft === 3 || ft === 5) ? 12 / (0.0826 * 127) : 1;
+    for (let i = 0; i < 128; i++) t[i] = this.ktab0[i] * sc;
+  }
+  chainSet(X, k, val) {
+    if (k === 'bpm') { X.bpm(+val || 120); return; }
+    const dvF = () => new DataView(X.memory.buffer);
+    if (/^l[123]mult$/.test(k)) { const m = Math.max(0, Math.min(23, Math.round(+val) || 0)); dvF().setInt32(504480 + 4 * (+k[1] - 1), m >= 12 ? 1 : 0, true); val = m % 12; }   /* gepatchte Kette (dn2r): Merker je LFO "fest 120 BPM" */
+    else if (k === 'vsens') val = 0;
+    else if (k === 'state') { try { const o = JSON.parse(val); for (let n = 1; n <= 3; n++) { const q = 'l' + n + 'mult'; if (o[q] !== undefined) { const m = Math.max(0, Math.min(23, Math.round(+o[q]) || 0)); dvF().setInt32(504480 + 4 * (n - 1), m >= 12 ? 1 : 0, true); o[q] = m % 12; } } o.vsens = 0; o.lfosync = 0; val = JSON.stringify(o); } catch (e) {} }
+    if (k === 'state' || k === 'ftype') { let ft; try { ft = k === 'ftype' ? +val : JSON.parse(val).ftype; } catch (e) {} if (ft !== undefined && isFinite(ft)) this.combKT(X, +ft); }
+    this.put(X, k, String(val)); X.set();
+    if (k === 'state') { try { const o = JSON.parse(val); for (const f in Synth.FINE) if (o[f] !== undefined) this.writeFine(X, f, +o[f]); } catch (e) {} }
+    else if (Synth.FINE[k] !== undefined) this.writeFine(X, k, +val);
+    else if (/^l[123](dest|dep)$/.test(k) && this.fineTab && this.fineTab.get(X)) this.writeFine(X, 'type', this.fineTab.get(X).type);   /* Bruchteile nach Ziel-/Tiefenwechsel wiederherstellen */
+  }
+  setChain(k, val) {
+    if (k === 'state') { const b = this.kv && this.kv.get('bpm'); this.kv = new Map(); this.kv.set('state', String(val)); if (b) this.kv.set('bpm', b); try { this.stObj = JSON.parse(val); } catch (e) {} } else { if (!this.kv) this.kv = new Map(); this.kv.delete(k); this.kv.set(k, String(val)); }
+    for (const X of this.chain) this.chainSet(X, k, val);
+    for (let v = 0; v < Synth.NV; v++) { const s = this.vs[v]; if (s.on && s.cmods && (k === 'state' || s.cmods.has(k))) this.applyChainMods(v); }
+  }
+  resetChain(v) {      /* Kettenstimme v komplett neu starten (alte Release-Reste würden sonst als zweite Stimme mitlaufen) */
+    const X = this.chain[v]; new Uint8Array(X.memory.buffer).set(this.snap); this.writeFine(X, 'type', 0); this.fineTab.delete(X); this.writeFine(X, 'type', 0);   /* Zustand aus dem Abbild nach init() wiederherstellen (kein Speicherleck, kein neues Instanzieren) */
+    if (this.kv) for (const [k, val] of this.kv) this.chainSet(X, k, val);
+  }
+  /* LFO -> FM-TONE-Parameter: die Kette liefert den LFO-Wert (inkl. Fade) pro Stimme, hier wird der
+   * Parameter (Rohwert 0..127.99, ALGO 0..7) moduliert und als DSP-Wort in den Parameterblock der Stimme geschrieben. */
+  setToneLfo(k, id, dep) { (this.tlfo || (this.tlfo = [null, null, null]))[k] = ((id >= 33 && id <= 72) || id === 96) ? { id, dep: +dep || 0 } : null; this.tlfoOn = this.tlfo.some(x => x); }
+  applyToneLfo(v) {
+    const FTL = (typeof FTLIB !== 'undefined') ? FTLIB : require('./ftlib.js'), WTL = this.mach === 1 ? ((typeof WTLIB !== 'undefined') ? WTLIB : require('./wtlib.js')) : this.mach === 3 ? ((typeof SWLIB !== 'undefined') ? SWLIB : require('./swlib.js')) : null;
+    const dv = new DataView(this.chain[v].memory.buffer), acc = new Map(), prev = this.tmod || (this.tmod = Array.from({ length: Synth.NV }, () => new Set()));
+    const sm = this.vs[v].mods; if (sm) for (const [id, d] of sm) if ((id >= 33 && id <= 72)) acc.set(id, (acc.get(id) || 0) + d);
+    for (let k = 0; k < 3; k++) { const t = this.tlfo && this.tlfo[k]; if (!t) continue; const o = dv.getInt32(0xae580 + 0x1c * k, true) / 2147483648; acc.set(t.id, (acc.get(t.id) || 0) + t.dep * o); }
+    const ids = new Set([...acc.keys(), ...prev[v]]), rec = this.trec, w = {};
+    this.volMod[v] = (acc.get(96) || 0) + ((sm && sm.get(96)) || 0);   /* LFO -> AMP VOL (Anzeige-Einheiten), wirkt in genChunk */
+    for (const id of ids) {
+      if (id === 96) continue;
+      const base = (rec[28 + 2 * id] << 8) | rec[29 + 2 * id], m = acc.get(id) || 0;
+      let r = base;
+      if (WTL) { r = Math.max(0, Math.min(0x7fff, Math.round(base + m * 256))); WTL.idToWords(id, r, w); continue; }
+      if (id === 33) { const a = Math.max(0, Math.min(7, Math.round((base >> 8) + m * 8 / 128))); r = a << 8; }
+      else r = Math.max(0, Math.min(0x7fff, Math.round(base + m * 256)));
+      FTL.slotToWords(id - 8, r, w);
+    }
+    for (const k in w) this.L1[this.l1i(0x2554b8 + 0x234 * v + 4 * k)] = w[k] >>> 0;
+    prev[v] = new Set(acc.keys());
+  }
+  setMachine(m) {
+    m = (m === 1 || m === 3) ? m : 0; if (m === this.mach) return;
+    if (m === 1 && !this.e.wt_upd) return;
+    if (m === 3 && !this.e.sw_upd) return;
+    if (m === 3 && !this.swWarm) { for (let i = 0; i < 8; i++) this.e.sw_trig(15); this.swWarm = 1; }   /* gemeinsamer Zufallsgenerator der Startphasen: frisch gebootet liefert er bei den ersten Anschlägen nur Nullen (alle 7 Oszillatoren phasengleich) */
+    for (let v = 0; v < Synth.NV; v++) { const s = this.vs[v]; if (s.on) { s.on = false; this.chain[v].midi(0x80, s.cnote, 0); } s.pendOn = s.pendOff = false; this.rsReset(v); }
+    this.mach = m; if (this.tmod) this.tmod = null; this.held = []; this.monoV = -1; this.lastV = -1;
+  }
+  setPreset(words, rec, keepChain, mach) {
+    if (mach !== undefined) this.setMachine(mach);
+    this.trec = Uint8Array.from(rec); this.vol = ((rec[28 + 192] << 8) | rec[29 + 192]) / 256;
+    for (let v = 0; v < Synth.NV; v++) for (const w in words) this.L1[this.l1i(0x2554b8 + 0x234 * v + 4 * w)] = words[w] >>> 0;
+    this.oct = (rec[0xFB] > 127 ? rec[0xFB] - 256 : rec[0xFB]);
+    if (!keepChain) this.setChain("state", JSON.stringify(Synth.toState(rec)));
+  }
+  static toState(rec) {
+    const FMD = {33:"tune",34:"stim",35:"sdep",36:"fold",37:"algo",38:"fdbk",39:"opc",40:"opab",41:"deca",42:"enda",43:"rata",44:"moda",45:"decb",46:"endb",47:"ratb",48:"modb",49:"hold",56:"dec",58:"phc",57:"lev",59:"nrst",60:"nrm",61:"nhld",53:"ndec",51:"nbase",52:"nwdth",62:"gran",54:"nlev"};
+    const TRK = {76:"env",77:"del_f",78:"atk",79:"dec_f",80:"sus_f",81:"rel_f",82:"keyt",83:"base",84:"wdth",85:"rset_f",87:"aatk",88:"ahold",89:"adec",90:"asus",91:"arel",97:"amode",98:"arset",105:"bwrt",104:"over",106:"odrt",102:"srr",103:"srrt"};
+    const ONOFF = new Set(["nrst","nrm","rset_f","arset","amode","bwrt","odrt","srrt"]);
+    const fv = rec[245], raw = i => (rec[28 + 2 * i] << 8) | rec[29 + 2 * i], st = {}, rnd = Math.round;
+    for (const [i, k] of Object.entries({ ...FMD, ...TRK })) { const v = (Synth.FINE[k] !== undefined) ? raw(+i) / 256 : rnd(raw(+i) / 256); st[k] = ONOFF.has(k) ? (v ? 1 : 0) : (k === "algo" ? Math.min(v, 6) : Math.min(v, 127)); }
+    st.ftype = fv <= 5 ? fv : 0; st.freq = raw(74) / 256; st.reso = raw(75) / 256; if (fv === 0 || fv === 4 || fv === 3 || fv === 5) st.type = raw(73) / 256;
+    if (fv === 2) { st.type = raw(75) / 256; st.reso = raw(73) / 256; }   /* Equalizer: Preset-Id 75 = GAIN, 73 = Q; die Kette rechnet GAIN im Feld 'type', Q im Feld 'reso' (an 808SN/808RS-Aufnahmen geprüft) */   /* bei Comb-/Comb+ ist das der LPF im Rückkopplungszweig */
+    const br = raw(101) >> 8; st.br = br <= 16 ? br : 0; st.level = 100; st.oct = rec[0xFB] > 127 ? rec[0xFB] - 256 : rec[0xFB];   /* Transponierung: wirkt in der Kette auf den Keytrack */ st.lfopoly = rec[0x144] ? 1 : 0;
+    const DKEYS = null;
+    for (let n = 0; n < 3; n++) { const p = "l" + (n + 1), r = b => raw(b + n);
+      st[p + "spd"] = (r(1) - 16384) / 256; st[p + "fade"] = (r(9) - 16384) / 256; st[p + "dep"] = Math.max(-128, Math.min(127.99, (r(29) - 16384) / 128));   /* Feinwerte: die Kette nimmt Bruchzahlen direkt */
+      const m = r(5) >> 8; st[p + "mult"] = Math.min(23, m); st[p + "wave"] = Math.min(6, r(17) >> 8); st[p + "mode"] = Math.min(4, r(25) >> 8); st[p + "sph"] = r(21) >> 8; st[p + "dest"] = 0; }
+    st.lfosync = 0;
+    return st;
+  }
+  allocVoice() {
+    let v = -1;
+    for (let i = 0; i < this.maxVoices; i++) if (!this.vs[i].on) { v = i; break; }
+    if (v < 0) { let o = 1e18; for (let i = 0; i < this.maxVoices; i++) if (this.vs[i].age < o) { o = this.vs[i].age; v = i; } }
+    return v;
+  }
+  /* PLAY MODE: 0 POLY, 1 POLY M.LFO, 2 MONO, 3 MONO LEG. – bei MONO eine Stimme mit Notenstapel (MONO NOTE PRIO: LAST/LOW/HIGH) */
+  noteOn(note, vel) {
+    const ts = this.ts;
+    if (ts.play < 2) return this.voiceOn(this.allocVoice(), note, vel);
+    const before = this.held.filter(n => n !== note).length; this.held = this.held.filter(n => n !== note); this.held.push(note);
+    if (this.prioNote() !== note) return this.monoV;                 /* neue Taste hat keine Priorität: klingende Note bleibt */
+    let v = this.monoV; const s = v >= 0 ? this.vs[v] : null;
+    if (ts.play === 3 && s && s.on && s.held && before > 0) { this.legato(v, note); return v; }   /* MONO LEG.: gebunden, kein Neuanschlag */
+    for (let i = 0; i < Synth.NV; i++) if (i !== v && this.vs[i].on) { this.vs[i].on = false; this.chain[i].midi(0x80, this.vs[i].cnote, 0); }
+    if (v < 0 || v >= this.maxVoices) v = 0;
+    this.monoV = v; return this.voiceOn(v, note, vel);
+  }
+  prioNote() { const h = this.held; if (!h.length) return -1; const p = this.ts.prio; return p === 1 ? Math.min(...h) : p === 2 ? Math.max(...h) : h[h.length - 1]; }
+  /* Portamento (Firmware 0x40138944): Ausgangstonhöhe je TYPE – TRACK: zuletzt angeschlagene Stimme der Spur, VOICE: eigene Stimme,
+     LEGATO ONLY: wie TRACK, aber nur wenn noch eine Taste gehalten ist */
+  glideFrom(v, anyHeld) {
+    const ts = this.ts; if (!ts.port) return null;
+    if (ts.ptype === 1) { const s = this.vs[v]; return s.pcOk ? s.pc : null; }
+    if (ts.ptype === 2 && !anyHeld) return null;
+    const lv = this.lastV; if (lv < 0 || !this.vs[lv].pcOk) return null; return this.vs[lv].pc;
+  }
+  glideStart(s, from, note) { s.pt = note; s.g1 = from == null ? 0 : (from - note) * this.ts.pamt / 100; s.gp = s.g1 ? 0 : 1; s.pc = note + s.g1; s.pcOk = true; }
+  glideTick(s) {      /* einmal je 32-Sample-Block bei 48 kHz (= ein Frame der Firmware) */
+    const ts = this.ts; if (s.gp >= 1 || !ts.port) { s.gp = 1; if (s.pt !== undefined) s.pc = s.pt; return; }
+    if (ts.pstyle) { const d3 = Math.round(s.g1), x = s.pt + d3 * (1 - s.gp); s.pc = d3 > 0 ? Math.ceil(x - 1e-7) : Math.floor(x + 1e-7); }   /* GLISSANDO: Halbtonstufen */
+    else s.pc = s.pt + s.g1 * (1 - s.gp);
+    if (ts.pgate && !s.held) return;                                     /* GATING: ohne gehaltene Taste bleibt das Glide stehen */
+    const T = ts.ptab ? ts.ptab[Math.max(0, Math.min(127, ts.ptim | 0))] / 2147483648 : 1;
+    let d; if (ts.pslope) d = T;                                          /* CONSTANT TIME: feste Dauer */
+    else { const n = Math.floor(Math.abs(s.g1)); if (!n) d = 1; else { d = T / n; d = d > 1 / 36 ? 1 : d * 36; } }   /* CONSTANT RATE: 36 Halbtöne in der Zeit von CONSTANT TIME */
+    s.gp = Math.min(1, s.gp + d);
+  }
+  legato(v, note) {   /* Tonwechsel ohne Neuanschlag (Hüllkurven laufen weiter) */
+    const s = this.vs[v]; this.glideStart(s, this.ts.port ? s.pc : null, note); s.note = note;
+    this.calcMods(s); this.volMod[v] = (s.mods && s.mods.get(96)) || 0; this.applyChainMods(v);
+  }
+  /* Keytracking und Velocity-Mod (Firmware-Kernel 0x400db3cc, EMAC fraktional): Änderung = Tiefe x (Note - 60) / 8 bzw. Tiefe x Velocity / 128,
+     auf den Parameterwert des Ziels (0..127,99) */
+  calcMods(s) {
+    const ts = this.ts, m = new Map(), vel = Math.max(0, Math.min(127, Math.round(s.vel * 127)));
+    for (const e of ts.vm || []) if (e && e.id) m.set(e.id, (m.get(e.id) || 0) + e.dep * vel / 128);
+    for (const e of ts.kt || []) if (e && e.id) m.set(e.id, (m.get(e.id) || 0) + e.dep * (s.note - 60) / 8);
+    s.mods = m.size ? m : null;
+  }
+  static MODK = { 73: 'type', 74: 'freq', 75: 'reso', 76: 'env', 77: 'del_f', 78: 'atk', 79: 'dec_f', 80: 'sus_f', 81: 'rel_f', 82: 'keyt', 83: 'base', 84: 'wdth', 87: 'aatk', 88: 'ahold', 89: 'adec', 90: 'asus', 91: 'arel', 102: 'srr', 104: 'over',
+    1: 'l1spd', 2: 'l2spd', 3: 'l3spd', 9: 'l1fade', 10: 'l2fade', 11: 'l3fade', 21: 'l1sph', 22: 'l2sph', 23: 'l3sph', 29: 'l1dep', 30: 'l2dep', 31: 'l3dep' };
+  baseOf(k) { if (this.kv && this.kv.has(k)) return this.kv.get(k); return this.stObj ? this.stObj[k] : undefined; }
+  applyChainMods(v) {
+    const s = this.vs[v], X = this.chain[v], pm = s.cmods || new Map(), nm = new Map(), ft = +this.baseOf('ftype');
+    if (s.mods) for (const [id, d] of s.mods) { let k = Synth.MODK[id]; if (!k) continue; if (ft === 2) { if (id === 73) k = 'reso'; else if (id === 75) k = 'type'; } nm.set(k, (nm.get(k) || 0) + d); }
+    for (const k of new Set([...pm.keys(), ...nm.keys()])) {
+      const b = +this.baseOf(k); if (!isFinite(b)) continue; const d = nm.get(k) || 0;
+      let lo = 0, hi = 127.99, f = 1; if (/^l[123](spd|fade)$/.test(k)) { lo = -64; hi = 63.99; } else if (/^l[123]dep$/.test(k)) { lo = -128; hi = 127.99; f = 2; }
+      let x = Math.max(lo, Math.min(hi, b + d * f)); if (Synth.FINE[k] === undefined && !/^l[123]/.test(k)) x = Math.round(x);
+      this.chainSet(X, k, x);
+    }
+    s.cmods = nm.size ? nm : null;
+  }
+  voiceOn(v, note, vel) {
+    const ts = this.ts; let anyHeld = this.held.length > 1; for (let i = 0; i < Synth.NV; i++) if (i !== v && this.vs[i].on && this.vs[i].held) anyHeld = true;
+    const from = this.glideFrom(v, anyHeld);
+    const s = this.vs[v]; if (s.used) { this.resetChain(v); s.cmods = null; } this.rsReset(v); s.used = true; s.on = true; s.held = true; s.vg = -1; s.note = note; s.vel = vel; s.pendOn = true; s.pendOff = false; s.age = ++this.age; s.quiet = 0; s.rel = 0;
+    const X = this.chain[v]; s.cnote = Math.max(0, Math.min(127, note + (this.chainOff !== undefined ? this.chainOff : 0))); X.midi(0x90, s.cnote, Math.max(1, Math.round(vel * 127)));
+    /* Die Kette setzt beim Start einer freien Stimme ihre LFOs zurück. Am Gerät laufen die LFOs (FREE/HOLD) aber im Hintergrund weiter:
+       Phase und Zufallszustand des durchlaufenden LFOs einsetzen und den "schon initialisiert"-Merker setzen. TRIG/ONE/HALF setzen danach selbst zurück. */
+    const dv = new DataView(X.memory.buffer), G = this.lfoG;
+    for (let k = 0; k < 3; k++) { dv.setInt32(Synth.LFO_ST + 28 * k, G.ph[k], true); dv.setUint8(Synth.LFO_FLAG + k, 1); }
+    if (G.rng) { dv.setInt32(Synth.LFO_RNG, G.rng[0], true); dv.setInt32(Synth.LFO_RNG + 4, G.rng[1], true); }
+    this.glideStart(s, from, note);
+    s.vcg = this.vcT[Math.max(0, Math.min(4, ts.vcur | 0)) * 128 + Math.max(0, Math.min(127, Math.round(vel * 127)))];   /* VELOCITY TO VOL */
+    this.calcMods(s); this.volMod[v] = (s.mods && s.mods.get(96)) || 0; this.applyChainMods(v);
+    this.lastV = v;
+    return v;
+  }
+  noteOff(note) {
+    if (this.ts.play >= 2) {
+      const i = this.held.indexOf(note); if (i >= 0) this.held.splice(i, 1);
+      const v = this.monoV; if (v < 0) return; const s = this.vs[v]; if (!s.on || !s.held || s.note !== note) return;
+      if (this.held.length) { this.legato(v, this.prioNote()); return; }   /* zurück zur gehaltenen Taste, ohne Neuanschlag */
+      s.held = false; s.pendOff = true; this.chain[v].midi(0x80, s.cnote, 0); return;
+    }
+    for (let i = 0; i < this.maxVoices; i++) { const s = this.vs[i]; if (s.on && s.held && s.note === note) { s.held = false; s.pendOff = true; this.chain[i].midi(0x80, s.cnote, 0); } } }
+  allOff() { this.held = []; for (let i = 0; i < Synth.NV; i++) { const s = this.vs[i]; if (s.on) { s.held = false; s.pendOff = true; this.chain[i].midi(0x80, s.cnote, 0); } } }
+  static volG(x) { x = Math.max(0, Math.min(127.996, x)) / 110; return x * x; }
+  static f2b(x) { const b = Synth._fb || (Synth._fb = new DataView(new ArrayBuffer(4))); b.setFloat32(0, x, true); return b.getUint32(0, true); }
+  waveBlock(v, out) { // 32 Samples der WaveTone-Stimme v bei 48 kHz (gelifteter Firmware-Code, bitgleich)
+    const s = this.vs[v], L1 = this.L1, st = 0x2436a0 + 0x30c * v, nb = Synth.f2b((s.pcOk ? s.pc : s.note) + this.oct);
+    L1[this.l1i(st + 0x2fc)] = nb;                                  /* aktuelle Note (der Dispatcher schreibt sie jeden Block) */
+    if (s.pendOff && !s.pendOn) { L1[this.l1i(st + 0x304)] = 1; s.pendOff = false; }   /* Note-Off-Merker (die Render-Funktion löscht ihn) */
+    if (this.tlfoOn || (this.tmod && this.tmod[v].size) || this.vs[v].mods) this.applyToneLfo(v);
+    let r = this.e.wt_upd(v);
+    if (!r && s.pendOn) { r = this.e.wt_trig(v, nb); s.pendOn = false; }   /* ein gleichzeitiges Note-Off wirkt (wie am Gerät) erst im nächsten Block */
+    if (!r) r = this.e.wt_render(v);
+    if (r) { out.fill(0); return; }
+    const o = ((0x804acf90 - 0x80400000) >> 2) + 32 * v, g = this.oscGain;
+    for (let i = 0; i < 32; i++) out[i] = this.DF[o + i] * g;
+  }
+  swBlock(v, out) { // 32 Samples der SWARMER-Stimme v bei 48 kHz (gelifteter Firmware-Code, bitgleich)
+    const s = this.vs[v], st = 0x2495e0 + 0x55c * v;
+    this.L1[this.l1i(st + 0x550)] = Synth.f2b((s.pcOk ? s.pc : s.note) + this.oct);   /* aktuelle Note als Float (der Dispatcher schreibt sie jeden Block) */
+    s.pendOff = false;                                               /* Swarmer kennt kein Note-Off; die Hüllkurve macht die Kette */
+    if (this.tlfoOn || (this.tmod && this.tmod[v].size) || this.vs[v].mods) this.applyToneLfo(v);
+    let r = this.e.sw_upd(v);
+    if (!r && s.pendOn) { r = this.e.sw_trig(v); s.pendOn = false; }   /* Anschlag: Startphasen der 7 Oszillatoren (nach dem Update, wie am Gerät) */
+    if (!r) r = this.e.sw_render(v);
+    if (r) { out.fill(0); return; }
+    const o = ((0x804acf90 - 0x80400000) >> 2) + 32 * v, g = this.oscGain;
+    for (let i = 0; i < 32; i++) out[i] = this.DF[o + i] * g;
+  }
+  oscBlock(v, out) {  // 32 Samples der FM-TONE-Stimme v bei 48 kHz (bitgleich zur Firmware)
+    this.glideTick(this.vs[v]);
+    if (this.mach === 1) return this.waveBlock(v, out);
+    if (this.mach === 3) return this.swBlock(v, out);
+    const s = this.vs[v], L1 = this.L1;
+    if (s.pendOn) {
+      const g = this.l1i(0x2414c4 + 0x240 * v);
+      if (L1[g] !== 0x10000) { L1[g] = 0x10000; this.e.ft_prep(v); }          /* Stimme war noch „an“ (geklaute/abgebrochene Stimme): erst sauber ausschalten */
+      for (let i = 0; i < 12; i++) L1[this.l1i(0x24ebb0 + 0x78 * v) + i] = 0; L1[this.l1i(0x2414c8 + 0x240 * v)] = Math.round(((s.pcOk ? s.pc : s.note) + this.oct) * 256) >>> 0; L1[g] = 0x100; s.pendOn = false; }
+    else if (s.pcOk) L1[this.l1i(0x2414c8 + 0x240 * v)] = Math.round((s.pc + this.oct) * 256) >>> 0;   /* Portamento: Tonhöhe (8.8) jeden Block, wie der Frame der Firmware */
+    if (s.pendOff) { L1[this.l1i(0x2414c4 + 0x240 * v)] = 0x10000; s.pendOff = false; }
+    if (this.tlfoOn || (this.tmod && this.tmod[v].size) || this.vs[v].mods) this.applyToneLfo(v);
+    let r = this.e.ft_prep(v); if (r === 97 && this.e.ft_trap_pc && this.e.ft_trap_pc() === 0x1c9627) r = 0;   /* normales Ende der Voice-Start-Routine */
+    if (r || this.e.ft_disp(v) || this.e.ft_dcm(v)) { out.fill(0); return; }
+    const o = ((0x804acf90 - 0x80400000) >> 2) + 32 * v, g = this.oscGain;
+    for (let i = 0; i < 32; i++) out[i] = this.DF[o + i] * g;
+  }
+  genChunk() {        // 128 Samples bei 44,1 kHz
+    const L = this.mixL, R = this.mixR; L.fill(0); R.fill(0);
+    const G = this.lfoG; let seen = false;
+    for (let v = 0; v < Synth.NV; v++) {
+      const s = this.vs[v]; if (!s.on) continue;
+      const X = this.chain[v]; let dv = new DataView(X.memory.buffer); const p0 = [0, 1, 2].map(k => dv.getInt32(Synth.LFO_ST + 28 * k, true));
+      X.render();
+      dv = new DataView(X.memory.buffer);   /* LFO-Hintergrundlauf mitführen: Phase, Schritt je Block, Zufallsgenerator */
+      for (let k = 0; k < 3; k++) { const p = dv.getInt32(Synth.LFO_ST + 28 * k, true); let d = p - p0[k]; if (d > 10800000) d -= 21600000; else if (d < -10800000) d += 21600000; G.ph[k] = p; G.inc[k] = d; }
+      G.rng = [dv.getInt32(Synth.LFO_RNG, true), dv.getInt32(Synth.LFO_RNG + 4, true)]; seen = true; const buf = X.memory.buffer; let o = this.ov[v]; if (!o || o.buffer !== buf) o = this.ov[v] = new Float32Array(buf, 720896, 128); let pk = 0;   /* Float-Abgriff vor der Int16-Wandlung (volle Auflösung) */
+      let fg = 1; if (!s.held) { s.rel = (s.rel || 0) + 1; if (s.rel > 700) fg = Math.max(0, 1 - (s.rel - 700) / 300); }   /* Notbremse: nach ~2 s Release 1 s ausblenden, dann Stimme sicher frei */
+      const gt = Synth.volG(this.vol + this.volMod[v]), g0 = s.vg >= 0 ? s.vg : gt; s.vg = gt;   /* AMP VOL wie in der Firmware: Pegel (VOL/128)^2, Wechsel als Rampe über den Block; normiert auf VOL 110 (Init) */
+      const vg = s.vcg !== undefined ? s.vcg : 1;
+      for (let i = 0; i < 128; i++) { const l = o[i] * 32767 * fg * vg * (g0 + (gt - g0) * (i + 1) / 128); L[i] += l; R[i] += l; const a = Math.abs(l) * 2; if (a > pk) pk = a; }
+      if (!s.held) { s.quiet = pk < 3 ? s.quiet + 1 : 0; if (s.quiet > 40 || s.rel >= 1000) { s.on = false; this.chain[v].midi(0x80, s.cnote, 0); } }
+    }
+    if (!seen) for (let k = 0; k < 3; k++) { let p = G.ph[k] + G.inc[k]; if (p >= 21600000) p -= 21600000; else if (p < 0) p += 21600000; G.ph[k] = p; }   /* keine Stimme aktiv: LFOs laufen im Hintergrund weiter */
+    const k = this.gain / 32768;
+    for (let i = 0; i < 128; i++) { const w = this.qw & 8191; this.qL[w] = L[i] * k; this.qR[w] = R[i] * k; this.qw++; }
+  }
+  render(L, R, n) {
+    const step = 44100 / this.sr;
+    for (let i = 0; i < n; i++) {
+      while (this.qw - this.qr < 3) this.genChunk();
+      if (step === 1) { const k = this.qr & 8191; L[i] = this.qL[k]; R[i] = this.qR[k]; this.qr++; }
+      else { const k0 = this.qr & 8191, k1 = (this.qr + 1) & 8191, f = this.frac; L[i] = this.qL[k0] * (1 - f) + this.qL[k1] * f; R[i] = this.qR[k0] * (1 - f) + this.qR[k1] * f; this.frac += step; while (this.frac >= 1) { this.frac -= 1; this.qr++; } }
+    }
+  }
+  setLimit(n) {      /* Stimmenzahl begrenzen; überzählige (älteste) Stimmen sofort beenden */
+    this.maxVoices = n;
+    for (;;) { let c = 0, o = 1e18, ov = -1; for (let i = 0; i < Synth.NV; i++) { const s = this.vs[i]; if (s.on) { c++; if (s.age < o) { o = s.age; ov = i; } } }
+      if (c <= n || ov < 0) break; this.vs[ov].on = false; this.chain[ov].midi(0x80, this.vs[ov].cnote, 0); }
+  }
+  bench() {          /* Rechenzeit pro 128-Sample-Block mit einer Stimme (ms) */
+    this.allOff(); const keep = this.maxVoices; this.maxVoices = 1; this.noteOn(60, 1);
+    for (let k = 0; k < 3; k++) this.genChunk();
+    const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 30 || n < 6) { this.genChunk(); n++; }
+    const ms = (Date.now() - t0) / n; this.vs[0].on = false; this.chain[0].midi(0x80, 60, 0); this.maxVoices = keep; this.qr = this.qw = 0; this.frac = 0; return ms;
+  }
+  anyActive() { return this.vs.some(s => s.on); }
+}
+if (typeof module !== 'undefined') module.exports = { Synth };

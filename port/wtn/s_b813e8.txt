@@ -1,0 +1,36 @@
+b813e8  I7 = I7 + -4 (sc3)
+b813eb  R2 = M3
+b813ed  DM(pre I6,-3) = R2
+b813ef  R2 = I5
+b813f1  SUB r2,r2,r2 ; DM(pre I6,-2) = R2
+b813f4  FMAX r1,r8,r2 ; DM(pre I6,-4) = R15
+b813f7  R15 = 0x3f800000 (1)
+b813fa  I4 = R4 ; FMAX r8,r12,r2
+b813fd  FMIN r2,r1,r15 ; I12 = DM(pre I6,M7)
+b81400  R4 = 0x46fe0000 (32512)
+b81403  FMUL r1,r2,r4 ; FMIN r2,r8,r15
+b81405  R0 = 0xfffffffa (nan)
+b81407  FMUL r2,r2,r4
+b81408  TRUNC r1,r1,r0
+b8140a  TRUNC r12,r2,r0 ; DM(I4,M5) = R1
+b8140d  ASHIFT r2,r1,r0 ; DM(pre I4,M6) = R12
+b81410  M4 = R2 ; ADD r1,r12,r1
+b81413  SHIFTIMM a=0 b=0 c=0 imm=0 ; ASHIFT r2,r1,r0 imm=4090
+b81416  M3 = R2
+b81418  I5 = 0x26c3b8 (3.55996e-39)
+b8141b  R2 = 0x3f000000 (0.5)
+b8141e  R1 = DM(pre I5,M4)
+b81420  FMUL r2,r1,r2 ; DM(pre I4,4) = R1
+b81423  R1 = DM(pre I5,M3)
+b81425  R0 = 0x3f000000 (0.5)
+b81428  FSUB r1,r1,r15 ; DM(pre I4,2) = R1
+b8142b  FADD r2,r2,r0 ; DM(pre I4,3) = R1
+b8142e  DM(pre I4,5) = R2
+b81430  M3 = DM(pre I6,-3)
+b81432  I5 = DM(pre I6,-2)
+b81434  JUMP ind(12,14) (DB)
+b81436  R15 = DM(pre I6,-4)
+b81438  RFRAME a=0 b=0 c=0 imm=0
+b81439  JUMP 0xb8135a (DB)
+b8143c  DM(I7,M7) = R2
+b8143d  DM(I7,M7) = #0xb8143f (1.6905e-38)

@@ -1,0 +1,173 @@
+1c5916  I2 = 0x2662b0 (3.52515e-39)
+1c5919  R12 = DM(pre I2,M4)
+1c591b  R5 = 0x84 (1.84971e-43)
+1c591d  R2 = M4 ; MUL r4,r12,r5 mod=12
+1c5920  I5 = I4 + 12
+1c5923  R1 = I5 ; INC r7,r2,r0
+1c5926  ADD r4,r1,r4 ; R0 = DM(pre I1,7)
+1c5929  I4 = R4
+1c592b  SHIFTIMM a=0 b=0 c=0 imm=0 ; LSHIFT r8,r12,r0 imm=8
+1c592e  R10 = 0x25e5e8 (3.48039e-39)
+1c5931  R13 = 0x25e1e8 (3.47895e-39)
+1c5934  R2 = 0x3f (8.82818e-44)
+1c5936  COMP r0,r9,r2
+1c5937  IF LT: JUMP 0x1c5953 (DB)
+1c593a  ADD r12,r10,r8
+1c593c  ADD r8,r13,r8 ; DM(pre I4,5) = R0
+1c593f  I7 = I7 + M7 (sc2)
+1c5942  DM(I7,M7) = R2
+1c5943  JUMP 0x1c35a7 (DB)
+1c5946  DM(I7,M7) = R2
+1c5947  DM(I7,M7) = #0x1c5949 (2.60342e-39)
+1c594a  JUMP 0x1c5964 (DB)
+1c594d  I7 = I7 + 2 (sc3)
+1c5950  I4 = I15 ; INC r12,r7,r0
+1c5953  I7 = I7 + M7 (sc2)
+1c5956  DM(I7,M7) = R2
+1c5957  JUMP 0x1c36ed (DB)
+1c595a  DM(I7,M7) = R2
+1c595b  DM(I7,M7) = #0x1c595d (2.60345e-39)
+1c595e  I7 = I7 + 2 (sc3)
+1c5961  I4 = I15 ; INC r12,r7,r0
+1c5964  R8 = DM(pre I6,-2)
+1c5966  R1 = 0xc3000000 (-128)
+1c5969  FMUL r1,r8,r1 ; DM(pre I6,-4) = R12
+1c596c  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT_SE r2,r7,r0 imm=1024
+1c596f  R0 = DM(pre I4,43)
+1c5971  M4 = R2 ; FMUL r1,r1,r0
+1c5974  I0 = 0x2662b0 (3.52515e-39)
+1c5977  FMAX r1,r1,r14
+1c5979  R8 = 0x8 (1.12104e-44)
+1c597b  FMIN r12,r1,r15
+1c597d  R4 = DM(pre I0,M4)
+1c597f  I0 = I15 ; TRUNC r1,r12,r0
+1c5982  MUL r2,r4,r5 mod=12
+1c5984  M3 = R1 ; INC r0,r1,r0
+1c5987  M2 = R0 ; LSHIFT r4,r4,r8
+1c598a  M4 = R2 ; FLOAT r8,r1,r0
+1c598d  ADD r2,r13,r4
+1c598f  FSUB r1,r12,r8 ; DM(pre I6,-3) = R2
+1c5992  I2 = 0x2657a0 (3.52118e-39)
+1c5995  FSUB r8,r11,r1 ; R0 = DM(pre I2,M3)
+1c5998  ADD r12,r10,r4 ; R2 = DM(pre I2,M2)
+1c599b  I4 = I5 + M4 ; FMUL r1,r1,r2
+1c599e  R4 = I4 ; FMUL r0,r8,r0
+1c59a1  R7 = 0x4c0d250b (3.70002e+07)
+1c59a4  FADD r1,r1,r0 ; R0 = DM(pre I6,-4)
+1c59a7  R8 = 0x80000000 (-0)
+1c59aa  FMUL r1,r1,r7
+1c59ab  DM(pre I4,26) = R1
+1c59ad  R2 = DM(pre I0,43)
+1c59af  FMUL r2,r2,r8
+1c59b0  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT_SE r0,r0,r0 imm=1024
+1c59b3  FMAX r2,r2,r14 ; DM(pre I6,-2) = R0
+1c59b6  I12 = 0x25e6e8 (3.48075e-39)
+1c59b9  FMIN r8,r2,r15
+1c59bb  DM(pre I4,30) = I12
+1c59bd  TRUNC r2,r8,r0
+1c59bf  I14 = 0x25e8e8 (3.48146e-39)
+1c59c2  M4 = R2 ; INC r1,r2,r0
+1c59c5  M3 = R1 ; FLOAT r0,r2,r0
+1c59c8  FSUB r8,r8,r0
+1c59c9  FSUB r0,r11,r8 ; R2 = DM(pre I2,M4)
+1c59cc  R1 = DM(pre I2,M3)
+1c59ce  FMUL r1,r8,r1
+1c59d0  FMUL r0,r0,r2
+1c59d1  R8 = 0x3f (8.82818e-44)
+1c59d3  FADD r2,r1,r0
+1c59d5  COMP r0,r9,r8 ; R8 = DM(pre I6,-3)
+1c59d8  IF GE: JUMP 0x1c59f3 (DB)
+1c59db  FMUL r2,r2,r7
+1c59dc  DM(pre I4,27) = R2
+1c59de  I7 = I7 + M7 (sc2)
+1c59e1  R8 = DM(pre I6,-3)
+1c59e3  DM(I7,M7) = R2
+1c59e4  JUMP 0x1c37b4 (DB)
+1c59e7  DM(I7,M7) = R2
+1c59e8  DM(I7,M7) = #0x1c59ea (2.60365e-39)
+1c59eb  JUMP 0x1c5a03 (DB)
+1c59ee  I7 = I7 + 2 (sc3)
+1c59f1  M4 = DM(pre I6,-2)
+1c59f3  I7 = I7 + M7 (sc2)
+1c59f6  DM(I7,M7) = R2
+1c59f7  JUMP 0x1c3911 (DB)
+1c59fa  DM(I7,M7) = R2
+1c59fb  DM(I7,M7) = #0x1c59fd (2.60368e-39)
+1c59fe  I7 = I7 + 2 (sc3)
+1c5a01  M4 = DM(pre I6,-2)
+1c5a03  I4 = 0x2662b0 (3.52515e-39)
+1c5a06  R2 = DM(pre I6,-4)
+1c5a08  R12 = 0xc3000000 (-128)
+1c5a0b  I7 = I7 + M7 (sc2) ; INC r2,r2,r0
+1c5a0e  FMUL r3,r3,r12 ; R4 = DM(pre I4,M4)
+1c5a11  MUL r1,r4,r5 mod=12 ; DM(I7,M7) = R0
+1c5a14  SHIFTIMM a=0 b=0 c=0 imm=0 ; LSHIFT r0,r4,r0 imm=8
+1c5a17  M4 = R1 ; ADD r12,r10,r0
+1c5a1a  M3 = R2 ; ADD r8,r13,r0
+1c5a1d  I4 = I5 + M4
+1c5a1f  DM(pre I4,26) = I10
+1c5a21  DM(pre I4,27) = I10
+1c5a23  R4 = I4
+1c5a25  JUMP 0x1c3911 (DB)
+1c5a28  DM(I7,M7) = R2
+1c5a29  DM(I7,M7) = #0x1c5a2b (2.60374e-39)
+1c5a2c  I7 = I7 + 2 (sc3)
+1c5a2f  R1 = DM(pre I0,109)
+1c5a32  FMUL r1,r1,r3
+1c5a33  I4 = 0x2662b0 (3.52515e-39)
+1c5a36  FMAX r1,r1,r14 ; R4 = DM(pre I4,M3)
+1c5a39  MUL r2,r4,r5 mod=12
+1c5a3b  FMIN r5,r1,r15
+1c5a3d  M4 = R2
+1c5a3f  TRUNC r1,r5,r0
+1c5a41  R12 = 0x8 (1.12104e-44)
+1c5a43  M3 = R1 ; INC r0,r1,r0
+1c5a46  M2 = R0 ; FLOAT r2,r1,r0
+1c5a49  I4 = I5 + M4 ; LSHIFT r3,r4,r12
+1c5a4c  I5 = I15 ; FSUB r2,r5,r2
+1c5a4f  R4 = I4 ; ADD r8,r13,r3
+1c5a52  FSUB r5,r11,r2 ; R13 = DM(pre I2,M3)
+1c5a55  ADD r12,r10,r3 ; R0 = DM(pre I2,M2)
+1c5a58  FMUL r1,r5,r13
+1c5a5a  FMUL r0,r2,r0
+1c5a5c  R10 = 0x80000000 (-0)
+1c5a5f  FADD r2,r1,r0
+1c5a61  R13 = 0x3f (8.82818e-44)
+1c5a63  FMUL r2,r2,r7
+1c5a64  DM(pre I4,26) = R2
+1c5a66  R2 = DM(pre I5,109)
+1c5a69  FMUL r2,r2,r10
+1c5a6a  DM(pre I4,30) = I14
+1c5a6c  FMAX r2,r2,r14
+1c5a6e  FMIN r0,r2,r15
+1c5a70  TRUNC r2,r0,r0
+1c5a72  M4 = R2 ; INC r1,r2,r0
+1c5a75  M3 = R1 ; FLOAT r15,r2,r0
+1c5a78  FSUB r0,r0,r15
+1c5a79  FSUB r15,r11,r0 ; R14 = DM(pre I2,M4)
+1c5a7c  R1 = DM(pre I2,M3)
+1c5a7e  FMUL r1,r0,r1
+1c5a80  FMUL r15,r15,r14
+1c5a81  FADD r2,r15,r1
+1c5a83  COMP r0,r9,r13
+1c5a84  IF LT: JUMP 0x1c5aa0 (DB)
+1c5a87  FMUL r2,r2,r7
+1c5a88  DM(pre I4,27) = R2
+1c5a8a  I7 = I7 + M7 (sc2)
+1c5a8d  DM(I7,M7) = R2
+1c5a8e  JUMP 0x1c37b4 (DB)
+1c5a91  DM(I7,M7) = R2
+1c5a92  DM(I7,M7) = #0x1c5a94 (2.60389e-39)
+1c5a95  I4 = I15
+1c5a97  JUMP 0x1c56fa (DB)
+1c5a9a  I7 = I7 + 2 (sc3)
+1c5a9d  R2 = DM(pre I4,135)
+1c5aa0  I7 = I7 + M7 (sc2)
+1c5aa3  DM(I7,M7) = R2
+1c5aa4  JUMP 0x1c3911 (DB)
+1c5aa7  DM(I7,M7) = R2
+1c5aa8  DM(I7,M7) = #0x1c5aaa (2.60392e-39)
+1c5aab  I4 = I15
+1c5aad  JUMP 0x1c56fa (DB)
+1c5ab0  I7 = I7 + 2 (sc3)
+1c5ab3  R2 = DM(pre I4,135)

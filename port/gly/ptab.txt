@@ -1,0 +1,322 @@
+row  addr        type id   min  max  def  CC   NRPN  fmt         long / short
+  0  0x401f83a4     -    -    0    0    0    -     -  0x400e305a  Error / ERR
+  1  0x401f83e0     -    -    0    0    0    1     -  0x400e305a  Error / ERR
+  2  0x401f841c     -    -    0    0    0    2     -  0x400e305a  Error / ERR
+  3  0x401f8458     -    -    0    0    0    6     -  0x400e305a  Error / ERR
+  4  0x401f8494     -    -    0    0    0    7     -  0x400e305a  Error / ERR
+  5  0x401f84d0     -    -    0    0    0   10     -  0x400e305a  Error / ERR
+  6  0x401f850c     -    -    0    0    0   15 1:106  0x400e305a  Machine Type / TYP
+  7  0x401f8548     -    -    0    1    0   93 1:107  0x400e305a  Solo / ERR
+  8  0x401f8584     -    -    0    1    0   94 1:108  0x400e305a  Mute / ERR
+  9  0x401f85c0     -    -    0    1    0  110 1:109  0x400e305a  Pattern Mute / ERR
+  a  0x401f85fc     -    -    0  127  100   95 1:110  0x400e3030  Track Level / LEV
+  b  0x401f8638     -    -    0    0    0   99     -  0x400e305a  Error / ERR
+  c  0x401f8674     -    -    0    0    0  120     -  0x400e305a  Error / ERR
+  d  0x401f86b0     -    -    0    0    0  121     -  0x400e305a  Error / ERR
+  e  0x401f86ec     -    -    0    0    0  123     -  0x400e305a  Error / ERR
+  f  0x401f8728     -    -    0   15    0    -     -  0x400e305a  Active Track / ERR
+ 10  0x401f8764     -    -    0  127    0    -     -  0x400e3030  Global Mix Mode / GLB
+ 11  0x401f87a0     -    -   63   64   63   64     -  0x400e305a  Error / ERR
+ 12  0x401f87dc     -    -   63   64   63   66     -  0x400e305a  Error / ERR
+ 13  0x401f8818    1e    0    0  127    0    -     -  0x400e305a  None / ---
+ 14  0x401f8854    1d    0    0  127   60    3   3:0  0x400e34ea  Trig Note / NOTE
+ 15  0x401f8890    1d    1    1  127  100    4   3:1  0x400e3030  Trig Velocity / VEL
+ 16  0x401f88cc    1d    2    0  127   14    5   3:2  0x400e3270  Trig Length / LEN
+ 17  0x401f8908    1d    3  -23   23    0    -     -  0x400e3224  Micro Timing / uTM
+ 18  0x401f8944    1d    5    0   75    0    -     -  0x400e3030  Trig Condition / COND
+ 19  0x401f8980    1d    4    0    1    1    -     -  0x400e3568  Amp Trig / AMP.T
+ 1a  0x401f89bc    1d    4    0    1    1   13     -  0x400e3568  Filter Trig / FLT.T
+ 1b  0x401f89f8    1d    7    0    1    1   14     -  0x400e3568  LFO Trig / LFO.T
+ 1c  0x401f8a34    16    8    0  127   60    3     -  0x400e3030  Note 1 / NOTE
+ 1d  0x401f8a70    16    9    0  127   64    -     -  0x400e3254  Note 2 / NOT2
+ 1e  0x401f8aac    16    a    0  127   64    -     -  0x400e3254  Note 3 / NOT3
+ 1f  0x401f8ae8    16    b    0  127   64    -     -  0x400e3254  Note 4 / NOT4
+ 20  0x401f8b24    1d    c    0  100  100    -     -  0x400e317a  Trig Probability / PROB
+ 21  0x401f8b60    1d   19    0  100  100    -     -  0x400e3568  Trig Fill / FILL
+ 22  0x401f8b9c     e   5d    0  127   39    9   3:6  0x400e304e  Portamento Time / PTIM
+ 23  0x401f8bd8     e   5e   63   64   63   65   3:7  0x400e353a  Portamento Enabled / PORT
+ 24  0x401f8c14     5   43    0  127  127   16  1:20  0x400e305a  Frequency / FREQ
+ 25  0x401f8c50     5   44    0  127    0   17  1:21  0x400e3030  Resonance / RESO
+ 26  0x401f8c8c     5   42    0  127    0   18  1:22  0x400e3030  Filter Type / TYPE
+ 27  0x401f8cc8     6   43    0  127  127   16  1:20  0x400e305a  Frequency / FREQ
+ 28  0x401f8d04     6   44    0  127    0   17  1:21  0x400e3030  Resonance / RESO
+ 29  0x401f8d40     7   43    0  127  127   16  1:20  0x400e305a  Frequency / FREQ
+ 2a  0x401f8d7c     7   44    0  127   64   17  1:21  0x400e3254  Gain / GAIN
+ 2b  0x401f8db8     7   42    0  127    0   18  1:22  0x400e3030  Q / Q
+ 2c  0x401f8df4     d   46    0  127    0   19  1:23  0x400e3030  Env. Delay / DEL
+ 2d  0x401f8e30     d   47    0  127    0   20  1:16  0x400e3030  Attack Time / ATK
+ 2e  0x401f8e6c     d   48    0  127   64   21  1:17  0x400e381a  Decay Time / DEC
+ 2f  0x401f8ea8     d   49    0  127    0   22  1:18  0x400e3030  Sustain Level / SUS
+ 30  0x401f8ee4     d   4a    0  127   64   23  1:19  0x400e381a  Release Time / REL
+ 31  0x401f8f20     d   45    0  127   64   24  1:26  0x400e3254  Env. Depth / ENV
+ 32  0x401f8f5c     d   4b    0    1    0   25  1:68  0x400e3568  Env. Reset / RSET
+ 33  0x401f8f98     d   4f    0  100    0   26  1:69  0x400e317a  Key Tracking / KEY.T
+ 34  0x401f8fd4     d   4c    0  127    0   27  1:24  0x400e3030  Base / BASE
+ 35  0x401f9010     d   4d    0  127  127   28  1:25  0x400e3030  Width / WDTH
+ 36  0x401f904c     8   43    0  127  127   16  1:20  0x400e305a  Frequency / FREQ
+ 37  0x401f9088     8   44    0  127    0   17  1:21  0x400e3030  Feedback / FDBK
+ 38  0x401f90c4     8   42    0  127  127   18  1:22  0x400e3030  Lowpass Filter / LPF
+ 39  0x401f9100     9   43    0  127  127   16  1:20  0x400e305a  Frequency / FREQ
+ 3a  0x401f913c     9   44    0  127    0   17  1:21  0x400e3030  Resonance / RESO
+ 3b  0x401f9178     9   42    0    2    0   18  1:22  0x400e3d7a  Filter Type / TYPE
+ 3c  0x401f91b4     d   4e    0    1    0    -     -  0x400e35bc  BW Routing / BW.RT
+ 3d  0x401f91f0     b   50    0  127    0    -     -  0x400e3030  Delay Time / DEL
+ 3e  0x401f922c     b   51    0  127    8   84  1:30  0x400e3030  Attack Time / ATK
+ 3f  0x401f9268     b   52    0  127  127   85  1:31  0x400e37dc  Hold Time / HOLD
+ 40  0x401f92a4     b   53    0  127   32   86  1:32  0x400e381a  Decay Time / DEC
+ 41  0x401f92e0     b   54    0  127   96   87  1:33  0x400e3030  Sustain Level / SUS
+ 42  0x401f931c     b   55    0  127   24   88  1:34  0x400e381a  Release Time / REL
+ 43  0x401f9358     f   58    0  127    0   29  1:35  0x400e32aa  Chorus Send / CHR
+ 44  0x401f9394     f   56    0  127    0   30  1:36  0x400e32aa  Delay Send / DEL
+ 45  0x401f93d0     f   57    0  127    0   31  1:37  0x400e32aa  Reverb Send / REV
+ 46  0x401f940c     b   59    0  127   64   89     -  0x400e341a  Balance / BAL
+ 47  0x401f9448     b   59    0  127   64   89  1:38  0x400e341a  Pan / PAN
+ 48  0x401f9484     b   5a    0  127  110   90  1:39  0x400e3030  Volume / VOL
+ 49  0x401f94c0     b   5b    0    1    1   91  1:40  0x400e35e6  Mode / MODE
+ 4a  0x401f94fc     b   5c    0    1    1   92  1:41  0x400e3568  Amp Env Reset / RSET
+ 4b  0x401f9538    1a    1    0  127  112  102  1:42  0x400e3224  Speed / SPD
+ 4c  0x401f9574    1a    2    0   23    1  103  1:43  0x400e3714  Multiplier / MULT
+ 4d  0x401f95b0    1a    3    0  127   64  104  1:44  0x400e3254  Fade In/Out / FADE
+ 4e  0x401f95ec    1a    4    0  127    0  105  1:45  0x400e3030  Destination / DEST
+ 4f  0x401f9628    1a    5    0    6    1  106  1:46  0x400e3610  Waveform / WAVE
+ 50  0x401f9664    1a    6    0  127    0  107     -  0x400e3030  Slew / SLEW
+ 51  0x401f96a0    1a    6    0  127    0  107  1:47  0x400e3030  Start Phase / SPH
+ 52  0x401f96dc    1a    7    0    4    0  108  1:48  0x400e367c  Trig Mode / MODE
+ 53  0x401f9718    1a    8    0  127   64  109  1:49  0x400e3232  Depth / DEP
+ 54  0x401f9754    1a    2    0   11    1  103  1:43  0x400e36e8  Multiplier / MULT
+ 55  0x401f9790    1b    9    0  127  112  111  1:50  0x400e3224  Speed / SPD
+ 56  0x401f97cc    1b    a    0   23    3  112  1:51  0x400e3714  Multiplier / MULT
+ 57  0x401f9808    1b    b    0  127   64  113  1:52  0x400e3254  Fade In/Out / FADE
+ 58  0x401f9844    1b    c    0  127    0  114  1:53  0x400e3030  Destination / DEST
+ 59  0x401f9880    1b    d    0    6    0  115  1:54  0x400e3610  Waveform / WAVE
+ 5a  0x401f98bc    1b    e    0  127    0  116     -  0x400e3030  Slew / SLEW
+ 5b  0x401f98f8    1b    e    0  127    0  116  1:55  0x400e3030  Start Phase / SPH
+ 5c  0x401f9934    1b    f    0    4    0  117  1:56  0x400e367c  Trig Mode / MODE
+ 5d  0x401f9970    1b   10    0  127   64  118  1:57  0x400e3232  Depth / DEP
+ 5e  0x401f99ac    1b    a    0   11    3  112  1:51  0x400e36e8  Multiplier / MULT
+ 5f  0x401f99e8    1c   11    0  127  112    -  1:58  0x400e3224  Speed / SPD
+ 60  0x401f9a24    1c   12    0   23    3    -  1:59  0x400e3714  Multiplier / MULT
+ 61  0x401f9a60    1c   13    0  127   64    -  1:60  0x400e3254  Fade In/Out / FADE
+ 62  0x401f9a9c    1c   14    0  127    0    -  1:61  0x400e3030  Destination / DEST
+ 63  0x401f9ad8    1c   15    0    6    0    -  1:62  0x400e3610  Waveform / WAVE
+ 64  0x401f9b14    1c   16    0  127    0    -     -  0x400e3030  Slew / SLEW
+ 65  0x401f9b50    1c   16    0  127    0    -  1:70  0x400e3030  Start Phase / SPH
+ 66  0x401f9b8c    1c   17    0    4    0    -  1:71  0x400e367c  Trig Mode / MODE
+ 67  0x401f9bc8    1c   18    0  127   64    -  1:72  0x400e3232  Depth / DEP
+ 68  0x401f9c04    1c   12    0   11    3    -  1:59  0x400e36e8  Multiplier / MULT
+ 69  0x401f9c40    10   19    0  127  127   16  2:41  0x400e3030  Depth / DPTH
+ 6a  0x401f9c7c    10   1a    0  127   32    9  2:42  0x400e3030  Speed / SPD
+ 6b  0x401f9cb8    10   1b    0  127    0   70  2:43  0x400e3030  High-pass / HPF
+ 6c  0x401f9cf4    10   1c    0  127  127   71  2:44  0x400e3030  Width / WDTH
+ 6d  0x401f9d30    10   1d    0  127    0   12  2:45  0x400e3030  Delay Send / DEL
+ 6e  0x401f9d6c    10   1e    0  127    0   13  2:46  0x400e3030  Reverb Send / REV
+ 6f  0x401f9da8    10   1f    0  127  100    -     -  0x400e3030  Chorus Mix Vol. / CHR
+ 70  0x401f9de4    10   1f    0  127  100   14  2:47  0x400e3030  Mix Volume / VOL
+ 71  0x401f9e20    12   20    0  127   23   21   2:0  0x400e3e7a  Delay Time / TIME
+ 72  0x401f9e5c    12   21    0    1    0   22   2:1  0x400e3568  Pingpong / X
+ 73  0x401f9e98    12   22    0  127   64   23   2:2  0x400e3254  Stereo Width / WID
+ 74  0x401f9ed4    12   23    0  127   32   24   2:3  0x400e37ae  Feedback Gain / FDBK
+ 75  0x401f9f10    12   24    0  127   32   25   2:4  0x400e3030  Feedback HPF / HPF
+ 76  0x401f9f4c    12   25    0  127   96   26   2:5  0x400e3030  Feedback LPF / LPF
+ 77  0x401f9f88    12   26    0  127    0   27   2:6  0x400e3030  Reverb Send / REV
+ 78  0x401f9fc4    12   27    0  127  110    -     -  0x400e3030  Delay Mix Vol. / DEL
+ 79  0x401fa000    12   27    0  127  110   28   2:7  0x400e3030  Mix Volume / VOL
+ 7a  0x401fa03c    12   28    0    1    1    -     -  0x400e3592  Delay FX Routing / DEL
+ 7b  0x401fa078    11   29    0  127   16   29   2:8  0x400e3030  Pre-delay / PRE
+ 7c  0x401fa0b4    11   2a    0  127   31   30   2:9  0x400e375e  Decay Time / DEC
+ 7d  0x401fa0f0    11   2b    0  127   64   31  2:10  0x400e3030  FB Shelving Freq / FREQ
+ 7e  0x401fa12c    11   2c    0  127   50   89  2:11  0x400e3030  FB Shelving Gain / GAIN
+ 7f  0x401fa168    11   2d    0  127   32   90  2:12  0x400e3030  Input HPF / HPF
+ 80  0x401fa1a4    11   2e    0  127   96   91  2:13  0x400e3030  Input LPF / LPF
+ 81  0x401fa1e0    11   2f    0  127  110    -     -  0x400e3030  Reverb Mix Vol. / REV
+ 82  0x401fa21c    11   2f    0  127  110   92  2:15  0x400e3030  Mix Volume / VOL
+ 83  0x401fa258    11   30    0    1    1    -     -  0x400e3592  Reverb FX Routing / REV
+ 84  0x401fa294    15   31    0  127    0    -     -  0x400e3030  Input Level / IN
+ 85  0x401fa2d0    15   31    0  127    0   72  2:30  0x400e3030  Stereo In Level / IN LR
+ 86  0x401fa30c    15   31    0  127    0   72  2:30  0x400e3030  Input L Volume / IN L
+ 87  0x401fa348    15   32    0  127    0   73  2:31  0x400e3030  Input R Volume / IN R
+ 88  0x401fa384    15   33    0  127   64   74  2:32  0x400e341a  Stereo In Balance / BAL
+ 89  0x401fa3c0    15   33    0  127   64   74  2:32  0x400e341a  Input L Pan / LPAN
+ 8a  0x401fa3fc    15   34    0  127   64   75  2:33  0x400e341a  Input R Pan / RPAN
+ 8b  0x401fa438    15   35    0  127    0   76  2:34  0x400e3030  In Chorus Send / CHR
+ 8c  0x401fa474    15   35    0  127    0   76  2:34  0x400e3030  In Chorus Send L / LCHR
+ 8d  0x401fa4b0    15   36    0  127    0   77  2:35  0x400e3030  In Chorus Send R / RCHR
+ 8e  0x401fa4ec    15   37    0  127    0   78  2:36  0x400e3030  In Delay Send / DEL
+ 8f  0x401fa528    15   37    0  127    0   78  2:36  0x400e3030  In Delay Send L / LDEL
+ 90  0x401fa564    15   38    0  127    0   79  2:37  0x400e3030  In Delay Send R / RDEL
+ 91  0x401fa5a0    15   39    0  127    0   80  2:38  0x400e3030  In Reverb Send / REV
+ 92  0x401fa5dc    15   39    0  127    0   80  2:38  0x400e3030  In Reverb Send L / LREV
+ 93  0x401fa618    15   3a    0  127    0   81  2:39  0x400e3030  In Reverb Send R / RREV
+ 94  0x401fa654    15   3b    0    1    0   82  2:40  0x400e3568  Dual Mono / DUAL
+ 95  0x401fa690    13   44    0  127    0   17  2:50  0x400e32aa  Master Overdrive / MOVD
+ 96  0x401fa6cc    14   3c    0  127   32  111  2:16  0x400e3030  Threshold / THR
+ 97  0x401fa708    14   3d    0  127   24  112  2:17  0x400e3030  Attack Time / ATK
+ 98  0x401fa744    14   3e    0  127   32  113  2:18  0x400e3030  Release Time / REL
+ 99  0x401fa780    14   3f    0  127   64  114  2:19  0x400e3b2e  Makeup Gain / MUP
+ 9a  0x401fa7bc    14   40    0    7    3  115  2:20  0x400e3ac8  Ratio / RAT
+ 9b  0x401fa7f8    14   41    0   18    0  116  2:21  0x400e3aea  Sidechain Src / SCS
+ 9c  0x401fa834    14   41    0   19    0  116  2:21  0x400e3b0c  Sidechain Src / SCS
+ 9d  0x401fa870    14   42    0  127   80  117  2:22  0x400e3254  Sidechain Filter / SCF
+ 9e  0x401fa8ac    14   43    0  127    0  118  2:23  0x400e3030  Dry/Wet Mix / MIX
+ 9f  0x401fa8e8    13   45    0  127  100  119  2:24  0x400e3030  Pattern Volume / VOL
+ a0  0x401fa924    17   19    0   15    0    -     -  0x400e3262  Channel / CHAN
+ a1  0x401fa960    17   1a    0  127    0    -     -  0x400e3262  Bank / BANK
+ a2  0x401fa99c    17   1b    0  127    0    -     -  0x400e3262  Program / PROG
+ a3  0x401fa9d8    17   1d    0   64   32    -     -  0x400e3296  Pitch Bend / PB
+ a4  0x401faa14    17   1e    0  127    0    -     -  0x400e3030  Aftertouch / AT
+ a5  0x401faa50    17   1f    0  127    0    -     -  0x400e3030  Mod Wheel / MW
+ a6  0x401faa8c    17   20    0  127    0    -     -  0x400e3030  Breath Controller / BC
+ a7  0x401faac8    17   1c    0  127    0    -     -  0x400e3262  Sub Bank / SBNK
+ a8  0x401fab04    18   21    0  127    0   70  1:16  0x400e3030  CC1 Value / VAL1
+ a9  0x401fab40    18   22    0  127    0   71  1:17  0x400e3030  CC2 Value / VAL2
+ aa  0x401fab7c    18   23    0  127    0   72  1:18  0x400e3030  CC3 Value / VAL3
+ ab  0x401fabb8    18   24    0  127    0   73  1:19  0x400e3030  CC4 Value / VAL4
+ ac  0x401fabf4    18   25    0  127    0   74  1:20  0x400e3030  CC5 Value / VAL5
+ ad  0x401fac30    18   26    0  127    0   75  1:21  0x400e3030  CC6 Value / VAL6
+ ae  0x401fac6c    18   27    0  127    0   76  1:22  0x400e3030  CC7 Value / VAL7
+ af  0x401faca8    18   28    0  127    0   77  1:23  0x400e3030  CC8 Value / VAL8
+ b0  0x401face4    18   29    0  127    0   78  1:60  0x400e3030  CC9 Value / VAL9
+ b1  0x401fad20    18   2a    0  127    0   79  1:61  0x400e3030  CC10 Value / VAL10
+ b2  0x401fad5c    18   2b    0  127    0   80  1:62  0x400e3030  CC11 Value / VAL11
+ b3  0x401fad98    18   2c    0  127    0   81  1:63  0x400e3030  CC12 Value / VAL12
+ b4  0x401fadd4    18   2d    0  127    0   82  1:64  0x400e3030  CC13 Value / VAL13
+ b5  0x401fae10    18   2e    0  127    0   83  1:65  0x400e3030  CC14 Value / VAL14
+ b6  0x401fae4c    18   2f    0  127    0   84  1:66  0x400e3030  CC15 Value / VAL15
+ b7  0x401fae88    18   30    0  127    0   85  1:67  0x400e3030  CC16 Value / VAL16
+ b8  0x401faec4    19   31    1  119   70    -     -  0x400e3030  CC1 Select / SEL1
+ b9  0x401faf00    19   32    1  119   71    -     -  0x400e3030  CC2 Select / SEL2
+ ba  0x401faf3c    19   33    1  119   72    -     -  0x400e3030  CC3 Select / SEL3
+ bb  0x401faf78    19   34    1  119   73    -     -  0x400e3030  CC4 Select / SEL4
+ bc  0x401fafb4    19   35    1  119   74    -     -  0x400e3030  CC5 Select / SEL5
+ bd  0x401faff0    19   36    1  119   75    -     -  0x400e3030  CC6 Select / SEL6
+ be  0x401fb02c    19   37    1  119   76    -     -  0x400e3030  CC7 Select / SEL7
+ bf  0x401fb068    19   38    1  119   77    -     -  0x400e3030  CC8 Select / SEL8
+ c0  0x401fb0a4    19   39    1  119   78    -     -  0x400e3030  CC9 Select / SEL9
+ c1  0x401fb0e0    19   3a    1  119   79    -     -  0x400e3030  CC10 Select / SEL10
+ c2  0x401fb11c    19   3b    1  119   80    -     -  0x400e3030  CC11 Select / SEL11
+ c3  0x401fb158    19   3c    1  119   81    -     -  0x400e3030  CC12 Select / SEL12
+ c4  0x401fb194    19   3d    1  119   82    -     -  0x400e3030  CC13 Select / SEL13
+ c5  0x401fb1d0    19   3e    1  119   83    -     -  0x400e3030  CC14 Select / SEL14
+ c6  0x401fb20c    19   3f    1  119   84    -     -  0x400e3030  CC15 Select / SEL15
+ c7  0x401fb248    19   40    1  119   85    -     -  0x400e3030  CC16 Select / SEL16
+ c8  0x401fb284     0   19    0    7    0   40  1:73  0x400e3262  Algorithm / ALGO
+ c9  0x401fb2c0     0   1a    0   18    3   41  1:74  0x400e38c4  Ratio C / RTOC
+ ca  0x401fb2fc     0   1b    0   35    3   42  1:75  0x400e3896  Ratio A / RTOA
+ cb  0x401fb338     0   1c    0    2    0   43  1:76  0x400e38f2  Ratio B / RTOB
+ cc  0x401fb374     0   1d   37   89   63   44  1:77  0x400e3246  Harmonics / HARM
+ cd  0x401fb3b0     0   1e    0  127    0   45  1:78  0x400e305a  Detune / DTUN
+ ce  0x401fb3ec     0   1f    0  127    0   46  1:79  0x400e3030  Feedback / FDBK
+ cf  0x401fb428     0   20    0  127    0   47  1:80  0x400e3254  Mix / MIX
+ d0  0x401fb464     0   3a    0  127   64   70  1:97  0x400e39c0  Ratio C Offset / COFF
+ d1  0x401fb4a0     0   3b    0  127   64   71  1:98  0x400e39c0  Ratio A Offset / AOFF
+ d2  0x401fb4dc     0   3c    0  127   64   72  1:99  0x400e39c0  Ratio B1 Offset / B1OF
+ d3  0x401fb518     0   3d    0  127   64   73 1:100  0x400e39c0  Ratio B2 Offset / B2OF
+ d4  0x401fb554     0   23    0  127    0   48  1:81  0x400e3030  A Env Attack / ATK
+ d5  0x401fb590     0   24    0  127   32   49  1:82  0x400e3030  A Env Decay / DEC
+ d6  0x401fb5cc     0   25    0  127  127   50  1:83  0x400e3030  A Env End / END
+ d7  0x401fb608     0   26    0  127    0   51  1:84  0x400e3030  A Level / LEV
+ d8  0x401fb644     0   27    0  127    0   52  1:85  0x400e3030  B Env Attack / ATK
+ d9  0x401fb680     0   28    0  127   32   53  1:86  0x400e3030  B Env Decay / DEC
+ da  0x401fb6bc     0   29    0  127  127   54  1:87  0x400e3030  B Env End / END
+ db  0x401fb6f8     0   2a    0  127    0   55  1:88  0x400e3030  B Level / LEV
+ dc  0x401fb734     0   2b    0  127    0   56  1:89  0x400e3030  A Delay / ADEL
+ dd  0x401fb770     0   2c    0    1    1   57  1:90  0x400e3568  A Trig / ATRG
+ de  0x401fb7ac     0   2d    0    1    1   58  1:91  0x400e3568  A Env Reset / ARST
+ df  0x401fb7e8     0   2e    0  127    0   60  1:93  0x400e3030  B Delay / BDEL
+ e0  0x401fb824     0   2f    0    1    1   61  1:94  0x400e3568  B Trig / BTRG
+ e1  0x401fb860     0   30    0    1    1   62  1:95  0x400e3568  B Env Reset / BRST
+ e2  0x401fb89c     0   21    0    4    1   59  1:92  0x400e3954  Phase Reset / PHRT
+ e3  0x401fb8d8     0   32    0  127   64    -     -  0x400e3254  Pitch All / PITCH
+ e4  0x401fb914     0   33    0  127   64    -     -  0x400e3254  Pitch A and B2 / P2A4
+ e5  0x401fb950     0   34    0  127   64    -     -  0x400e3254  Ratio All / RALL
+ e6  0x401fb98c     0   35    0  127   64    -     -  0x400e3254  AB Level / LVAB
+ e7  0x401fb9c8     0   36    0  127   64    -     -  0x400e3254  AB Attack / ATAB
+ e8  0x401fba04     0   37    0  127   64    -     -  0x400e3254  AB Decay / DCAB
+ e9  0x401fba40     0   38    0  127   64    -     -  0x400e3254  AB End / EDAB
+ ea  0x401fba7c     0   39    0  127   64    -     -  0x400e3254  AB Delay / DEAB
+ eb  0x401fbab8     0   3e    0  127    0   75 1:102  0x400e3030  Key Tracking A / KSA
+ ec  0x401fbaf4     0   3f    0  127    0   76 1:103  0x400e3030  Key Tracking B1 / KSB1
+ ed  0x401fbb30     0   40    0  127    0   77 1:104  0x400e3030  Key Tracking B2 / KSB2
+ ee  0x401fbb6c     1   19    4  124   64   40  1:73  0x400e3224  Osc1 Tune / TUN1
+ ef  0x401fbba8     1   1a    0  120    0   41  1:74  0x400e3030  Osc1 Waveform / WAV1
+ f0  0x401fbbe4     1   1d    0  100   50   42  1:75  0x400e317a  Osc1 Phase Dist / PD1
+ f1  0x401fbc20     1   1e    0  127  100   43  1:76  0x400e3030  Osc1 Level / LEV1
+ f2  0x401fbc5c     1   1f    4  124   64   44  1:77  0x400e3224  Osc2 Tune / TUN2
+ f3  0x401fbc98     1   20    0  120    0   45  1:78  0x400e3030  Osc2 Waveform / WAV2
+ f4  0x401fbcd4     1   23    0  100   50   46  1:79  0x400e317a  Osc2 Phase Dist / PD2
+ f5  0x401fbd10     1   24    0  127  100   47  1:80  0x400e3030  Osc2 Level / LEV2
+ f6  0x401fbd4c     1   1c    0  100   50   48  1:81  0x400e3d0a  Osc1 Lin Offset / OFS1
+ f7  0x401fbd88     1   1b    0    1    0   49  1:82  0x400e3bd6  Osc1 Wave Table / TBL1
+ f8  0x401fbdc4     1   25    0    3    0   50  1:83  0x400e3c32  Osc Mod / MOD
+ f9  0x401fbe00     1   27    0    2    1   51  1:84  0x400e3c9e  Osc Phase Reset / RSET
+ fa  0x401fbe3c     1   22    0  100   50   52  1:85  0x400e3d0a  Osc2 Lin Offset / OFS2
+ fb  0x401fbe78     1   21    0    1    0   53  1:86  0x400e3bd6  Osc2 Wave Table / TBL2
+ fc  0x401fbeb4     1   26    0  127    0   55  1:88  0x400e3030  Osc Drift / DRIF
+ fd  0x401fbef0     1   28    0  127    0   56  1:89  0x400e3030  Noise Attack / ATK
+ fe  0x401fbf2c     1   29    0  127  127   57  1:90  0x400e3030  Noise Hold Time / HOLD
+ ff  0x401fbf68     1   2a    0  127  127   58  1:91  0x400e3030  Noise Decay / DEC
+100  0x401fbfa4     1   2b    0  127    0   59  1:92  0x400e3030  Noise Level / NLEV
+101  0x401fbfe0     1   2c    0  127    0   60  1:93  0x400e3030  Noise Filt Base / BASE
+102  0x401fc01c     1   2d    0  127  127   61  1:94  0x400e3030  Noise Filt Width / WDTH
+103  0x401fc058     1   2e    0    2    0   62  1:95  0x400e3030  Noise Type / TYPE
+104  0x401fc094     1   2f    0  127    0   63  1:96  0x400e3030  Noise Character / CHAR
+105  0x401fc0d0     1   30    0  127   64    -     -  0x400e3030  Master Tune / MAST
+106  0x401fc10c     1   31    0  127   64    -     -  0x400e3030  Master Fine / FINE
+107  0x401fc148     2   19    4  124   64   40  1:73  0x400e3224  Tune / TUNE
+108  0x401fc184     2   1a    0  127    0   41  1:74  0x400e305a  Sweep Time / STIM
+109  0x401fc1c0     2   1b    0  127    0   42  1:75  0x400e3030  Sweep Depth / SDEP
+10a  0x401fc1fc     2   1d    0    6    0   43  1:76  0x400e304e  Algorithm / ALGO
+10b  0x401fc238     2   1f    0  127    0   44  1:77  0x400e305a  Operator C Wave / OP.C
+10c  0x401fc274     2   20    0  127    0   45  1:78  0x400e305a  Operator AB Wave / OP.AB
+10d  0x401fc2b0     2   1e    0  127    0   46  1:79  0x400e3030  Feedback / FDBK
+10e  0x401fc2ec     2   1c    0  127    0   47  1:80  0x400e305a  Wave Fold / FOLD
+10f  0x401fc328     2   21    0  127    0   49  1:82  0x400e30e8  Decay A / DEC
+110  0x401fc364     2   22    0  127   64   50  1:83  0x400e30e8  End A / END
+111  0x401fc3a0     2   23    0  127    2   48  1:81  0x400e3198  Ratio A / RATIO
+112  0x401fc3dc     2   24    0  127    0   51  1:84  0x400e3030  Mod A / MOD
+113  0x401fc418     2   25    0  127    0   53  1:86  0x400e30e8  Decay B / DEC
+114  0x401fc454     2   26    0  127   64   54  1:87  0x400e30e8  End B / END
+115  0x401fc490     2   27    0  127    8   52  1:85  0x400e3198  Ratio B / RATIO
+116  0x401fc4cc     2   28    0  127    0   55  1:88  0x400e3030  Mod B / MOD
+117  0x401fc508     2   29    0  127    0   56  1:89  0x400e305a  Body Hold / HOLD
+118  0x401fc544     2   30    0  127  127   57  1:90  0x400e3858  Body Decay / DEC
+119  0x401fc580     2   32    0   91    0   58  1:91  0x400e3030  Op C Phase / PH.C
+11a  0x401fc5bc     2   31    0  127  127   59  1:92  0x400e3030  Body Level / LEV
+11b  0x401fc5f8     2   33    0    1    0   62  1:95  0x400e3568  Noise Reset / N.RST
+11c  0x401fc634     2   34    0    1    0   63  1:96  0x400e3568  Noise Ring Mod / N.RM
+11d  0x401fc670     2   35    0  127    0   70  1:97  0x400e305a  Noise Hold / N.HLD
+11e  0x401fc6ac     2   2d    0  127   64   71  1:98  0x400e3858  Noise Decay / N.DEC
+11f  0x401fc6e8     2   2a    0  124    0   72  1:99  0x400e305a  Drum Transient / TRAN
+120  0x401fc724     2   2f    0  127    0   73 1:100  0x400e3030  Transient Level / T.LEV
+121  0x401fc760     2   2b    0  127    0   74 1:101  0x400e3030  Noise Base / BASE
+122  0x401fc79c     2   2c    0  127  127   75 1:102  0x400e3030  Noise Width / WDTH
+123  0x401fc7d8     2   36    0  127    0   76 1:103  0x400e3030  Noise Grain / GRAN
+124  0x401fc814     2   2e    0  127    0   77 1:104  0x400e3030  Noise Level / N.LEV
+125  0x401fc850     3   19    4  124   64   40  1:73  0x400e3224  Tune / TUNE
+126  0x401fc88c     3   1a    0  127   70   42  1:75  0x400e3030  Swarm Detune / DET
+127  0x401fc8c8     3   1d    0  127  127   43  1:76  0x400e3030  Swarm Mix / MIX
+128  0x401fc904     3   1b    0  120   80   45  1:78  0x400e3030  Main Waveform / MAIN
+129  0x401fc940     3   1e    0    2    2   44  1:77  0x400e3bb4  Main Octave / M.OCT
+12a  0x401fc97c     3   1f    0  127   15   46  1:79  0x400e3030  Swarm Animation / ANIM
+12b  0x401fc9b8     3   20    0  127   20   47  1:80  0x400e3030  Noise Modulation / N.MOD
+12c  0x401fc9f4     3   1c    0  120   80   41  1:74  0x400e3030  Swarm Waveform / SWRM
+12d  0x401fca30     f   5f    0  127    0   78   1:5  0x400e3b54  Bit Reduction / BR
+12e  0x401fca6c     f   60    0  127    0   79   1:6  0x400e3030  Sample-Rate Redux / SRR
+12f  0x401fcaa8     f   61    0    1    0   80   1:7  0x400e35bc  SRR Routing / SR.RT
+130  0x401fcae4     f   62    0  127    0   81   1:8  0x400e3030  Overdrive / OVER
+131  0x401fcb20     f   63    0    1    0   82   1:9  0x400e35bc  OVR Routing / OD.RT
+132  0x401fcb5c    1d    d    0    1    0    -   1:1  0x400e3568  Retrig / RTRG
+133  0x401fcb98    1d    e    0  127   64    -   1:2  0x400e3254  Velocity Fade / VFAD
+134  0x401fcbd4    1d    f    0  127   14    -   1:3  0x400e3480  Length / LEN
+135  0x401fcc10    1d   10    0   16   12    -   1:4  0x400e34a6  Rate / RATE
+136  0x401fcc4c    1d   11    0  128    0    -   3:8  0x400e3030  Pulse Gen 1 / PL1
+137  0x401fcc88    1d   12    0  128    0    -   3:9  0x400e3030  Pulse Gen 2 / PL2
+138  0x401fccc4    1d   13    0    1    0    -  3:14  0x400e3568  Euclidean Mode / EUC
+139  0x401fcd00    1d   14    0  255  127    -  3:11  0x400e3e14  Rotation Gen 1 / RO1
+13a  0x401fcd3c    1d   15    0  255  127    -  3:12  0x400e3e14  Rotation Gen 2 / RO2
+13b  0x401fcd78    1d   16    0  255  127    -  3:13  0x400e3e14  Track Rotation / TRO
+13c  0x401fcdb4    1d   17    0    3    0    -  3:10  0x400e3de0  Bool Operator / OP
+13d  0x401fcdf0    1d   18    2  128   16    -     -  0x400e3030  Track Length / LEN
+13e  0x401fce2c     a   43    0  127  127   16  1:20  0x400e305a  Frequency / FREQ
+13f  0x401fce68     a   44    0  127    0   17  1:21  0x400e3030  Feedback / FDBK
+140  0x401fcea4     a   42    0  127  127   18  1:22  0x400e3030  Lowpass Filter / LPF

@@ -1,0 +1,136 @@
+"""Package the LFO4 release build as a `dnfw` mod.
+
+    python scripts/gen_lfo4_code.py [--os 1.12]
+
+LFO4 is C (`csrc/lfo4/`), compiled and linked by `build_lfo4_browser.py`. The
+C stays the source; this runs that build's own composition (`RELEASE`) on the
+user's stock 1.11 image and writes what it changed as data -- the same pattern
+as `gen_lfo_waves_code.py`:
+
+- `edits`: every in-image run the build changes, with the **stock bytes it
+  expects** (a guard: the mod refuses an image that differs) and the new bytes;
+- `blob`: the appended area (loader, compiled C, relocated parameter table),
+  **with the table blanked**. The relocated table is 320 stock records plus
+  LFO4's ten, which are LFO3's with five fields rewritten; all of it is rebuilt
+  from the user's own image at apply time (`dnfw.patch.paramtable.records`,
+  `dnfw.patch.lfo4records.build`), so no stock table contents ship.
+
+It then applies the result to stock and checks its edits and C against the build it
+came from. The mod adds what the build does not make: the three stride edits and the
+table's head and tail, which come from the user's image (`dnfw.mods.lfo4`).
+
+Outputs `src/dnfw/mods/lfo4_code.json` and `site/js/mods/lfo4-code.js`, the
+same data for the browser tool page (`site/js/mods/lfo4.js` applies it). With `--os 1.12`
+(issue #382) it builds on stock 1.12 (`build_lfo4_bridge.main(os=...)`) and writes
+`lfo4_code_1.12.json` and `lfo4-code-1.12.js` beside them.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_lfo4_bridge as bridge                         # noqa: E402
+import build_lfo4_browser as release                       # noqa: E402
+import build_lfo4_table as table                           # noqa: E402
+from dnfw import osport                                    # noqa: E402
+from dnfw.checkout import resources_dir                    # noqa: E402
+from dnfw.osport import versions                           # noqa: E402
+from dnfw.patch import area, lfo4records, paramtable       # noqa: E402
+
+
+def outputs(os: str) -> tuple[pathlib.Path, pathlib.Path]:
+    if os == "1.11":
+        return ROOT / "src/dnfw/mods/lfo4_code.json", ROOT / "site/js/mods/lfo4-code.js"
+    return ROOT / f"src/dnfw/mods/lfo4_code_{os}.json", ROOT / f"site/js/mods/lfo4-code-{os}.js"
+
+
+def main() -> int:
+    os = sys.argv[sys.argv.index("--os") + 1] if "--os" in sys.argv else "1.11"
+    OUT_JSON, OUT_JS = outputs(os)
+    stock = bridge.load(bridge.read_image(resources_dir(ROOT) / bridge.STOCKS[os])).container.find(bridge.MAIN_OS).unpack()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        rc = bridge.main(out=tmp / "build", syx=tmp / "lfo4.syx", os=os, **release.RELEASE)
+        if rc:
+            return rc
+        content = (tmp / "build/section_3_MAIN_OS.bin").read_bytes()
+
+    n = len(stock)
+    edits, i = [], 0
+    while i < n:
+        if stock[i] == content[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and stock[j] != content[j]:
+            j += 1
+        edits.append({"va": release.BASE + i, "stock": stock[i:j].hex(), "new": content[i:j].hex()})
+        i = j
+
+    # The table chunk as `lfo4.compose` wants it: a blank table, then the page name. Since 1.0.3
+    # the records end with lfo4records.TAIL bytes (`table._records`), and the mod rebuilds them.
+    stock_part = paramtable.RECORD * (paramtable.COUNT + lfo4records.GROUP_SIZE)
+    with osport.retarget(os, [table], {table: {"OS": os}}):
+        records = table._records(stock)
+    chunks = []
+    for cid, data in area.parse(content[n:]):
+        if cid == area.CODE and area.CodeChunk.unpack(data).load == table.TABLE_VA:
+            chunk = area.CodeChunk.unpack(data)
+            at = stock_part + lfo4records.TAIL
+            if chunk.image[:at] != records[:at]:
+                raise SystemExit("the table chunk is not the relocated table")
+            name = chunk.image[at:]
+            data = area.CodeChunk(chunk.load, bytes(stock_part) + name, chunk.bss, chunk.init).pack()
+        chunks.append((cid, data))
+    blob = area.build(chunks)
+    at = blob.find(bytes(stock_part) + name)
+    if at < 0 or blob.find(bytes(stock_part) + name, at + 1) >= 0:
+        raise SystemExit("the blank table is not in the appended area exactly once")
+
+    code = {
+        "os": f"Digitone II {os}",
+        "stock_length": n,
+        "area_va": versions.VERSIONS[os].stock_end,
+        "table_va": table.TABLE_VA,
+        "table_offset": at,
+        "table_records": paramtable.COUNT + lfo4records.GROUP_SIZE,
+        "edits": edits,
+        "blob": blob.hex(),
+    }
+    OUT_JSON.write_text(json.dumps(code, indent=1) + "\n", newline="\n")
+    flag = "" if os == "1.11" else f" --os {os}"
+    OUT_JS.write_text(f"// Generated by scripts/gen_lfo4_code.py{flag} -- do not edit by hand.\n"
+                      "export const CODE = " + json.dumps(code, indent=1) + ";\n",
+                      newline="\n")
+
+    # Parity: the mod, applied to stock, makes the build's edits and carries its compiled C. It
+    # adds only STRIDE_EDITS (1.0.3) and the chunks the platform owns.
+    from dnfw.mods import lfo4
+    lfo4.SPECS[os] = code
+    rebuilt = lfo4.compose(stock)
+    extra = set()
+    for e in lfo4.stride_edits(os):
+        extra.update(range(e["va"] - release.BASE, e["va"] - release.BASE + len(e["new"]) // 2))
+    stray = [i for i in range(n) if rebuilt[i] != content[i] and i not in extra]
+    if stray:
+        raise SystemExit(f"the packaged mod differs from the build at {[hex(release.BASE + i) for i in stray[:8]]}")
+    c_chunk = next(d for c, d in chunks if c == area.CODE and area.CodeChunk.unpack(d).load != table.TABLE_VA)
+    if bytes(rebuilt[n:]).find(area.CodeChunk.unpack(c_chunk).image) < 0:
+        raise SystemExit("the packaged mod does not carry the build's C")
+    print(f"{len(edits)} edits ({sum(len(e['stock']) // 2 for e in edits):,} B), "
+          f"appended {len(blob):,} B with the {stock_part:,} B table blanked at +{at:#x}; "
+          f"the edits and the C match the build")
+    print(f"  wrote {OUT_JSON.relative_to(ROOT)}")
+    print(f"  wrote {OUT_JS.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

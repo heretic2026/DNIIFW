@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitone II FM DRUM – Testbank</title>
+<style>
+:root{--bg:#141416;--panel:#1d1d21;--line:#2f2f36;--fg:#e8e6e1;--mut:#8d8d96;--acc:#ffb347;--oled:#050506;--on:#ffd9a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:19px;margin:0 0 2px;font-weight:650}
+.sub{color:var(--mut);margin:0 0 14px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+button{font:inherit;color:var(--fg);background:#2a2a30;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:#55555f}
+button.go{background:var(--acc);border-color:var(--acc);color:#1a1205;font-weight:650}
+button.on{border-color:var(--acc);color:var(--acc)}
+label{white-space:nowrap;color:var(--mut)}
+label b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--acc);width:100%}
+.top input[type=range]{width:120px}
+#scope{display:block;width:100%;height:70px;background:var(--oled);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tabs button{padding:5px 11px;color:var(--mut)}
+.tabs button.cur{color:#1a1205;background:var(--acc);border-color:var(--acc);font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px 9px}
+.cell.wide{grid-column:span 2}
+.nm{font-size:12px;color:var(--mut);letter-spacing:.02em;margin-bottom:5px;display:flex;justify-content:space-between;gap:8px}
+.nm b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+canvas.oled{display:block;width:100%;image-rendering:pixelated;background:var(--oled);border-radius:4px;margin-bottom:6px;aspect-ratio:32/15}
+.cell.wide canvas.oled{aspect-ratio:64/15}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{width:100%}
+.keys{display:flex;gap:3px;margin:12px 0 4px;user-select:none;touch-action:none}
+.keys div{flex:1;height:54px;border-radius:0 0 6px 6px;background:#d9d5cc;color:#222;font-size:11px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;cursor:pointer}
+.keys div.blk{background:#2d2d33;color:#aaa;height:36px;flex:.7}
+.keys div.dn{background:var(--acc);color:#1a1205}
+.hint{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Digitone II FM DRUM – Testbank</h1>
+<p class="sub">Dieselbe Engine und dieselben Anzeigen wie im Move-Modul. Knöpfe ziehen, Tasten spielen (Rechner-Tastatur A–K, W E T Z U) oder „Loop“ einschalten.</p>
+<div class="top">
+ <button class="go" id="start">Audio starten</button>
+ <button id="hit">Anschlag</button>
+ <button id="loop">Loop</button>
+ <label>Note <b id="noteV">C2</b> <input type="range" id="note" min="12" max="96" value="36"></label>
+ <label>Velocity <b id="velV">100</b> <input type="range" id="vel" min="1" max="127" value="100"></label>
+ <label>Lautstärke <b id="volV">60</b> <input type="range" id="vol" min="0" max="100" value="60"></label>
+ <label>Loop-Takt <b id="gapV">700</b> ms <input type="range" id="gap" min="200" max="2000" step="50" value="700"></label>
+</div>
+<canvas id="scope" width="1100" height="70"></canvas>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<div class="keys" id="keys"></div>
+<div class="hint">Tasten: A W S E D F T G Z H U J K = eine Oktave ab der gewählten Note (Oktave mit Y / X verschieben).</div>
+</main>
+<script>
+const WASM_B64="@@WASM@@";
+@@CANVAS@@
+"use strict";
+const $=s=>document.querySelector(s);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const noteName=n=>NN[n%12]+(Math.floor(n/12)-1);
+let X=null,AC=null,node=null,scopeBuf=new Float32Array(2048),scopeW=0,gain=0.6,mem;
+const put=(a,b)=>{const m=new Uint8Array(X.memory.buffer),p=X.iobuf();let o=0;for(const s of b===undefined?[a]:[a,b]){const u=new TextEncoder().encode(s);m.set(u,p+o);o+=u.length;m[p+o++]=0}};
+const get=k=>{put(k);X.get();return new TextDecoder().decode(new Uint8Array(X.memory.buffer,X.iobuf(),32768)).split("\0")[0]};
+const setP=(k,v)=>{put(k,String(v));X.set()};
+
+/* ---- engine ---- */
+async function boot(){
+  const imp={env:{js_cos:Math.cos,js_sin:Math.sin,js_tan:Math.tan,js_acos:Math.acos,js_atan:Math.atan,js_pow:Math.pow,js_exp:Math.exp,js_log:Math.log,js_tanh:Math.tanh,js_atan2:Math.atan2}};
+  X=(await WebAssembly.instantiate(b64(WASM_B64),imp)).instance.exports;
+  if(!X.init()) throw new Error("init");
+  PARAMS=JSON.parse(get("chain_params"));HIER=JSON.parse(get("ui_hierarchy")).levels;
+  for(const p of PARAMS){P[p.key]=p;V[p.key]=p.default!==undefined?p.default:(p.min||0);setP(p.key,V[p.key])}
+  buildUI();
+}
+let PARAMS=[],HIER={},P={},V={};
+const disp=k=>{const p=P[k];if(!p) return 0;return p.type==="enum"?String(p.options[V[k]]):V[k]};
+const values=()=>{const o={};for(const k in V)o[k]=disp(k);return o};
+
+/* ---- UI ---- */
+const anim={prev:new Map(),from:new Map(),since:new Map(),dur:new Map(),run:new Map()};
+const KINDS=globalThis.canvas_overlay.widgetKinds;
+let cells=[],cur="root";
+function mkCtx(cv,w,h){const c=cv.getContext("2d");cv.width=w;cv.height=h;return {width:w,height:h,c,fillRect(x,y,ww,hh,col){c.fillStyle=col===0?"#050506":"#ffd9a0";c.fillRect(x,y,ww,hh)}}}
+function plainDraw(ctx,k){
+  const p=P[k],frac=p.type==="enum"?V[k]/Math.max(1,p.options.length-1):(V[k]-p.min)/(p.max-p.min);
+  for(let x=0;x<ctx.width;x+=2) ctx.fillRect(x,ctx.height-2,1,1,1);
+  const w=Math.round(frac*(ctx.width-1));ctx.fillRect(0,5,Math.max(1,w+1),4,1);
+}
+function slider(k,on){
+  const p=P[k],r=document.createElement("input");r.type="range";
+  if(p.type==="enum"){r.min=0;r.max=p.options.length-1}else{r.min=p.min;r.max=p.max}
+  r.step=1;r.value=V[k];
+  r.oninput=()=>{V[k]=+r.value;setP(k,V[k]);on()};
+  return r;
+}
+function makeCell(k,partner){
+  const p=P[k],viz=p.viz&&p.viz.kind,wide=viz==="custom:dn2bw"&&partner;
+  const el=document.createElement("div");el.className="cell"+(wide?" wide":"");
+  const cv=document.createElement("canvas");cv.className="oled";
+  const ctx=mkCtx(cv,wide?64:32,15);
+  const vals=[];
+  const mk=kk=>{const q=P[kk],h=document.createElement("div");h.className="nm";const s=document.createElement("span");s.textContent=q.name;const b=document.createElement("b");h.append(s,b);
+    const r=slider(kk,()=>vals.forEach(f=>f()));vals.push(()=>{b.textContent=disp(kk)});vals[vals.length-1]();return [h,r]};
+  el.append(cv);
+  if(wide){const pair=document.createElement("div");pair.className="pair";for(const kk of [k,partner]){const [h,r]=mk(kk);const d=document.createElement("div");d.append(h,r);pair.append(d)}el.append(pair)}
+  else{
+    const [h,r]=mk(k);el.append(h,r);
+  }
+  const group=wide?{keys:[k,partner]}:{keys:[k]};
+  cells.push({el,cv,ctx,k,viz,group});
+  return el;
+}
+function drawCell(c){
+  const ctx=c.ctx;ctx.c.fillStyle="#050506";ctx.c.fillRect(0,0,ctx.width,ctx.height);
+  const w=c.viz&&KINDS[c.viz];
+  if(w){try{w.draw(ctx,{group:c.group,values:values(),anim,nowMs:performance.now()});return}catch(e){}}
+  plainDraw(ctx,c.k);
+}
+function showLevel(id){
+  cur=id;cells=[];const g=$("#grid");g.innerHTML="";
+  const lv=HIER[id],used=new Set();
+  for(const k of lv.knobs){
+    if(!k||used.has(k)||!P[k]) continue;
+    const p=P[k];let partner=null;
+    if(p.viz&&p.viz.kind==="custom:dn2bw"){const gk=p.viz.group;partner=Object.keys(P).find(q=>q!==k&&P[q].viz&&P[q].viz.group===gk&&P[q].viz.role==="width")||null;if(partner) used.add(partner)}
+    g.append(makeCell(k,partner));used.add(k);
+  }
+  for(const b of document.querySelectorAll(".tabs button")) b.classList.toggle("cur",b.dataset.id===id);
+}
+function buildUI(){
+  const t=$("#tabs");
+  for(const id of Object.keys(HIER)){const b=document.createElement("button");b.textContent=HIER[id].name;b.dataset.id=id;b.onclick=()=>showLevel(id);t.append(b)}
+  showLevel("root");
+  requestAnimationFrame(function loop(){for(const c of cells)drawCell(c);drawScope();requestAnimationFrame(loop)});
+}
+function drawScope(){
+  const cv=$("#scope"),c=cv.getContext("2d"),W=cv.width,H=cv.height;
+  c.fillStyle="#050506";c.fillRect(0,0,W,H);c.strokeStyle="#ffb347";c.lineWidth=1;c.beginPath();
+  const n=scopeBuf.length;for(let x=0;x<W;x++){const i=(scopeW+Math.floor(x*n/W))%n,y=H/2-scopeBuf[i]*H*0.46;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+}
+
+/* ---- audio ---- */
+let held=new Set();
+async function start(){
+  if(AC) return;
+  AC=new (window.AudioContext||window.webkitAudioContext)({sampleRate:44100});
+  node=AC.createScriptProcessor(1024,0,2);
+  node.onaudioprocess=e=>{
+    const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1);
+    for(let b=0;b<L.length;b+=128){
+      X.render();const o=new Int16Array(X.memory.buffer,X.outbuf(),256);
+      for(let i=0;i<128;i++){L[b+i]=o[2*i]/32768*gain;R[b+i]=o[2*i+1]/32768*gain;scopeBuf[scopeW]=o[2*i]/32768;scopeW=(scopeW+1)%scopeBuf.length}
+    }
+  };
+  node.connect(AC.destination);await AC.resume();
+  $("#start").textContent="Audio läuft";$("#start").classList.remove("go");
+}
+async function ensure(){if(!AC) await start();else if(AC.state!=="running") await AC.resume()}
+async function on(n,v){await ensure();X.midi(0x90,n,v||+$("#vel").value);held.add(n)}
+function off(n){X.midi(0x80,n,0);held.delete(n)}
+$("#start").onclick=start;
+let hitN=null;
+$("#hit").onmousedown=async()=>{hitN=+$("#note").value;await on(hitN)};
+$("#hit").onmouseup=$("#hit").onmouseleave=()=>{if(hitN!==null){off(hitN);hitN=null}};
+let loopT=null;
+$("#loop").onclick=async()=>{
+  await ensure();
+  if(loopT){clearInterval(loopT);loopT=null;$("#loop").classList.remove("on");return}
+  $("#loop").classList.add("on");
+  const tick=()=>{const n=+$("#note").value;X.midi(0x90,n,+$("#vel").value);setTimeout(()=>X.midi(0x80,n,0),Math.min(300,+$("#gap").value*0.45))};
+  const arm=()=>{tick();loopT=setTimeout(()=>{if($("#loop").classList.contains("on"))arm()},+$("#gap").value)};
+  loopT=1;arm();
+};
+const bind=(id,out,f)=>{const el=$("#"+id);const u=()=>{$("#"+out).textContent=f?f(+el.value):el.value};el.oninput=u;u()};
+bind("note","noteV",noteName);bind("vel","velV");bind("gap","gapV");
+$("#vol").oninput=e=>{gain=+e.target.value/100;$("#volV").textContent=e.target.value};
+/* keyboard */
+const KM="awsedftgzhujk";let octShift=0;const kd=new Map();
+addEventListener("keydown",e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||(e.target&&e.target.tagName==="INPUT"&&e.target.type!=="range")) return;
+  const k=e.key.toLowerCase();
+  if(k==="y"){octShift-=12;return}if(k==="x"){octShift+=12;return}
+  const i=KM.indexOf(k);if(i<0||kd.has(k)) return;
+  const n=+$("#note").value+octShift+i;kd.set(k,n);on(n);
+});
+addEventListener("keyup",e=>{const k=e.key.toLowerCase();if(kd.has(k)){off(kd.get(k));kd.delete(k)}});
+/* on-screen keys */
+(function(){const kb=$("#keys");const blk=[1,3,6,8,10];
+  for(let i=0;i<13;i++){const d=document.createElement("div");if(blk.includes(i%12)&&i<12)d.className="blk";d.textContent=KM[i].toUpperCase();
+    let n=null;d.onmousedown=async()=>{n=+$("#note").value+octShift+i;await on(n);d.classList.add("dn")};
+    const up=()=>{if(n!==null){off(n);n=null;d.classList.remove("dn")}};d.onmouseup=d.onmouseleave=up;kb.append(d)}})();
+boot().catch(e=>{document.body.insertAdjacentHTML("beforeend","<p style='color:#f88'>Fehler: "+e.message+"</p>")});
+</script>
+</body>
+</html>

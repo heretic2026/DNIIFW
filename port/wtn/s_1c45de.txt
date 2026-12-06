@@ -1,0 +1,40 @@
+1c45de  I7 = I7 + -2 (sc3)
+1c45e1  R2 = I5
+1c45e3  DM(pre I6,-3) = R11
+1c45e5  I5 = 0x8052fbe0 (-7.62087e-39)
+1c45e8  DM(pre I6,-2) = R2
+1c45ea  SYSBIT a=114 b=0 c=0 imm=2097152
+1c45ed  NOP a=0 b=0 c=0 imm=0
+1c45ee  I4 = I5 + M5 (sc2) ; SUB r2,r2,r2
+1c45f1  R1 = DM(I4,2)
+1c45f3  FABS r0,r1,r0 ; R1 = DM(I4,2)
+1c45f6  FABS r1,r1,r0
+1c45f8  DO 0x1c45fe UNTIL  (a=0 b=0)
+1c45fb  FMAX r2,r2,r0 ; R0 = DM(I4,2)
+1c45fe  R0 = R1 ; FABS r1,r0,r0
+1c4601  FMAX r2,r2,r0
+1c4603  FMAX r8,r2,r1
+1c4605  SYSBIT a=114 b=1 c=0 imm=2097152
+1c4608  NOP a=0 b=0 c=0 imm=0
+1c4609  R2 = S8 ; SUB r1,r1,r1
+1c460c  FMAX r11,r8,r2 ; I12 = DM(pre I6,M7)
+1c460f  FCOMP r0,r1,r11
+1c4610  IF GE: JUMP 0x1c4634
+1c4613  S11 = R11
+1c4615  SYSBIT a=114 b=0 c=0 imm=2097152
+1c4618  DO 0x1c4624 UNTIL  (a=0 b=0)
+1c461b  CALL 0x1c070a (DB)
+1c461e  PASS r8,r11,r0 ; R4 = DM(I5,M5)
+1c4621  NOP a=0 b=0 c=0 imm=0
+1c4624  DM(I5,2) = R0
+1c4627  SYSBIT a=114 b=1 c=0 imm=2097152
+1c462a  NOP a=0 b=0 c=0 imm=0
+1c462b  I12 = DM(pre I6,M7)
+1c462d  I5 = DM(pre I6,-2)
+1c462f  JUMP ind(12,14) (DB)
+1c4631  R11 = DM(pre I6,-3)
+1c4633  RFRAME a=0 b=0 c=0 imm=0
+1c4634  I5 = DM(pre I6,-2)
+1c4636  JUMP ind(12,14) (DB)
+1c4638  R11 = DM(pre I6,-3)
+1c463a  RFRAME a=0 b=0 c=0 imm=0

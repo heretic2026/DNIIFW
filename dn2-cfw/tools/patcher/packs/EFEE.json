@@ -1,0 +1,23 @@
+{
+ "title": "Flanger",
+ "description": "Base 0.3 with the flanger; Elektron's compressor, delay and reverb.",
+ "tested_on_unit": "4 Nov 2026",
+ "effects": [
+  "flng"
+ ],
+ "base": [
+  "djvu",
+  "key",
+  "onehalf",
+  "arp",
+  "midiarp",
+  "intro",
+  "usb",
+  "overbridge"
+ ],
+ "dsp": {
+  "code_bytes": 15048,
+  "state_bytes": null,
+  "load_percent": null
+ }
+}

@@ -1,0 +1,14 @@
+// Hörvergleich: je Preset erst alter Pfad (Firmware-Engine 48 kHz + Umrechner), dann neues Modul (44,1 kHz)
+const fs=require('fs'),zlib=require('zlib');const A=require('./synthcore3_bak_swfw.js').Synth,B=require('./synthcore3.js').Synth;const FT=require('./ftlib.js'),WT=require('./wtlib.js'),SW=require('./swlib.js');
+(async()=>{const img=zlib.inflateRawSync(fs.readFileSync('ft_img2.bin'));const wt=fs.readFileSync('wt.wasm');const out=[];
+ for(const tag of ['H256_SWARMER','PADW06','PADGHOST5R']){
+  const f=fs.readdirSync('/mnt/user-data/uploads').filter(x=>x.includes(tag)&&x.endsWith('.dn2pst'))[0];const b=fs.readFileSync('/mnt/user-data/uploads/'+f);
+  const p=(await FT.readPresets([{name:'a.dn2pst',arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}],[]))[0];
+  for(const C of [A,B]){const S=new C(fs.readFileSync('ft30h.wasm'),img,44100,fs.readFileSync('dn2s.wasm'),wt,C===B?fs.readFileSync('sw.wasm'):undefined);S.maxVoices=4;S.setPreset(SW.presetToRecord(p.rec),p.rec,false,3);
+   const seq=[[0,48],[60,55],[120,60],[180,63],[240,null]];
+   for(let i=0;i<520;i++){for(const [t,n] of seq){if(i===t+2&&n!==null)S.noteOn(n,0.9);if(i===t+50&&n!==null)S.noteOff(n)}S.genChunk();for(let k=0;k<128;k++)out.push(S.mixL[k])}
+   for(let i=0;i<8000;i++)out.push(0)}}
+ let pk=0;for(const v of out)pk=Math.max(pk,Math.abs(v));const g=0.89/pk;const n=out.length,buf=Buffer.alloc(44+n*4);
+ buf.write('RIFF',0);buf.writeUInt32LE(36+n*4,4);buf.write('WAVEfmt ',8);buf.writeUInt32LE(16,16);buf.writeUInt16LE(1,20);buf.writeUInt16LE(2,22);buf.writeUInt32LE(44100,24);buf.writeUInt32LE(176400,28);buf.writeUInt16LE(4,32);buf.writeUInt16LE(16,34);buf.write('data',36);buf.writeUInt32LE(n*4,40);
+ for(let i=0;i<n;i++){const s=Math.max(-32767,Math.min(32767,Math.round(out[i]*g*32767)));buf.writeInt16LE(s,44+4*i);buf.writeInt16LE(s,46+4*i)}
+ fs.writeFileSync('/mnt/user-data/outputs/swarmer_alt_vs_neu.wav',buf);console.log('s',n/44100)})();

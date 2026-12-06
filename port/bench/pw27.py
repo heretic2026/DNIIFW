@@ -1,0 +1,28 @@
+import asyncio,glob
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+        pg=await b.new_page(viewport={'width':1200,'height':900});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        await pg.goto('file:///home/claude/w/port/bench/dn_synth.html');await pg.wait_for_timeout(800)
+        await pg.set_input_files('#pfile',glob.glob('/mnt/user-data/uploads/*X13.dn2pst'));await pg.wait_for_timeout(1200)
+        await pg.click('#start');await pg.wait_for_timeout(3000)
+        await pg.click('#tabs button[data-id="t1"]');await pg.wait_for_timeout(300)
+        cells=await pg.evaluate("Array.from(document.querySelectorAll('#grid .cell')).map(c=>c.querySelector('.nm').innerText.replace(/\\n/g,' '))")
+        print('page1',cells)
+        await pg.screenshot(path='/tmp/x13/gui_t1.png',full_page=False)
+        nums=pg.locator('#grid input.num')
+        print('num inputs',await nums.count())
+        await nums.nth(0).fill('2');await nums.nth(0).press('Enter');await pg.wait_for_timeout(100)
+        await nums.nth(1).fill("1.3");await nums.nth(1).press("Enter");await nums.nth(1).press("ArrowUp");await pg.wait_for_timeout(100)
+        await nums.nth(2).fill('0.5');await nums.nth(2).press('Enter');await nums.nth(3).fill('7');await nums.nth(3).press('Enter');await pg.wait_for_timeout(100)
+        print('after input',await pg.evaluate("[TREC[96],TREC[98],TREC[100]*256+TREC[101]]"),await pg.evaluate("Array.from(document.querySelectorAll('#grid .cell .nm b')).slice(1,4).map(x=>x.textContent)"),await pg.evaluate("Array.from(document.querySelectorAll('#grid input.num')).map(x=>x.value)"))
+        await pg.click('#tabs button[data-id="t4"]');await pg.wait_for_timeout(300)
+        print('page4',await pg.evaluate("Array.from(document.querySelectorAll('#grid .cell')).map(c=>c.innerText.replace(/\\n/g,' '))"))
+        n4=pg.locator('#grid input.num');await n4.nth(0).fill('0.25');await n4.nth(0).press('Enter');await pg.wait_for_timeout(100)
+        print('COFF raw',await pg.evaluate("TREC[160]*256+TREC[161]"),await pg.evaluate("document.querySelector('#grid .cell').innerText.replace(/\\n/g,' ')"))
+        await pg.screenshot(path='/tmp/x13/gui_t4.png',full_page=False)
+        await pg.evaluate("on(60,100)");await pg.wait_for_timeout(400)
+        print('sound',await pg.evaluate("(()=>{const a=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v));return m})()"))
+        print('errors',errs);await b.close()
+asyncio.run(main())

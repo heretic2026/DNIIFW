@@ -1,0 +1,117 @@
+b82728  I7 = I7 + -14 (sc3)
+b8272b  R2 = M3
+b8272d  DM(pre I6,-5) = R2
+b8272f  R2 = I2
+b82731  DM(pre I6,-4) = R2
+b82733  R2 = I3
+b82735  I4 = R4
+b82737  DM(pre I6,-3) = R2
+b82739  R2 = I5
+b8273b  I5 = R8
+b8273d  DM(pre I6,-8) = R13
+b8273f  DM(pre I6,-14) = R5
+b82741  DM(pre I6,-13) = R6
+b82743  DM(pre I6,-12) = R7
+b82745  DM(pre I6,-11) = R9
+b82747  DM(pre I6,-10) = R10
+b82749  DM(pre I6,-9) = R11
+b8274b  DM(pre I6,-7) = R14
+b8274d  DM(pre I6,-6) = R15
+b8274f  DM(pre I6,-2) = R2
+b82751  I3 = R12
+b82753  R13 = 0x3f000000 (0.5)
+b82756  I2 = I4 + 16
+b82759  R7 = DM(0x26edd4)
+b8275c  R11 = DM(0x26edd0)
+b8275f  R6 = DM(0x26eddc)
+b82762  R4 = DM(0x26edd8)
+b82765  R0 = DM(pre I4,16)
+b82767  R14 = DM(pre I4,17)
+b82769  DO 0xb827b4 UNTIL  (a=0 b=0)
+b8276c  INC r10,r14,r0 ; R9 = DM(I5,M6)
+b8276f  FMUL r1,r9,r6 ; R2 = DM(pre I2,4)
+b82772  FMUL r12,r2,r4 ; R8 = DM(pre I2,5)
+b82775  FMUL r2,r8,r7 ; DM(pre I2,5) = R2
+b82778  FADD r1,r1,r12 ; R15 = DM(pre I2,6)
+b8277b  FMUL r5,r15,r11 ; DM(pre I2,6) = R8
+b8277e  FADD r2,r2,r1 ; R1 = DM(pre I2,8)
+b82781  FMUL r12,r1,r11 ; R8 = DM(pre I2,7)
+b82784  FADD r15,r5,r2 ; DM(pre I2,7) = R15
+b82787  R2 = DM(pre I2,9)
+b82789  FMUL r15,r2,r7 ; FADD r8,r8,r15 ; DM(pre I2,9) = R1
+b8278c  R1 = DM(pre I2,10)
+b8278e  FMUL r12,r1,r4 ; FSUB r2,r8,r12 ; DM(pre I2,10) = R2
+b82791  M4 = R0
+b82793  FSUB r2,r2,r15 ; R8 = DM(pre I2,11)
+b82796  M3 = R14 ; FMUL r8,r8,r6
+b82799  FSUB r2,r2,r12 ; DM(pre I2,11) = R1
+b8279c  INC r1,r0,r0 ; DM(pre I2,4) = R9
+b8279f  FSUB r2,r2,r8 ; R0 = DM(I5,M6)
+b827a2  DM(pre I2,8) = R2
+b827a5  R12 = DM(pre I2,M4)
+b827a8  FADD r2,r2,r12 ; DM(pre I2,M3) = R0
+b827ab  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r14,r10,r0 imm=128
+b827ae  FMUL r2,r2,r13 ; I12 = DM(pre I6,M7)
+b827b1  DM(I3,M6) = R2
+b827b4  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r0,r1,r0 imm=128
+b827b7  DM(pre I4,16) = R0
+b827b9  DM(pre I4,17) = R14
+b827bb  M3 = DM(pre I6,-5)
+b827bd  I2 = DM(pre I6,-4)
+b827bf  I3 = DM(pre I6,-3)
+b827c1  I5 = DM(pre I6,-2)
+b827c3  R5 = DM(pre I6,-14)
+b827c5  R6 = DM(pre I6,-13)
+b827c7  R7 = DM(pre I6,-12)
+b827c9  R9 = DM(pre I6,-11)
+b827cb  R10 = DM(pre I6,-10)
+b827cd  R11 = DM(pre I6,-9)
+b827cf  R13 = DM(pre I6,-8)
+b827d1  R14 = DM(pre I6,-7)
+b827d3  JUMP ind(12,14) (DB)
+b827d5  R15 = DM(pre I6,-6)
+b827d7  RFRAME a=0 b=0 c=0 imm=0
+b827d8  I4 = R4
+b827da  I7 = I7 + -2 (sc3)
+b827dd  R2 = I5
+b827df  DM(pre I6,-2) = R2
+b827e1  I12 = 0x0 (0)
+b827e3  I4 = I4 + 16
+b827e6  I5 = I4 + 4
+b827e9  DM(I4,M6) = #0x0 (0)
+b827eb  DM(pre I5,13) = M13
+b827ed  I5 = I4 + 4
+b827f0  DM(I4,M6) = #0x0 (0)
+b827f2  DM(pre I5,13) = M13
+b827f4  I5 = I4 + 4
+b827f7  DM(I4,M6) = #0x0 (0)
+b827f9  DM(pre I5,13) = M13
+b827fb  I5 = I4 + 4
+b827fe  DM(I4,M6) = #0x0 (0)
+b82800  DM(pre I5,13) = M13
+b82802  SYSBIT a=114 b=0 c=0 imm=2097152
+b82805  I5 = I5 + 8
+b82808  DM(pre I5,12) = M13
+b8280a  M4 = 0x2 (2.8026e-45)
+b8280c  DM(I4,M4) = I12
+b8280e  I5 = I4 + 8
+b82811  DM(pre I5,12) = M13
+b82813  DM(I4,M4) = I12
+b82815  I5 = I4 + 8
+b82818  DM(pre I5,12) = M13
+b8281a  DM(I4,M4) = I12
+b8281c  I5 = I4 + 8
+b8281f  DM(I4,M4) = I12
+b82821  DM(pre I5,12) = M13
+b82823  SYSBIT a=114 b=1 c=0 imm=2097152
+b82826  NOP a=0 b=0 c=0 imm=0
+b82827  I12 = DM(pre I6,M7)
+b82829  JUMP ind(12,14) (DB)
+b8282b  I5 = DM(pre I6,-2)
+b8282d  RFRAME a=0 b=0 c=0 imm=0
+b8282e  I4 = R4
+b82830  I7 = I7 + -2 (sc3)
+b82833  R2 = I5
+b82835  DM(pre I6,-2) = R2
+b82837  I12 = 0xbc427e95 (-0.011871)
+b8283a  I5 = I4 + 16

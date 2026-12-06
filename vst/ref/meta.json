@@ -1,0 +1,14616 @@
+{
+"drum": {
+"HIER": {
+"root": {
+"name": "FM Drum 1",
+"children": null,
+"params": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+{
+"level": "p2",
+"label": "FM Drum 2"
+},
+{
+"level": "p3",
+"label": "FM Drum 3"
+},
+{
+"level": "p4",
+"label": "FM Drum 4"
+},
+{
+"level": "p5",
+"label": "Filter 1"
+},
+{
+"level": "p6",
+"label": "Filter 2"
+},
+{
+"level": "p7",
+"label": "Amp"
+},
+{
+"level": "p8",
+"label": "LFO 1"
+},
+{
+"level": "p9",
+"label": "LFO 2"
+},
+{
+"level": "p10",
+"label": "LFO 3"
+},
+{
+"level": "p11",
+"label": "FX"
+},
+{
+"level": "p12",
+"label": "Module"
+}
+],
+"knobs": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold"
+]
+},
+"p2": {
+"name": "FM Drum 2",
+"children": null,
+"params": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+],
+"knobs": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+]
+},
+"p3": {
+"name": "FM Drum 3",
+"children": null,
+"params": [
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm"
+],
+"knobs": [
+"hold",
+"dec",
+"phc",
+"lev",
+null,
+null,
+"nrst",
+"nrm"
+]
+},
+"p4": {
+"name": "FM Drum 4",
+"children": null,
+"params": [
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+],
+"knobs": [
+"nhld",
+"ndec",
+null,
+null,
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+]
+},
+"p5": {
+"name": "Filter 1",
+"children": null,
+"params": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+],
+"knobs": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+]
+},
+"p6": {
+"name": "Filter 2",
+"children": null,
+"params": [
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+],
+"knobs": [
+"del_f",
+null,
+null,
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+]
+},
+"p7": {
+"name": "Amp",
+"children": null,
+"params": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+],
+"knobs": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+]
+},
+"p8": {
+"name": "LFO 1",
+"children": null,
+"params": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+],
+"knobs": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+]
+},
+"p9": {
+"name": "LFO 2",
+"children": null,
+"params": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+],
+"knobs": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+]
+},
+"p10": {
+"name": "LFO 3",
+"children": null,
+"params": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+],
+"knobs": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+]
+},
+"p11": {
+"name": "FX",
+"children": null,
+"params": [
+"br",
+"over",
+"srr",
+"srrt",
+"odrt"
+],
+"knobs": [
+"br",
+"over",
+"srr",
+"srrt",
+null,
+null,
+null,
+"odrt"
+]
+},
+"p12": {
+"name": "Module",
+"children": null,
+"params": [
+"ftype",
+"tbl",
+"lfopoly",
+"oct"
+],
+"knobs": [
+"ftype",
+"tbl",
+null,
+null,
+"lfopoly",
+null,
+"oct",
+null
+]
+}
+},
+"PARAMS": [
+{
+"key": "tune",
+"name": "TUNE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "stim",
+"name": "STIM",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "sdep",
+"name": "SDEP",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "algo",
+"name": "ALGO",
+"type": "enum",
+"options": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5",
+"A6",
+"A7"
+],
+"default": 2,
+"viz": {
+"kind": "custom:dn2algo"
+}
+},
+{
+"key": "opc",
+"name": "OP.C",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "opab",
+"name": "OP.AB",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "fdbk",
+"name": "FDBK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20
+},
+{
+"key": "fold",
+"name": "FOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "rata",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "deca",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30,
+"viz": {
+"group": "opa",
+"role": "decay"
+}
+},
+{
+"key": "enda",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 10,
+"viz": {
+"group": "opa",
+"role": "release"
+}
+},
+{
+"key": "moda",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40
+},
+{
+"key": "ratb",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 24
+},
+{
+"key": "decb",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 25,
+"viz": {
+"group": "opb",
+"role": "decay"
+}
+},
+{
+"key": "endb",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "opb",
+"role": "release"
+}
+},
+{
+"key": "modb",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "hold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "dec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 45
+},
+{
+"key": "phc",
+"name": "PH.C",
+"type": "int",
+"min": 0,
+"max": 91,
+"default": 0
+},
+{
+"key": "lev",
+"name": "LEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "nrst",
+"name": "NRST",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nrm",
+"name": "NRM",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nhld",
+"name": "NHLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "ndec",
+"name": "NDEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 52
+},
+{
+"key": "nbase",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 70,
+"viz": {
+"group": "nbw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "nwdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 90,
+"viz": {
+"group": "nbw",
+"role": "width"
+}
+},
+{
+"key": "gran",
+"name": "GRAN",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "nlev",
+"name": "NLEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "atk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "fenv",
+"role": "attack"
+}
+},
+{
+"key": "dec_f",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "decay"
+}
+},
+{
+"key": "sus_f",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "fenv",
+"role": "sustain"
+}
+},
+{
+"key": "rel_f",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "release"
+}
+},
+{
+"key": "freq",
+"name": "FREQ",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "flt",
+"role": "cutoff"
+}
+},
+{
+"key": "reso",
+"name": "RESO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "flt",
+"role": "resonance"
+}
+},
+{
+"key": "type",
+"name": "TYPE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2mmtype"
+}
+},
+{
+"key": "env",
+"name": "ENV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "del_f",
+"name": "DEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "keyt",
+"name": "KEY.T",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "base",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "bw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "wdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "bw",
+"role": "width"
+}
+},
+{
+"key": "bwrt",
+"name": "BW.RT",
+"type": "enum",
+"options": [
+"PRE",
+"POST"
+],
+"default": 0
+},
+{
+"key": "rset_f",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 1,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "aatk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "aenv",
+"role": "attack"
+}
+},
+{
+"key": "adec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "decay"
+}
+},
+{
+"key": "asus",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "sustain"
+}
+},
+{
+"key": "arel",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40,
+"viz": {
+"group": "aenv",
+"role": "release"
+}
+},
+{
+"key": "arset",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "amode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"AHD",
+"ADSR"
+],
+"default": 1
+},
+{
+"key": "ahold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127
+},
+{
+"key": "l1spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l1mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l1fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l1dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT"
+],
+"max": 55
+},
+{
+"key": "l1wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l1sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l2spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l2mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l2fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l2dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP"
+],
+"max": 62
+},
+{
+"key": "l2wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l2sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l3spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l3mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l3fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l3dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.DEST",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP"
+],
+"max": 69
+},
+{
+"key": "l3wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l3sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "br",
+"name": "BR",
+"type": "enum",
+"options": [
+"off",
+"16",
+"15",
+"14",
+"13",
+"12",
+"11",
+"10",
+"9",
+"8",
+"7",
+"6",
+"5",
+"4",
+"3",
+"2",
+"1"
+],
+"default": 0
+},
+{
+"key": "over",
+"name": "OVER",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srr",
+"name": "SRR",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srrt",
+"name": "SR.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "odrt",
+"name": "OD.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "ftype",
+"name": "FLTR",
+"type": "enum",
+"options": [
+"Multimode",
+"Lowpass4",
+"EQ",
+"Comb-",
+"Legacy (approx.)",
+"Comb+",
+"Notch"
+],
+"default": 0
+},
+{
+"key": "tbl",
+"name": "TABLE",
+"type": "enum",
+"options": [
+"harm",
+"prim"
+],
+"default": 0
+},
+{
+"key": "vsens",
+"name": "VEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "level",
+"name": "VOL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 110
+},
+{
+"key": "lfopoly",
+"name": "LFO.V",
+"type": "enum",
+"options": [
+"POLY",
+"MONO"
+],
+"default": 0
+},
+{
+"key": "lfosync",
+"name": "LFO.T",
+"type": "enum",
+"options": [
+"TEMPO",
+"120"
+],
+"default": 0
+},
+{
+"key": "oct",
+"name": "OCT",
+"type": "int",
+"min": -48,
+"max": 48,
+"default": 0
+}
+],
+"dest": [
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "L3.SPD",
+"id": 3,
+"key": "l3spd"
+},
+{
+"lab": "L3.MULT",
+"id": 7,
+"key": "l3mult"
+},
+{
+"lab": "L3.FADE",
+"id": 11,
+"key": "l3fade"
+},
+{
+"lab": "L3.WAVE",
+"id": 19,
+"key": "l3wave"
+},
+{
+"lab": "L3.SPH",
+"id": 23,
+"key": "l3sph"
+},
+{
+"lab": "L3.MODE",
+"id": 27,
+"key": "l3mode"
+},
+{
+"lab": "L3.DEP",
+"id": 31,
+"key": "l3dep"
+},
+{
+"lab": "TUNE",
+"id": 33,
+"key": "tune"
+},
+{
+"lab": "STIM",
+"id": 34,
+"key": "stim"
+},
+{
+"lab": "SDEP",
+"id": 35,
+"key": "sdep"
+},
+{
+"lab": "ALGO",
+"id": 37,
+"key": "algo"
+},
+{
+"lab": "OP.C",
+"id": 39,
+"key": "opc"
+},
+{
+"lab": "OP.AB",
+"id": 40,
+"key": "opab"
+},
+{
+"lab": "FDBK",
+"id": 38,
+"key": "fdbk"
+},
+{
+"lab": "FOLD",
+"id": 36,
+"key": "fold"
+},
+{
+"lab": "RAT.A",
+"id": 43,
+"key": "rata"
+},
+{
+"lab": "DEC.A",
+"id": 41,
+"key": "deca"
+},
+{
+"lab": "END.A",
+"id": 42,
+"key": "enda"
+},
+{
+"lab": "MOD.A",
+"id": 44,
+"key": "moda"
+},
+{
+"lab": "RAT.B",
+"id": 47,
+"key": "ratb"
+},
+{
+"lab": "DEC.B",
+"id": 45,
+"key": "decb"
+},
+{
+"lab": "END.B",
+"id": 46,
+"key": "endb"
+},
+{
+"lab": "MOD.B",
+"id": 48,
+"key": "modb"
+},
+{
+"lab": "HOLD",
+"id": 49,
+"key": "hold"
+},
+{
+"lab": "C.DEC",
+"id": 56,
+"key": "dec"
+},
+{
+"lab": "PH.C",
+"id": 58,
+"key": "phc"
+},
+{
+"lab": "LEV",
+"id": 57,
+"key": "lev"
+},
+{
+"lab": "NRST",
+"id": 59,
+"key": "nrst"
+},
+{
+"lab": "NRM",
+"id": 60,
+"key": "nrm"
+},
+{
+"lab": "NHLD",
+"id": 61,
+"key": "nhld"
+},
+{
+"lab": "NDEC",
+"id": 53,
+"key": "ndec"
+},
+{
+"lab": "N.BASE",
+"id": 51,
+"key": "nbase"
+},
+{
+"lab": "N.WDTH",
+"id": 52,
+"key": "nwdth"
+},
+{
+"lab": "GRAN",
+"id": 62,
+"key": "gran"
+},
+{
+"lab": "NLEV",
+"id": 54,
+"key": "nlev"
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "TUNE",
+"id": 33,
+"key": "tune"
+},
+{
+"lab": "STIM",
+"id": 34,
+"key": "stim"
+},
+{
+"lab": "SDEP",
+"id": 35,
+"key": "sdep"
+},
+{
+"lab": "ALGO",
+"id": 37,
+"key": "algo"
+},
+{
+"lab": "OP.C",
+"id": 39,
+"key": "opc"
+},
+{
+"lab": "OP.AB",
+"id": 40,
+"key": "opab"
+},
+{
+"lab": "FDBK",
+"id": 38,
+"key": "fdbk"
+},
+{
+"lab": "FOLD",
+"id": 36,
+"key": "fold"
+},
+{
+"lab": "RAT.A",
+"id": 43,
+"key": "rata"
+},
+{
+"lab": "DEC.A",
+"id": 41,
+"key": "deca"
+},
+{
+"lab": "END.A",
+"id": 42,
+"key": "enda"
+},
+{
+"lab": "MOD.A",
+"id": 44,
+"key": "moda"
+},
+{
+"lab": "RAT.B",
+"id": 47,
+"key": "ratb"
+},
+{
+"lab": "DEC.B",
+"id": 45,
+"key": "decb"
+},
+{
+"lab": "END.B",
+"id": 46,
+"key": "endb"
+},
+{
+"lab": "MOD.B",
+"id": 48,
+"key": "modb"
+},
+{
+"lab": "HOLD",
+"id": 49,
+"key": "hold"
+},
+{
+"lab": "C.DEC",
+"id": 56,
+"key": "dec"
+},
+{
+"lab": "PH.C",
+"id": 58,
+"key": "phc"
+},
+{
+"lab": "LEV",
+"id": 57,
+"key": "lev"
+},
+{
+"lab": "NRST",
+"id": 59,
+"key": "nrst"
+},
+{
+"lab": "NRM",
+"id": 60,
+"key": "nrm"
+},
+{
+"lab": "NHLD",
+"id": 61,
+"key": "nhld"
+},
+{
+"lab": "NDEC",
+"id": 53,
+"key": "ndec"
+},
+{
+"lab": "N.BASE",
+"id": 51,
+"key": "nbase"
+},
+{
+"lab": "N.WDTH",
+"id": 52,
+"key": "nwdth"
+},
+{
+"lab": "GRAN",
+"id": 62,
+"key": "gran"
+},
+{
+"lab": "NLEV",
+"id": 54,
+"key": "nlev"
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "TUNE",
+"id": 33,
+"key": "tune"
+},
+{
+"lab": "STIM",
+"id": 34,
+"key": "stim"
+},
+{
+"lab": "SDEP",
+"id": 35,
+"key": "sdep"
+},
+{
+"lab": "ALGO",
+"id": 37,
+"key": "algo"
+},
+{
+"lab": "OP.C",
+"id": 39,
+"key": "opc"
+},
+{
+"lab": "OP.AB",
+"id": 40,
+"key": "opab"
+},
+{
+"lab": "FDBK",
+"id": 38,
+"key": "fdbk"
+},
+{
+"lab": "FOLD",
+"id": 36,
+"key": "fold"
+},
+{
+"lab": "RAT.A",
+"id": 43,
+"key": "rata"
+},
+{
+"lab": "DEC.A",
+"id": 41,
+"key": "deca"
+},
+{
+"lab": "END.A",
+"id": 42,
+"key": "enda"
+},
+{
+"lab": "MOD.A",
+"id": 44,
+"key": "moda"
+},
+{
+"lab": "RAT.B",
+"id": 47,
+"key": "ratb"
+},
+{
+"lab": "DEC.B",
+"id": 45,
+"key": "decb"
+},
+{
+"lab": "END.B",
+"id": 46,
+"key": "endb"
+},
+{
+"lab": "MOD.B",
+"id": 48,
+"key": "modb"
+},
+{
+"lab": "HOLD",
+"id": 49,
+"key": "hold"
+},
+{
+"lab": "C.DEC",
+"id": 56,
+"key": "dec"
+},
+{
+"lab": "PH.C",
+"id": 58,
+"key": "phc"
+},
+{
+"lab": "LEV",
+"id": 57,
+"key": "lev"
+},
+{
+"lab": "NRST",
+"id": 59,
+"key": "nrst"
+},
+{
+"lab": "NRM",
+"id": 60,
+"key": "nrm"
+},
+{
+"lab": "NHLD",
+"id": 61,
+"key": "nhld"
+},
+{
+"lab": "NDEC",
+"id": 53,
+"key": "ndec"
+},
+{
+"lab": "N.BASE",
+"id": 51,
+"key": "nbase"
+},
+{
+"lab": "N.WDTH",
+"id": 52,
+"key": "nwdth"
+},
+{
+"lab": "GRAN",
+"id": 62,
+"key": "gran"
+},
+{
+"lab": "NLEV",
+"id": 54,
+"key": "nlev"
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "TUNE",
+"id": 33,
+"key": "tune"
+},
+{
+"lab": "STIM",
+"id": 34,
+"key": "stim"
+},
+{
+"lab": "SDEP",
+"id": 35,
+"key": "sdep"
+},
+{
+"lab": "ALGO",
+"id": 37,
+"key": "algo"
+},
+{
+"lab": "OP.C",
+"id": 39,
+"key": "opc"
+},
+{
+"lab": "OP.AB",
+"id": 40,
+"key": "opab"
+},
+{
+"lab": "FDBK",
+"id": 38,
+"key": "fdbk"
+},
+{
+"lab": "FOLD",
+"id": 36,
+"key": "fold"
+},
+{
+"lab": "RAT.A",
+"id": 43,
+"key": "rata"
+},
+{
+"lab": "DEC.A",
+"id": 41,
+"key": "deca"
+},
+{
+"lab": "END.A",
+"id": 42,
+"key": "enda"
+},
+{
+"lab": "MOD.A",
+"id": 44,
+"key": "moda"
+},
+{
+"lab": "RAT.B",
+"id": 47,
+"key": "ratb"
+},
+{
+"lab": "DEC.B",
+"id": 45,
+"key": "decb"
+},
+{
+"lab": "END.B",
+"id": 46,
+"key": "endb"
+},
+{
+"lab": "MOD.B",
+"id": 48,
+"key": "modb"
+},
+{
+"lab": "HOLD",
+"id": 49,
+"key": "hold"
+},
+{
+"lab": "C.DEC",
+"id": 56,
+"key": "dec"
+},
+{
+"lab": "PH.C",
+"id": 58,
+"key": "phc"
+},
+{
+"lab": "LEV",
+"id": 57,
+"key": "lev"
+},
+{
+"lab": "NRST",
+"id": 59,
+"key": "nrst"
+},
+{
+"lab": "NRM",
+"id": 60,
+"key": "nrm"
+},
+{
+"lab": "NHLD",
+"id": 61,
+"key": "nhld"
+},
+{
+"lab": "NDEC",
+"id": 53,
+"key": "ndec"
+},
+{
+"lab": "N.BASE",
+"id": 51,
+"key": "nbase"
+},
+{
+"lab": "N.WDTH",
+"id": 52,
+"key": "nwdth"
+},
+{
+"lab": "GRAN",
+"id": 62,
+"key": "gran"
+},
+{
+"lab": "NLEV",
+"id": 54,
+"key": "nlev"
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+]
+]
+},
+"tone": {
+"HIER": {
+"root": {
+"name": "FM Drum 1",
+"children": null,
+"params": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+{
+"level": "p2",
+"label": "FM Drum 2"
+},
+{
+"level": "p3",
+"label": "FM Drum 3"
+},
+{
+"level": "p4",
+"label": "FM Drum 4"
+},
+{
+"level": "p5",
+"label": "Filter 1"
+},
+{
+"level": "p6",
+"label": "Filter 2"
+},
+{
+"level": "p7",
+"label": "Amp"
+},
+{
+"level": "p8",
+"label": "LFO 1"
+},
+{
+"level": "p9",
+"label": "LFO 2"
+},
+{
+"level": "p10",
+"label": "LFO 3"
+},
+{
+"level": "p11",
+"label": "FX"
+},
+{
+"level": "p12",
+"label": "Module"
+}
+],
+"knobs": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold"
+]
+},
+"p2": {
+"name": "FM Drum 2",
+"children": null,
+"params": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+],
+"knobs": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+]
+},
+"p3": {
+"name": "FM Drum 3",
+"children": null,
+"params": [
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm"
+],
+"knobs": [
+"hold",
+"dec",
+"phc",
+"lev",
+null,
+null,
+"nrst",
+"nrm"
+]
+},
+"p4": {
+"name": "FM Drum 4",
+"children": null,
+"params": [
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+],
+"knobs": [
+"nhld",
+"ndec",
+null,
+null,
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+]
+},
+"p5": {
+"name": "Filter 1",
+"children": null,
+"params": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+],
+"knobs": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+]
+},
+"p6": {
+"name": "Filter 2",
+"children": null,
+"params": [
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+],
+"knobs": [
+"del_f",
+null,
+null,
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+]
+},
+"p7": {
+"name": "Amp",
+"children": null,
+"params": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+],
+"knobs": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+]
+},
+"p8": {
+"name": "LFO 1",
+"children": null,
+"params": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+],
+"knobs": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+]
+},
+"p9": {
+"name": "LFO 2",
+"children": null,
+"params": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+],
+"knobs": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+]
+},
+"p10": {
+"name": "LFO 3",
+"children": null,
+"params": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+],
+"knobs": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+]
+},
+"p11": {
+"name": "FX",
+"children": null,
+"params": [
+"br",
+"over",
+"srr",
+"srrt",
+"odrt"
+],
+"knobs": [
+"br",
+"over",
+"srr",
+"srrt",
+null,
+null,
+null,
+"odrt"
+]
+},
+"p12": {
+"name": "Module",
+"children": null,
+"params": [
+"ftype",
+"tbl",
+"lfopoly",
+"oct"
+],
+"knobs": [
+"ftype",
+"tbl",
+null,
+null,
+"lfopoly",
+null,
+"oct",
+null
+]
+}
+},
+"PARAMS": [
+{
+"key": "tune",
+"name": "TUNE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "stim",
+"name": "STIM",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "sdep",
+"name": "SDEP",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "algo",
+"name": "ALGO",
+"type": "enum",
+"options": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5",
+"A6",
+"A7"
+],
+"default": 2,
+"viz": {
+"kind": "custom:dn2algo"
+}
+},
+{
+"key": "opc",
+"name": "OP.C",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "opab",
+"name": "OP.AB",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "fdbk",
+"name": "FDBK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20
+},
+{
+"key": "fold",
+"name": "FOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "rata",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "deca",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30,
+"viz": {
+"group": "opa",
+"role": "decay"
+}
+},
+{
+"key": "enda",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 10,
+"viz": {
+"group": "opa",
+"role": "release"
+}
+},
+{
+"key": "moda",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40
+},
+{
+"key": "ratb",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 24
+},
+{
+"key": "decb",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 25,
+"viz": {
+"group": "opb",
+"role": "decay"
+}
+},
+{
+"key": "endb",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "opb",
+"role": "release"
+}
+},
+{
+"key": "modb",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "hold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "dec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 45
+},
+{
+"key": "phc",
+"name": "PH.C",
+"type": "int",
+"min": 0,
+"max": 91,
+"default": 0
+},
+{
+"key": "lev",
+"name": "LEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "nrst",
+"name": "NRST",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nrm",
+"name": "NRM",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nhld",
+"name": "NHLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "ndec",
+"name": "NDEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 52
+},
+{
+"key": "nbase",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 70,
+"viz": {
+"group": "nbw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "nwdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 90,
+"viz": {
+"group": "nbw",
+"role": "width"
+}
+},
+{
+"key": "gran",
+"name": "GRAN",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "nlev",
+"name": "NLEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "atk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "fenv",
+"role": "attack"
+}
+},
+{
+"key": "dec_f",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "decay"
+}
+},
+{
+"key": "sus_f",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "fenv",
+"role": "sustain"
+}
+},
+{
+"key": "rel_f",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "release"
+}
+},
+{
+"key": "freq",
+"name": "FREQ",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "flt",
+"role": "cutoff"
+}
+},
+{
+"key": "reso",
+"name": "RESO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "flt",
+"role": "resonance"
+}
+},
+{
+"key": "type",
+"name": "TYPE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2mmtype"
+}
+},
+{
+"key": "env",
+"name": "ENV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "del_f",
+"name": "DEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "keyt",
+"name": "KEY.T",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "base",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "bw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "wdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "bw",
+"role": "width"
+}
+},
+{
+"key": "bwrt",
+"name": "BW.RT",
+"type": "enum",
+"options": [
+"PRE",
+"POST"
+],
+"default": 0
+},
+{
+"key": "rset_f",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 1,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "aatk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "aenv",
+"role": "attack"
+}
+},
+{
+"key": "adec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "decay"
+}
+},
+{
+"key": "asus",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "sustain"
+}
+},
+{
+"key": "arel",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40,
+"viz": {
+"group": "aenv",
+"role": "release"
+}
+},
+{
+"key": "arset",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "amode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"AHD",
+"ADSR"
+],
+"default": 1
+},
+{
+"key": "ahold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127
+},
+{
+"key": "l1spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l1mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l1fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l1dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"FM ALGO",
+"FM RATIO C",
+"FM RATIO A",
+"FM RATIO B",
+"FM HARM",
+"FM DTUN",
+"FM FDBK",
+"FM MIX",
+"FM A ATK",
+"FM A DEC",
+"FM A END",
+"FM A LEV",
+"FM B ATK",
+"FM B DEC",
+"FM B END",
+"FM B LEV",
+"FM ADEL",
+"FM ATRG",
+"FM ARST",
+"FM PHRT",
+"FM BDEL",
+"FM BTRG",
+"FM BRST",
+"FM COFF",
+"FM AOFF",
+"FM B1OF",
+"FM B2OF",
+"FM KSA",
+"FM KSB1",
+"FM KSB2",
+"FM PITCH ALL",
+"FM PITCH A+B2",
+"FM RATIO ALL",
+"FM AB LEV",
+"FM AB ATK",
+"FM AB DEC",
+"FM AB END",
+"FM AB DEL",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT"
+],
+"max": 65
+},
+{
+"key": "l1wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l1sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l2spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l2mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l2fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l2dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"FM ALGO",
+"FM RATIO C",
+"FM RATIO A",
+"FM RATIO B",
+"FM HARM",
+"FM DTUN",
+"FM FDBK",
+"FM MIX",
+"FM A ATK",
+"FM A DEC",
+"FM A END",
+"FM A LEV",
+"FM B ATK",
+"FM B DEC",
+"FM B END",
+"FM B LEV",
+"FM ADEL",
+"FM ATRG",
+"FM ARST",
+"FM PHRT",
+"FM BDEL",
+"FM BTRG",
+"FM BRST",
+"FM COFF",
+"FM AOFF",
+"FM B1OF",
+"FM B2OF",
+"FM KSA",
+"FM KSB1",
+"FM KSB2",
+"FM PITCH ALL",
+"FM PITCH A+B2",
+"FM RATIO ALL",
+"FM AB LEV",
+"FM AB ATK",
+"FM AB DEC",
+"FM AB END",
+"FM AB DEL",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP"
+],
+"max": 72
+},
+{
+"key": "l2wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l2sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l3spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l3mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l3fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l3dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP",
+"FM ALGO",
+"FM RATIO C",
+"FM RATIO A",
+"FM RATIO B",
+"FM HARM",
+"FM DTUN",
+"FM FDBK",
+"FM MIX",
+"FM A ATK",
+"FM A DEC",
+"FM A END",
+"FM A LEV",
+"FM B ATK",
+"FM B DEC",
+"FM B END",
+"FM B LEV",
+"FM ADEL",
+"FM ATRG",
+"FM ARST",
+"FM PHRT",
+"FM BDEL",
+"FM BTRG",
+"FM BRST",
+"FM COFF",
+"FM AOFF",
+"FM B1OF",
+"FM B2OF",
+"FM KSA",
+"FM KSB1",
+"FM KSB2",
+"FM PITCH ALL",
+"FM PITCH A+B2",
+"FM RATIO ALL",
+"FM AB LEV",
+"FM AB ATK",
+"FM AB DEC",
+"FM AB END",
+"FM AB DEL",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.DEST",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP"
+],
+"max": 79
+},
+{
+"key": "l3wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l3sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "br",
+"name": "BR",
+"type": "enum",
+"options": [
+"off",
+"16",
+"15",
+"14",
+"13",
+"12",
+"11",
+"10",
+"9",
+"8",
+"7",
+"6",
+"5",
+"4",
+"3",
+"2",
+"1"
+],
+"default": 0
+},
+{
+"key": "over",
+"name": "OVER",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srr",
+"name": "SRR",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srrt",
+"name": "SR.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "odrt",
+"name": "OD.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "ftype",
+"name": "FLTR",
+"type": "enum",
+"options": [
+"Multimode",
+"Lowpass4",
+"EQ",
+"Comb-",
+"Legacy (approx.)",
+"Comb+",
+"Notch"
+],
+"default": 0
+},
+{
+"key": "tbl",
+"name": "TABLE",
+"type": "enum",
+"options": [
+"harm",
+"prim"
+],
+"default": 0
+},
+{
+"key": "vsens",
+"name": "VEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "level",
+"name": "VOL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 110
+},
+{
+"key": "lfopoly",
+"name": "LFO.V",
+"type": "enum",
+"options": [
+"POLY",
+"MONO"
+],
+"default": 0
+},
+{
+"key": "lfosync",
+"name": "LFO.T",
+"type": "enum",
+"options": [
+"TEMPO",
+"120"
+],
+"default": 0
+},
+{
+"key": "oct",
+"name": "OCT",
+"type": "int",
+"min": -48,
+"max": 48,
+"default": 0
+}
+],
+"dest": [
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "L3.SPD",
+"id": 3,
+"key": "l3spd"
+},
+{
+"lab": "L3.MULT",
+"id": 7,
+"key": "l3mult"
+},
+{
+"lab": "L3.FADE",
+"id": 11,
+"key": "l3fade"
+},
+{
+"lab": "L3.WAVE",
+"id": 19,
+"key": "l3wave"
+},
+{
+"lab": "L3.SPH",
+"id": 23,
+"key": "l3sph"
+},
+{
+"lab": "L3.MODE",
+"id": 27,
+"key": "l3mode"
+},
+{
+"lab": "L3.DEP",
+"id": 31,
+"key": "l3dep"
+},
+{
+"lab": "FM ALGO",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "FM RATIO C",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "FM RATIO A",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "FM RATIO B",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "FM HARM",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "FM DTUN",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "FM FDBK",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "FM MIX",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "FM A ATK",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "FM A DEC",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "FM A END",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "FM A LEV",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "FM B ATK",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "FM B DEC",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "FM B END",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "FM B LEV",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "FM ADEL",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "FM ATRG",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "FM ARST",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "FM PHRT",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "FM BDEL",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "FM BTRG",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "FM BRST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "FM COFF",
+"id": 66,
+"syn": 1
+},
+{
+"lab": "FM AOFF",
+"id": 67,
+"syn": 1
+},
+{
+"lab": "FM B1OF",
+"id": 68,
+"syn": 1
+},
+{
+"lab": "FM B2OF",
+"id": 69,
+"syn": 1
+},
+{
+"lab": "FM KSA",
+"id": 70,
+"syn": 1
+},
+{
+"lab": "FM KSB1",
+"id": 71,
+"syn": 1
+},
+{
+"lab": "FM KSB2",
+"id": 72,
+"syn": 1
+},
+{
+"lab": "FM PITCH ALL",
+"id": 58,
+"syn": 1
+},
+{
+"lab": "FM PITCH A+B2",
+"id": 59,
+"syn": 1
+},
+{
+"lab": "FM RATIO ALL",
+"id": 60,
+"syn": 1
+},
+{
+"lab": "FM AB LEV",
+"id": 61,
+"syn": 1
+},
+{
+"lab": "FM AB ATK",
+"id": 62,
+"syn": 1
+},
+{
+"lab": "FM AB DEC",
+"id": 63,
+"syn": 1
+},
+{
+"lab": "FM AB END",
+"id": 64,
+"syn": 1
+},
+{
+"lab": "FM AB DEL",
+"id": 65,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "FM ALGO",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "FM RATIO C",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "FM RATIO A",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "FM RATIO B",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "FM HARM",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "FM DTUN",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "FM FDBK",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "FM MIX",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "FM A ATK",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "FM A DEC",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "FM A END",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "FM A LEV",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "FM B ATK",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "FM B DEC",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "FM B END",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "FM B LEV",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "FM ADEL",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "FM ATRG",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "FM ARST",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "FM PHRT",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "FM BDEL",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "FM BTRG",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "FM BRST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "FM COFF",
+"id": 66,
+"syn": 1
+},
+{
+"lab": "FM AOFF",
+"id": 67,
+"syn": 1
+},
+{
+"lab": "FM B1OF",
+"id": 68,
+"syn": 1
+},
+{
+"lab": "FM B2OF",
+"id": 69,
+"syn": 1
+},
+{
+"lab": "FM KSA",
+"id": 70,
+"syn": 1
+},
+{
+"lab": "FM KSB1",
+"id": 71,
+"syn": 1
+},
+{
+"lab": "FM KSB2",
+"id": 72,
+"syn": 1
+},
+{
+"lab": "FM PITCH ALL",
+"id": 58,
+"syn": 1
+},
+{
+"lab": "FM PITCH A+B2",
+"id": 59,
+"syn": 1
+},
+{
+"lab": "FM RATIO ALL",
+"id": 60,
+"syn": 1
+},
+{
+"lab": "FM AB LEV",
+"id": 61,
+"syn": 1
+},
+{
+"lab": "FM AB ATK",
+"id": 62,
+"syn": 1
+},
+{
+"lab": "FM AB DEC",
+"id": 63,
+"syn": 1
+},
+{
+"lab": "FM AB END",
+"id": 64,
+"syn": 1
+},
+{
+"lab": "FM AB DEL",
+"id": 65,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "FM ALGO",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "FM RATIO C",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "FM RATIO A",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "FM RATIO B",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "FM HARM",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "FM DTUN",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "FM FDBK",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "FM MIX",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "FM A ATK",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "FM A DEC",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "FM A END",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "FM A LEV",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "FM B ATK",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "FM B DEC",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "FM B END",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "FM B LEV",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "FM ADEL",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "FM ATRG",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "FM ARST",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "FM PHRT",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "FM BDEL",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "FM BTRG",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "FM BRST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "FM COFF",
+"id": 66,
+"syn": 1
+},
+{
+"lab": "FM AOFF",
+"id": 67,
+"syn": 1
+},
+{
+"lab": "FM B1OF",
+"id": 68,
+"syn": 1
+},
+{
+"lab": "FM B2OF",
+"id": 69,
+"syn": 1
+},
+{
+"lab": "FM KSA",
+"id": 70,
+"syn": 1
+},
+{
+"lab": "FM KSB1",
+"id": 71,
+"syn": 1
+},
+{
+"lab": "FM KSB2",
+"id": 72,
+"syn": 1
+},
+{
+"lab": "FM PITCH ALL",
+"id": 58,
+"syn": 1
+},
+{
+"lab": "FM PITCH A+B2",
+"id": 59,
+"syn": 1
+},
+{
+"lab": "FM RATIO ALL",
+"id": 60,
+"syn": 1
+},
+{
+"lab": "FM AB LEV",
+"id": 61,
+"syn": 1
+},
+{
+"lab": "FM AB ATK",
+"id": 62,
+"syn": 1
+},
+{
+"lab": "FM AB DEC",
+"id": 63,
+"syn": 1
+},
+{
+"lab": "FM AB END",
+"id": 64,
+"syn": 1
+},
+{
+"lab": "FM AB DEL",
+"id": 65,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "FM ALGO",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "FM RATIO C",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "FM RATIO A",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "FM RATIO B",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "FM HARM",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "FM DTUN",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "FM FDBK",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "FM MIX",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "FM A ATK",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "FM A DEC",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "FM A END",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "FM A LEV",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "FM B ATK",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "FM B DEC",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "FM B END",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "FM B LEV",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "FM ADEL",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "FM ATRG",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "FM ARST",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "FM PHRT",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "FM BDEL",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "FM BTRG",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "FM BRST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "FM COFF",
+"id": 66,
+"syn": 1
+},
+{
+"lab": "FM AOFF",
+"id": 67,
+"syn": 1
+},
+{
+"lab": "FM B1OF",
+"id": 68,
+"syn": 1
+},
+{
+"lab": "FM B2OF",
+"id": 69,
+"syn": 1
+},
+{
+"lab": "FM KSA",
+"id": 70,
+"syn": 1
+},
+{
+"lab": "FM KSB1",
+"id": 71,
+"syn": 1
+},
+{
+"lab": "FM KSB2",
+"id": 72,
+"syn": 1
+},
+{
+"lab": "FM PITCH ALL",
+"id": 58,
+"syn": 1
+},
+{
+"lab": "FM PITCH A+B2",
+"id": 59,
+"syn": 1
+},
+{
+"lab": "FM RATIO ALL",
+"id": 60,
+"syn": 1
+},
+{
+"lab": "FM AB LEV",
+"id": 61,
+"syn": 1
+},
+{
+"lab": "FM AB ATK",
+"id": 62,
+"syn": 1
+},
+{
+"lab": "FM AB DEC",
+"id": 63,
+"syn": 1
+},
+{
+"lab": "FM AB END",
+"id": 64,
+"syn": 1
+},
+{
+"lab": "FM AB DEL",
+"id": 65,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+]
+]
+},
+"wave": {
+"HIER": {
+"root": {
+"name": "FM Drum 1",
+"children": null,
+"params": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+{
+"level": "p2",
+"label": "FM Drum 2"
+},
+{
+"level": "p3",
+"label": "FM Drum 3"
+},
+{
+"level": "p4",
+"label": "FM Drum 4"
+},
+{
+"level": "p5",
+"label": "Filter 1"
+},
+{
+"level": "p6",
+"label": "Filter 2"
+},
+{
+"level": "p7",
+"label": "Amp"
+},
+{
+"level": "p8",
+"label": "LFO 1"
+},
+{
+"level": "p9",
+"label": "LFO 2"
+},
+{
+"level": "p10",
+"label": "LFO 3"
+},
+{
+"level": "p11",
+"label": "FX"
+},
+{
+"level": "p12",
+"label": "Module"
+}
+],
+"knobs": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold"
+]
+},
+"p2": {
+"name": "FM Drum 2",
+"children": null,
+"params": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+],
+"knobs": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+]
+},
+"p3": {
+"name": "FM Drum 3",
+"children": null,
+"params": [
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm"
+],
+"knobs": [
+"hold",
+"dec",
+"phc",
+"lev",
+null,
+null,
+"nrst",
+"nrm"
+]
+},
+"p4": {
+"name": "FM Drum 4",
+"children": null,
+"params": [
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+],
+"knobs": [
+"nhld",
+"ndec",
+null,
+null,
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+]
+},
+"p5": {
+"name": "Filter 1",
+"children": null,
+"params": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+],
+"knobs": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+]
+},
+"p6": {
+"name": "Filter 2",
+"children": null,
+"params": [
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+],
+"knobs": [
+"del_f",
+null,
+null,
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+]
+},
+"p7": {
+"name": "Amp",
+"children": null,
+"params": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+],
+"knobs": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+]
+},
+"p8": {
+"name": "LFO 1",
+"children": null,
+"params": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+],
+"knobs": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+]
+},
+"p9": {
+"name": "LFO 2",
+"children": null,
+"params": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+],
+"knobs": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+]
+},
+"p10": {
+"name": "LFO 3",
+"children": null,
+"params": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+],
+"knobs": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+]
+},
+"p11": {
+"name": "FX",
+"children": null,
+"params": [
+"br",
+"over",
+"srr",
+"srrt",
+"odrt"
+],
+"knobs": [
+"br",
+"over",
+"srr",
+"srrt",
+null,
+null,
+null,
+"odrt"
+]
+},
+"p12": {
+"name": "Module",
+"children": null,
+"params": [
+"ftype",
+"tbl",
+"lfopoly",
+"oct"
+],
+"knobs": [
+"ftype",
+"tbl",
+null,
+null,
+"lfopoly",
+null,
+"oct",
+null
+]
+}
+},
+"PARAMS": [
+{
+"key": "tune",
+"name": "TUNE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "stim",
+"name": "STIM",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "sdep",
+"name": "SDEP",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "algo",
+"name": "ALGO",
+"type": "enum",
+"options": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5",
+"A6",
+"A7"
+],
+"default": 2,
+"viz": {
+"kind": "custom:dn2algo"
+}
+},
+{
+"key": "opc",
+"name": "OP.C",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "opab",
+"name": "OP.AB",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "fdbk",
+"name": "FDBK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20
+},
+{
+"key": "fold",
+"name": "FOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "rata",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "deca",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30,
+"viz": {
+"group": "opa",
+"role": "decay"
+}
+},
+{
+"key": "enda",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 10,
+"viz": {
+"group": "opa",
+"role": "release"
+}
+},
+{
+"key": "moda",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40
+},
+{
+"key": "ratb",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 24
+},
+{
+"key": "decb",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 25,
+"viz": {
+"group": "opb",
+"role": "decay"
+}
+},
+{
+"key": "endb",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "opb",
+"role": "release"
+}
+},
+{
+"key": "modb",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "hold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "dec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 45
+},
+{
+"key": "phc",
+"name": "PH.C",
+"type": "int",
+"min": 0,
+"max": 91,
+"default": 0
+},
+{
+"key": "lev",
+"name": "LEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "nrst",
+"name": "NRST",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nrm",
+"name": "NRM",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nhld",
+"name": "NHLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "ndec",
+"name": "NDEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 52
+},
+{
+"key": "nbase",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 70,
+"viz": {
+"group": "nbw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "nwdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 90,
+"viz": {
+"group": "nbw",
+"role": "width"
+}
+},
+{
+"key": "gran",
+"name": "GRAN",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "nlev",
+"name": "NLEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "atk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "fenv",
+"role": "attack"
+}
+},
+{
+"key": "dec_f",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "decay"
+}
+},
+{
+"key": "sus_f",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "fenv",
+"role": "sustain"
+}
+},
+{
+"key": "rel_f",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "release"
+}
+},
+{
+"key": "freq",
+"name": "FREQ",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "flt",
+"role": "cutoff"
+}
+},
+{
+"key": "reso",
+"name": "RESO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "flt",
+"role": "resonance"
+}
+},
+{
+"key": "type",
+"name": "TYPE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2mmtype"
+}
+},
+{
+"key": "env",
+"name": "ENV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "del_f",
+"name": "DEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "keyt",
+"name": "KEY.T",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "base",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "bw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "wdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "bw",
+"role": "width"
+}
+},
+{
+"key": "bwrt",
+"name": "BW.RT",
+"type": "enum",
+"options": [
+"PRE",
+"POST"
+],
+"default": 0
+},
+{
+"key": "rset_f",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 1,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "aatk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "aenv",
+"role": "attack"
+}
+},
+{
+"key": "adec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "decay"
+}
+},
+{
+"key": "asus",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "sustain"
+}
+},
+{
+"key": "arel",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40,
+"viz": {
+"group": "aenv",
+"role": "release"
+}
+},
+{
+"key": "arset",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "amode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"AHD",
+"ADSR"
+],
+"default": 1
+},
+{
+"key": "ahold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127
+},
+{
+"key": "l1spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l1mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l1fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l1dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"WT TUN1",
+"WT WAV1",
+"WT PD1",
+"WT LEV1",
+"WT TUN2",
+"WT WAV2",
+"WT PD2",
+"WT LEV2",
+"WT OFS1",
+"WT TBL1",
+"WT MOD",
+"WT RSET",
+"WT OFS2",
+"WT TBL2",
+"WT DRIF",
+"WT ATK",
+"WT HOLD",
+"WT DEC",
+"WT NLEV",
+"WT BASE",
+"WT WDTH",
+"WT TYPE",
+"WT CHAR",
+"WT MAST",
+"WT FINE",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT"
+],
+"max": 52
+},
+{
+"key": "l1wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l1sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l2spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l2mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l2fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l2dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"WT TUN1",
+"WT WAV1",
+"WT PD1",
+"WT LEV1",
+"WT TUN2",
+"WT WAV2",
+"WT PD2",
+"WT LEV2",
+"WT OFS1",
+"WT TBL1",
+"WT MOD",
+"WT RSET",
+"WT OFS2",
+"WT TBL2",
+"WT DRIF",
+"WT ATK",
+"WT HOLD",
+"WT DEC",
+"WT NLEV",
+"WT BASE",
+"WT WDTH",
+"WT TYPE",
+"WT CHAR",
+"WT MAST",
+"WT FINE",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP"
+],
+"max": 59
+},
+{
+"key": "l2wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l2sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l3spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l3mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l3fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l3dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP",
+"WT TUN1",
+"WT WAV1",
+"WT PD1",
+"WT LEV1",
+"WT TUN2",
+"WT WAV2",
+"WT PD2",
+"WT LEV2",
+"WT OFS1",
+"WT TBL1",
+"WT MOD",
+"WT RSET",
+"WT OFS2",
+"WT TBL2",
+"WT DRIF",
+"WT ATK",
+"WT HOLD",
+"WT DEC",
+"WT NLEV",
+"WT BASE",
+"WT WDTH",
+"WT TYPE",
+"WT CHAR",
+"WT MAST",
+"WT FINE",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.DEST",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP"
+],
+"max": 66
+},
+{
+"key": "l3wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l3sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "br",
+"name": "BR",
+"type": "enum",
+"options": [
+"off",
+"16",
+"15",
+"14",
+"13",
+"12",
+"11",
+"10",
+"9",
+"8",
+"7",
+"6",
+"5",
+"4",
+"3",
+"2",
+"1"
+],
+"default": 0
+},
+{
+"key": "over",
+"name": "OVER",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srr",
+"name": "SRR",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srrt",
+"name": "SR.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "odrt",
+"name": "OD.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "ftype",
+"name": "FLTR",
+"type": "enum",
+"options": [
+"Multimode",
+"Lowpass4",
+"EQ",
+"Comb-",
+"Legacy (approx.)",
+"Comb+",
+"Notch"
+],
+"default": 0
+},
+{
+"key": "tbl",
+"name": "TABLE",
+"type": "enum",
+"options": [
+"harm",
+"prim"
+],
+"default": 0
+},
+{
+"key": "vsens",
+"name": "VEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "level",
+"name": "VOL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 110
+},
+{
+"key": "lfopoly",
+"name": "LFO.V",
+"type": "enum",
+"options": [
+"POLY",
+"MONO"
+],
+"default": 0
+},
+{
+"key": "lfosync",
+"name": "LFO.T",
+"type": "enum",
+"options": [
+"TEMPO",
+"120"
+],
+"default": 0
+},
+{
+"key": "oct",
+"name": "OCT",
+"type": "int",
+"min": -48,
+"max": 48,
+"default": 0
+}
+],
+"dest": [
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "L3.SPD",
+"id": 3,
+"key": "l3spd"
+},
+{
+"lab": "L3.MULT",
+"id": 7,
+"key": "l3mult"
+},
+{
+"lab": "L3.FADE",
+"id": 11,
+"key": "l3fade"
+},
+{
+"lab": "L3.WAVE",
+"id": 19,
+"key": "l3wave"
+},
+{
+"lab": "L3.SPH",
+"id": 23,
+"key": "l3sph"
+},
+{
+"lab": "L3.MODE",
+"id": 27,
+"key": "l3mode"
+},
+{
+"lab": "L3.DEP",
+"id": 31,
+"key": "l3dep"
+},
+{
+"lab": "WT TUN1",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "WT WAV1",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "WT PD1",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "WT LEV1",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "WT TUN2",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "WT WAV2",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "WT PD2",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "WT LEV2",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "WT OFS1",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "WT TBL1",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "WT MOD",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "WT RSET",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "WT OFS2",
+"id": 42,
+"syn": 1
+},
+{
+"lab": "WT TBL2",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "WT DRIF",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "WT ATK",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "WT HOLD",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "WT DEC",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "WT NLEV",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "WT BASE",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "WT WDTH",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "WT TYPE",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "WT CHAR",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "WT MAST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "WT FINE",
+"id": 57,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "WT TUN1",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "WT WAV1",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "WT PD1",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "WT LEV1",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "WT TUN2",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "WT WAV2",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "WT PD2",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "WT LEV2",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "WT OFS1",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "WT TBL1",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "WT MOD",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "WT RSET",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "WT OFS2",
+"id": 42,
+"syn": 1
+},
+{
+"lab": "WT TBL2",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "WT DRIF",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "WT ATK",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "WT HOLD",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "WT DEC",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "WT NLEV",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "WT BASE",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "WT WDTH",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "WT TYPE",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "WT CHAR",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "WT MAST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "WT FINE",
+"id": 57,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "WT TUN1",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "WT WAV1",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "WT PD1",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "WT LEV1",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "WT TUN2",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "WT WAV2",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "WT PD2",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "WT LEV2",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "WT OFS1",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "WT TBL1",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "WT MOD",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "WT RSET",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "WT OFS2",
+"id": 42,
+"syn": 1
+},
+{
+"lab": "WT TBL2",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "WT DRIF",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "WT ATK",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "WT HOLD",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "WT DEC",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "WT NLEV",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "WT BASE",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "WT WDTH",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "WT TYPE",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "WT CHAR",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "WT MAST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "WT FINE",
+"id": 57,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "WT TUN1",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "WT WAV1",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "WT PD1",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "WT LEV1",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "WT TUN2",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "WT WAV2",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "WT PD2",
+"id": 43,
+"syn": 1
+},
+{
+"lab": "WT LEV2",
+"id": 44,
+"syn": 1
+},
+{
+"lab": "WT OFS1",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "WT TBL1",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "WT MOD",
+"id": 45,
+"syn": 1
+},
+{
+"lab": "WT RSET",
+"id": 47,
+"syn": 1
+},
+{
+"lab": "WT OFS2",
+"id": 42,
+"syn": 1
+},
+{
+"lab": "WT TBL2",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "WT DRIF",
+"id": 46,
+"syn": 1
+},
+{
+"lab": "WT ATK",
+"id": 48,
+"syn": 1
+},
+{
+"lab": "WT HOLD",
+"id": 49,
+"syn": 1
+},
+{
+"lab": "WT DEC",
+"id": 50,
+"syn": 1
+},
+{
+"lab": "WT NLEV",
+"id": 51,
+"syn": 1
+},
+{
+"lab": "WT BASE",
+"id": 52,
+"syn": 1
+},
+{
+"lab": "WT WDTH",
+"id": 53,
+"syn": 1
+},
+{
+"lab": "WT TYPE",
+"id": 54,
+"syn": 1
+},
+{
+"lab": "WT CHAR",
+"id": 55,
+"syn": 1
+},
+{
+"lab": "WT MAST",
+"id": 56,
+"syn": 1
+},
+{
+"lab": "WT FINE",
+"id": 57,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+]
+]
+},
+"swarm": {
+"HIER": {
+"root": {
+"name": "FM Drum 1",
+"children": null,
+"params": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+{
+"level": "p2",
+"label": "FM Drum 2"
+},
+{
+"level": "p3",
+"label": "FM Drum 3"
+},
+{
+"level": "p4",
+"label": "FM Drum 4"
+},
+{
+"level": "p5",
+"label": "Filter 1"
+},
+{
+"level": "p6",
+"label": "Filter 2"
+},
+{
+"level": "p7",
+"label": "Amp"
+},
+{
+"level": "p8",
+"label": "LFO 1"
+},
+{
+"level": "p9",
+"label": "LFO 2"
+},
+{
+"level": "p10",
+"label": "LFO 3"
+},
+{
+"level": "p11",
+"label": "FX"
+},
+{
+"level": "p12",
+"label": "Module"
+}
+],
+"knobs": [
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold"
+]
+},
+"p2": {
+"name": "FM Drum 2",
+"children": null,
+"params": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+],
+"knobs": [
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb"
+]
+},
+"p3": {
+"name": "FM Drum 3",
+"children": null,
+"params": [
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm"
+],
+"knobs": [
+"hold",
+"dec",
+"phc",
+"lev",
+null,
+null,
+"nrst",
+"nrm"
+]
+},
+"p4": {
+"name": "FM Drum 4",
+"children": null,
+"params": [
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+],
+"knobs": [
+"nhld",
+"ndec",
+null,
+null,
+"nbase",
+"nwdth",
+"gran",
+"nlev"
+]
+},
+"p5": {
+"name": "Filter 1",
+"children": null,
+"params": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+],
+"knobs": [
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env"
+]
+},
+"p6": {
+"name": "Filter 2",
+"children": null,
+"params": [
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+],
+"knobs": [
+"del_f",
+null,
+null,
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f"
+]
+},
+"p7": {
+"name": "Amp",
+"children": null,
+"params": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+],
+"knobs": [
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"level"
+]
+},
+"p8": {
+"name": "LFO 1",
+"children": null,
+"params": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+],
+"knobs": [
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+]
+},
+"p9": {
+"name": "LFO 2",
+"children": null,
+"params": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+],
+"knobs": [
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+]
+},
+"p10": {
+"name": "LFO 3",
+"children": null,
+"params": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+],
+"knobs": [
+"l3spd",
+"l3mult",
+"l3fade",
+"l3dest",
+"l3wave",
+"l3sph",
+"l3mode",
+"l3dep"
+]
+},
+"p11": {
+"name": "FX",
+"children": null,
+"params": [
+"br",
+"over",
+"srr",
+"srrt",
+"odrt"
+],
+"knobs": [
+"br",
+"over",
+"srr",
+"srrt",
+null,
+null,
+null,
+"odrt"
+]
+},
+"p12": {
+"name": "Module",
+"children": null,
+"params": [
+"ftype",
+"tbl",
+"lfopoly",
+"oct"
+],
+"knobs": [
+"ftype",
+"tbl",
+null,
+null,
+"lfopoly",
+null,
+"oct",
+null
+]
+}
+},
+"PARAMS": [
+{
+"key": "tune",
+"name": "TUNE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "stim",
+"name": "STIM",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "sdep",
+"name": "SDEP",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "algo",
+"name": "ALGO",
+"type": "enum",
+"options": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5",
+"A6",
+"A7"
+],
+"default": 2,
+"viz": {
+"kind": "custom:dn2algo"
+}
+},
+{
+"key": "opc",
+"name": "OP.C",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "opab",
+"name": "OP.AB",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20,
+"viz": {
+"kind": "custom:dn2wave",
+"extra_keys": [
+"tbl"
+]
+}
+},
+{
+"key": "fdbk",
+"name": "FDBK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 20
+},
+{
+"key": "fold",
+"name": "FOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "rata",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 12
+},
+{
+"key": "deca",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30,
+"viz": {
+"group": "opa",
+"role": "decay"
+}
+},
+{
+"key": "enda",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 10,
+"viz": {
+"group": "opa",
+"role": "release"
+}
+},
+{
+"key": "moda",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40
+},
+{
+"key": "ratb",
+"name": "RATIO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 24
+},
+{
+"key": "decb",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 25,
+"viz": {
+"group": "opb",
+"role": "decay"
+}
+},
+{
+"key": "endb",
+"name": "END",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "opb",
+"role": "release"
+}
+},
+{
+"key": "modb",
+"name": "MOD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 30
+},
+{
+"key": "hold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "dec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 45
+},
+{
+"key": "phc",
+"name": "PH.C",
+"type": "int",
+"min": 0,
+"max": 91,
+"default": 0
+},
+{
+"key": "lev",
+"name": "LEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "nrst",
+"name": "NRST",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nrm",
+"name": "NRM",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "nhld",
+"name": "NHLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "ndec",
+"name": "NDEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 52
+},
+{
+"key": "nbase",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 70,
+"viz": {
+"group": "nbw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "nwdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 90,
+"viz": {
+"group": "nbw",
+"role": "width"
+}
+},
+{
+"key": "gran",
+"name": "GRAN",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "nlev",
+"name": "NLEV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 100,
+"viz": {
+"kind": "fader"
+}
+},
+{
+"key": "atk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "fenv",
+"role": "attack"
+}
+},
+{
+"key": "dec_f",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "decay"
+}
+},
+{
+"key": "sus_f",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "fenv",
+"role": "sustain"
+}
+},
+{
+"key": "rel_f",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64,
+"viz": {
+"group": "fenv",
+"role": "release"
+}
+},
+{
+"key": "freq",
+"name": "FREQ",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "flt",
+"role": "cutoff"
+}
+},
+{
+"key": "reso",
+"name": "RESO",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "flt",
+"role": "resonance"
+}
+},
+{
+"key": "type",
+"name": "TYPE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2mmtype"
+}
+},
+{
+"key": "env",
+"name": "ENV",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "del_f",
+"name": "DEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "keyt",
+"name": "KEY.T",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "base",
+"name": "BASE",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "bw",
+"role": "base",
+"kind": "custom:dn2bw"
+}
+},
+{
+"key": "wdth",
+"name": "WDTH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "bw",
+"role": "width"
+}
+},
+{
+"key": "bwrt",
+"name": "BW.RT",
+"type": "enum",
+"options": [
+"PRE",
+"POST"
+],
+"default": 0
+},
+{
+"key": "rset_f",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 1,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "aatk",
+"name": "ATK",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"group": "aenv",
+"role": "attack"
+}
+},
+{
+"key": "adec",
+"name": "DEC",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "decay"
+}
+},
+{
+"key": "asus",
+"name": "SUS",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127,
+"viz": {
+"group": "aenv",
+"role": "sustain"
+}
+},
+{
+"key": "arel",
+"name": "REL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 40,
+"viz": {
+"group": "aenv",
+"role": "release"
+}
+},
+{
+"key": "arset",
+"name": "RSET",
+"type": "enum",
+"options": [
+"off",
+"on"
+],
+"default": 0,
+"viz": {
+"kind": "switch"
+}
+},
+{
+"key": "amode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"AHD",
+"ADSR"
+],
+"default": 1
+},
+{
+"key": "ahold",
+"name": "HOLD",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 127
+},
+{
+"key": "l1spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l1mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l1fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l1dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"SW TUNE",
+"SW SWRM",
+"SW DET",
+"SW MIX",
+"SW M.OCT",
+"SW MAIN",
+"SW ANIM",
+"SW N.MOD",
+"SW PD",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT"
+],
+"max": 36
+},
+{
+"key": "l1wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l1sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l1wave"
+]
+}
+},
+{
+"key": "l1dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l2spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l2mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l2fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l2dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"SW TUNE",
+"SW SWRM",
+"SW DET",
+"SW MIX",
+"SW M.OCT",
+"SW MAIN",
+"SW ANIM",
+"SW N.MOD",
+"SW PD",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP"
+],
+"max": 43
+},
+{
+"key": "l2wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l2sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l2wave"
+]
+}
+},
+{
+"key": "l2dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "l3spd",
+"name": "SPD",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0
+},
+{
+"key": "l3mult",
+"name": "MULT",
+"type": "enum",
+"options": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K",
+".1",
+".2",
+".4",
+".8",
+".16",
+".32",
+".64",
+".128",
+".256",
+".512",
+".1K",
+".2K"
+],
+"default": 3,
+"opt0": [
+"1",
+"2",
+"4",
+"8",
+"16",
+"32",
+"64",
+"128",
+"256",
+"512",
+"1K",
+"2K"
+],
+"max": 23
+},
+{
+"key": "l3fade",
+"name": "FADE",
+"type": "int",
+"min": -64,
+"max": 63,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfofade"
+}
+},
+{
+"key": "l3dest",
+"name": "DEST",
+"type": "enum",
+"options": [
+"None",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP",
+"SW TUNE",
+"SW SWRM",
+"SW DET",
+"SW MIX",
+"SW M.OCT",
+"SW MAIN",
+"SW ANIM",
+"SW N.MOD",
+"SW PD",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"F.RSET",
+"A.ATK",
+"A.HOLD",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.PAN",
+"A.VOL",
+"DEL",
+"REV",
+"CHR",
+"BR",
+"SRR",
+"SR.RT",
+"OVER"
+],
+"default": 0,
+"opt0": [
+"None",
+"TUNE",
+"STIM",
+"SDEP",
+"ALGO",
+"OP.C",
+"OP.AB",
+"FDBK",
+"FOLD",
+"RAT.A",
+"DEC.A",
+"END.A",
+"MOD.A",
+"RAT.B",
+"DEC.B",
+"END.B",
+"MOD.B",
+"HOLD",
+"C.DEC",
+"PH.C",
+"LEV",
+"NRST",
+"NRM",
+"NHLD",
+"NDEC",
+"N.BASE",
+"N.WDTH",
+"GRAN",
+"NLEV",
+"F.ATK",
+"F.DEC",
+"F.SUS",
+"F.REL",
+"FREQ",
+"RESO",
+"TYPE",
+"F.ENV",
+"F.DEL",
+"KEY.T",
+"F.BASE",
+"F.WDTH",
+"BW.RT",
+"F.RSET",
+"A.ATK",
+"A.DEC",
+"A.SUS",
+"A.REL",
+"A.RSET",
+"A.MODE",
+"A.HOLD",
+"BR",
+"OVER",
+"OD.RT",
+"SRR",
+"SR.RT",
+"L1.SPD",
+"L1.MULT",
+"L1.FADE",
+"L1.DEST",
+"L1.WAVE",
+"L1.SPH",
+"L1.MODE",
+"L1.DEP",
+"L2.SPD",
+"L2.MULT",
+"L2.FADE",
+"L2.DEST",
+"L2.WAVE",
+"L2.SPH",
+"L2.MODE",
+"L2.DEP"
+],
+"max": 50
+},
+{
+"key": "l3wave",
+"name": "WAVE",
+"type": "enum",
+"options": [
+"TRI",
+"SIN",
+"SQR",
+"SAW",
+"EXP",
+"RMP",
+"RND"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfowave"
+}
+},
+{
+"key": "l3sph",
+"name": "SPH",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfosph",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3mode",
+"name": "MODE",
+"type": "enum",
+"options": [
+"FREE",
+"TRIG",
+"HOLD",
+"ONE",
+"HALF"
+],
+"default": 0,
+"viz": {
+"kind": "custom:dn2lfomode",
+"extra_keys": [
+"l3wave"
+]
+}
+},
+{
+"key": "l3dep",
+"name": "DEP",
+"type": "int",
+"min": -128,
+"max": 127,
+"default": 0
+},
+{
+"key": "br",
+"name": "BR",
+"type": "enum",
+"options": [
+"off",
+"16",
+"15",
+"14",
+"13",
+"12",
+"11",
+"10",
+"9",
+"8",
+"7",
+"6",
+"5",
+"4",
+"3",
+"2",
+"1"
+],
+"default": 0
+},
+{
+"key": "over",
+"name": "OVER",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srr",
+"name": "SRR",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 0
+},
+{
+"key": "srrt",
+"name": "SR.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "odrt",
+"name": "OD.RT",
+"type": "enum",
+"options": [
+"pre",
+"post"
+],
+"default": 0
+},
+{
+"key": "ftype",
+"name": "FLTR",
+"type": "enum",
+"options": [
+"Multimode",
+"Lowpass4",
+"EQ",
+"Comb-",
+"Legacy (approx.)",
+"Comb+",
+"Notch"
+],
+"default": 0
+},
+{
+"key": "tbl",
+"name": "TABLE",
+"type": "enum",
+"options": [
+"harm",
+"prim"
+],
+"default": 0
+},
+{
+"key": "vsens",
+"name": "VEL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 64
+},
+{
+"key": "level",
+"name": "VOL",
+"type": "int",
+"min": 0,
+"max": 127,
+"default": 110
+},
+{
+"key": "lfopoly",
+"name": "LFO.V",
+"type": "enum",
+"options": [
+"POLY",
+"MONO"
+],
+"default": 0
+},
+{
+"key": "lfosync",
+"name": "LFO.T",
+"type": "enum",
+"options": [
+"TEMPO",
+"120"
+],
+"default": 0
+},
+{
+"key": "oct",
+"name": "OCT",
+"type": "int",
+"min": -48,
+"max": 48,
+"default": 0
+}
+],
+"dest": [
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "L3.SPD",
+"id": 3,
+"key": "l3spd"
+},
+{
+"lab": "L3.MULT",
+"id": 7,
+"key": "l3mult"
+},
+{
+"lab": "L3.FADE",
+"id": 11,
+"key": "l3fade"
+},
+{
+"lab": "L3.WAVE",
+"id": 19,
+"key": "l3wave"
+},
+{
+"lab": "L3.SPH",
+"id": 23,
+"key": "l3sph"
+},
+{
+"lab": "L3.MODE",
+"id": 27,
+"key": "l3mode"
+},
+{
+"lab": "L3.DEP",
+"id": 31,
+"key": "l3dep"
+},
+{
+"lab": "SW TUNE",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "SW SWRM",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "SW DET",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "SW MIX",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "SW M.OCT",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "SW MAIN",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "SW ANIM",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "SW N.MOD",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "SW PD",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "SW TUNE",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "SW SWRM",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "SW DET",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "SW MIX",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "SW M.OCT",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "SW MAIN",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "SW ANIM",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "SW N.MOD",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "SW PD",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "SW TUNE",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "SW SWRM",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "SW DET",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "SW MIX",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "SW M.OCT",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "SW MAIN",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "SW ANIM",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "SW N.MOD",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "SW PD",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+],
+[
+{
+"lab": "None",
+"id": 0
+},
+{
+"lab": "L1.SPD",
+"id": 1,
+"key": "l1spd"
+},
+{
+"lab": "L1.MULT",
+"id": 5,
+"key": "l1mult"
+},
+{
+"lab": "L1.FADE",
+"id": 9,
+"key": "l1fade"
+},
+{
+"lab": "L1.WAVE",
+"id": 17,
+"key": "l1wave"
+},
+{
+"lab": "L1.SPH",
+"id": 21,
+"key": "l1sph"
+},
+{
+"lab": "L1.MODE",
+"id": 25,
+"key": "l1mode"
+},
+{
+"lab": "L1.DEP",
+"id": 29,
+"key": "l1dep"
+},
+{
+"lab": "L2.SPD",
+"id": 2,
+"key": "l2spd"
+},
+{
+"lab": "L2.MULT",
+"id": 6,
+"key": "l2mult"
+},
+{
+"lab": "L2.FADE",
+"id": 10,
+"key": "l2fade"
+},
+{
+"lab": "L2.WAVE",
+"id": 18,
+"key": "l2wave"
+},
+{
+"lab": "L2.SPH",
+"id": 22,
+"key": "l2sph"
+},
+{
+"lab": "L2.MODE",
+"id": 26,
+"key": "l2mode"
+},
+{
+"lab": "L2.DEP",
+"id": 30,
+"key": "l2dep"
+},
+{
+"lab": "SW TUNE",
+"id": 33,
+"syn": 1
+},
+{
+"lab": "SW SWRM",
+"id": 36,
+"syn": 1
+},
+{
+"lab": "SW DET",
+"id": 34,
+"syn": 1
+},
+{
+"lab": "SW MIX",
+"id": 37,
+"syn": 1
+},
+{
+"lab": "SW M.OCT",
+"id": 38,
+"syn": 1
+},
+{
+"lab": "SW MAIN",
+"id": 35,
+"syn": 1
+},
+{
+"lab": "SW ANIM",
+"id": 39,
+"syn": 1
+},
+{
+"lab": "SW N.MOD",
+"id": 40,
+"syn": 1
+},
+{
+"lab": "SW PD",
+"id": 41,
+"syn": 1
+},
+{
+"lab": "F.ATK",
+"id": 78,
+"key": "atk"
+},
+{
+"lab": "F.DEC",
+"id": 79,
+"key": "dec_f"
+},
+{
+"lab": "F.SUS",
+"id": 80,
+"key": "sus_f"
+},
+{
+"lab": "F.REL",
+"id": 81,
+"key": "rel_f"
+},
+{
+"lab": "FREQ",
+"id": 74,
+"key": "freq"
+},
+{
+"lab": "RESO",
+"id": 75,
+"key": "reso"
+},
+{
+"lab": "TYPE",
+"id": 73,
+"key": "type"
+},
+{
+"lab": "F.ENV",
+"id": 76,
+"key": "env"
+},
+{
+"lab": "F.DEL",
+"id": 77,
+"key": "del_f"
+},
+{
+"lab": "KEY.T",
+"id": 82,
+"key": "keyt"
+},
+{
+"lab": "F.BASE",
+"id": 83,
+"key": "base"
+},
+{
+"lab": "F.WDTH",
+"id": 84,
+"key": "wdth"
+},
+{
+"lab": "F.RSET",
+"id": 85,
+"key": "rset_f"
+},
+{
+"lab": "A.ATK",
+"id": 87,
+"key": "aatk"
+},
+{
+"lab": "A.HOLD",
+"id": 88,
+"key": "ahold"
+},
+{
+"lab": "A.DEC",
+"id": 89,
+"key": "adec"
+},
+{
+"lab": "A.SUS",
+"id": 90,
+"key": "asus"
+},
+{
+"lab": "A.REL",
+"id": 91,
+"key": "arel"
+},
+{
+"lab": "A.PAN",
+"id": 95,
+"key": null
+},
+{
+"lab": "A.VOL",
+"id": 96,
+"key": "#vol"
+},
+{
+"lab": "DEL",
+"id": 93,
+"key": null
+},
+{
+"lab": "REV",
+"id": 94,
+"key": null
+},
+{
+"lab": "CHR",
+"id": 92,
+"key": null
+},
+{
+"lab": "BR",
+"id": 101,
+"key": "br"
+},
+{
+"lab": "SRR",
+"id": 102,
+"key": "srr"
+},
+{
+"lab": "SR.RT",
+"id": 103,
+"key": "srrt"
+},
+{
+"lab": "OVER",
+"id": 104,
+"key": "over"
+}
+]
+]
+},
+"TONE_PAGES": {
+"t1": [
+"FM TONE 1",
+[
+[
+"ALGO",
+94,
+1
+],
+[
+"RATIO C",
+96,
+"rc"
+],
+[
+"RATIO A",
+98,
+"ra"
+],
+[
+"RATIO B",
+100,
+"rb"
+],
+[
+"HARM",
+102
+],
+[
+"DTUN",
+104
+],
+[
+"FDBK",
+106
+],
+[
+"MIX",
+108
+]
+]
+],
+"t2": [
+"FM TONE 2",
+[
+[
+"A ATK",
+114
+],
+[
+"A DEC",
+116
+],
+[
+"A END",
+118
+],
+[
+"A LEV",
+120
+],
+[
+"B ATK",
+122
+],
+[
+"B DEC",
+124
+],
+[
+"B END",
+126
+],
+[
+"B LEV",
+128
+]
+]
+],
+"t3": [
+"FM TONE 3",
+[
+[
+"ADEL",
+130
+],
+[
+"ATRG",
+132
+],
+[
+"ARST",
+134
+],
+[
+"PHRT",
+110
+],
+[
+"BDEL",
+136
+],
+[
+"BTRG",
+138
+],
+[
+"BRST",
+140
+]
+]
+],
+"t4": [
+"FM TONE 4",
+[
+[
+"COFF",
+160,
+"oC"
+],
+[
+"AOFF",
+162,
+"oA"
+],
+[
+"B1OF",
+164,
+"oB1"
+],
+[
+"B2OF",
+166,
+"oB2"
+],
+[
+"KSA",
+168
+],
+[
+"KSB1",
+170
+],
+[
+"KSB2",
+172
+]
+]
+]
+},
+"WAVE_PAGES": {
+"w1": [
+"WAVETONE 1",
+[
+[
+"TUN1",
+33,
+"tun"
+],
+[
+"WAV1",
+34,
+"i120"
+],
+[
+"PD1",
+37,
+"pct"
+],
+[
+"LEV1",
+38,
+"i127"
+],
+[
+"TUN2",
+39,
+"tun"
+],
+[
+"WAV2",
+40,
+"i120"
+],
+[
+"PD2",
+43,
+"pct"
+],
+[
+"LEV2",
+44,
+"i127"
+]
+]
+],
+"w2": [
+"WAVETONE 2",
+[
+[
+"OFS1",
+36,
+"ofs"
+],
+[
+"TBL1",
+35,
+"tbl"
+],
+[
+"MOD",
+45,
+"mod"
+],
+[
+"RSET",
+47,
+"rset"
+],
+[
+"OFS2",
+42,
+"ofs"
+],
+[
+"TBL2",
+41,
+"tbl"
+],
+[
+"DRIF",
+46,
+"i127"
+]
+]
+],
+"w3": [
+"WAVETONE 3",
+[
+[
+"ATK",
+48,
+"i127"
+],
+[
+"HOLD",
+49,
+"hold"
+],
+[
+"DEC",
+50,
+"i127"
+],
+[
+"NLEV",
+51,
+"i127"
+],
+[
+"BASE",
+52,
+"i127"
+],
+[
+"WDTH",
+53,
+"i127"
+],
+[
+"TYPE",
+54,
+"ntype"
+],
+[
+"CHAR",
+55,
+"i127"
+]
+]
+]
+},
+"SWARM_PAGES": {
+"s1": [
+"SWARMER 1",
+[
+[
+"TUNE",
+33,
+"tun"
+],
+[
+"SWRM",
+36,
+"i120i"
+],
+[
+"DET",
+34,
+"i127i"
+],
+[
+"MIX",
+37,
+"i127i"
+],
+[
+"M.OCT",
+38,
+"moct"
+],
+[
+"MAIN",
+35,
+"i120i"
+],
+[
+"ANIM",
+39,
+"i127i"
+],
+[
+"N.MOD",
+40,
+"i127i"
+]
+]
+]
+},
+"WSPEC": {
+"tun": {
+"max": 32767,
+"c": 16384,
+"sc": 256,
+"dec": 2
+},
+"i120": {
+"max": 30720,
+"sc": 256,
+"dec": 1
+},
+"pct": {
+"max": 25600,
+"sc": 256,
+"dec": 0,
+"u": "%"
+},
+"i127": {
+"max": 32767,
+"sc": 256,
+"dec": 1
+},
+"ofs": {
+"max": 25600,
+"c": 12800,
+"sc": 1280,
+"dec": 2,
+"rnd": 1
+},
+"hold": {
+"max": 32512,
+"sc": 256,
+"dec": 0,
+"note": 1
+},
+"i120i": {
+"max": 30720,
+"sc": 256,
+"dec": 0
+},
+"i127i": {
+"max": 32767,
+"sc": 256,
+"dec": 0
+}
+},
+"WENUM": {
+"tbl": [
+"Prim.",
+"Harm."
+],
+"mod": [
+"Off",
+"Ring Mod",
+"Ring Mod Fixed",
+"Hard Sync"
+],
+"rset": [
+"Off",
+"On",
+"Random"
+],
+"ntype": [
+"Grain",
+"Tuned",
+"S&H"
+],
+"moct": [
+"-2",
+"-1",
+"0"
+]
+},
+"INIT": {
+"tune": 64,
+"stim": 0,
+"sdep": 0,
+"algo": 0,
+"opc": 0,
+"opab": 0,
+"fdbk": 0,
+"fold": 0,
+"rata": 12,
+"deca": 64,
+"enda": 0,
+"moda": 0,
+"ratb": 12,
+"decb": 64,
+"endb": 0,
+"modb": 0,
+"hold": 0,
+"dec": 127,
+"phc": 0,
+"lev": 100,
+"nrst": 0,
+"nrm": 0,
+"nhld": 0,
+"ndec": 64,
+"nbase": 0,
+"nwdth": 127,
+"gran": 0,
+"nlev": 0,
+"atk": 0,
+"dec_f": 64,
+"sus_f": 127,
+"rel_f": 64,
+"freq": 127,
+"reso": 0,
+"type": 0,
+"env": 64,
+"del_f": 0,
+"keyt": 0,
+"base": 0,
+"wdth": 127,
+"bwrt": 0,
+"rset_f": 0,
+"aatk": 0,
+"adec": 127,
+"asus": 127,
+"arel": 40,
+"arset": 0,
+"amode": 1,
+"ahold": 127,
+"br": 0,
+"over": 0,
+"srr": 0,
+"srrt": 0,
+"odrt": 0,
+"ftype": 0,
+"tbl": 0,
+"vsens": 64,
+"level": 110,
+"lfopoly": 0,
+"lfosync": 0,
+"oct": 0
+},
+"DKEYS": [
+[
+null,
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb",
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm",
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev",
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env",
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f",
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"br",
+"over",
+"odrt",
+"srr",
+"srrt"
+],
+[
+null,
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb",
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm",
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev",
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env",
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f",
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"br",
+"over",
+"odrt",
+"srr",
+"srrt",
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep"
+],
+[
+null,
+"tune",
+"stim",
+"sdep",
+"algo",
+"opc",
+"opab",
+"fdbk",
+"fold",
+"rata",
+"deca",
+"enda",
+"moda",
+"ratb",
+"decb",
+"endb",
+"modb",
+"hold",
+"dec",
+"phc",
+"lev",
+"nrst",
+"nrm",
+"nhld",
+"ndec",
+"nbase",
+"nwdth",
+"gran",
+"nlev",
+"atk",
+"dec_f",
+"sus_f",
+"rel_f",
+"freq",
+"reso",
+"type",
+"env",
+"del_f",
+"keyt",
+"base",
+"wdth",
+"bwrt",
+"rset_f",
+"aatk",
+"adec",
+"asus",
+"arel",
+"arset",
+"amode",
+"ahold",
+"br",
+"over",
+"odrt",
+"srr",
+"srrt",
+"l1spd",
+"l1mult",
+"l1fade",
+"l1dest",
+"l1wave",
+"l1sph",
+"l1mode",
+"l1dep",
+"l2spd",
+"l2mult",
+"l2fade",
+"l2dest",
+"l2wave",
+"l2sph",
+"l2mode",
+"l2dep"
+]
+],
+"TONE_DEST": [
+[
+33,
+"ALGO"
+],
+[
+34,
+"RATIO C"
+],
+[
+35,
+"RATIO A"
+],
+[
+36,
+"RATIO B"
+],
+[
+37,
+"HARM"
+],
+[
+38,
+"DTUN"
+],
+[
+39,
+"FDBK"
+],
+[
+40,
+"MIX"
+],
+[
+43,
+"A ATK"
+],
+[
+44,
+"A DEC"
+],
+[
+45,
+"A END"
+],
+[
+46,
+"A LEV"
+],
+[
+47,
+"B ATK"
+],
+[
+48,
+"B DEC"
+],
+[
+49,
+"B END"
+],
+[
+50,
+"B LEV"
+],
+[
+51,
+"ADEL"
+],
+[
+52,
+"ATRG"
+],
+[
+53,
+"ARST"
+],
+[
+41,
+"PHRT"
+],
+[
+54,
+"BDEL"
+],
+[
+55,
+"BTRG"
+],
+[
+56,
+"BRST"
+],
+[
+66,
+"COFF"
+],
+[
+67,
+"AOFF"
+],
+[
+68,
+"B1OF"
+],
+[
+69,
+"B2OF"
+],
+[
+70,
+"KSA"
+],
+[
+71,
+"KSB1"
+],
+[
+72,
+"KSB2"
+],
+[
+42,
+"P42"
+],
+[
+57,
+"P57"
+],
+[
+58,
+"PITCH ALL"
+],
+[
+59,
+"PITCH A+B2"
+],
+[
+60,
+"RATIO ALL"
+],
+[
+61,
+"AB LEV"
+],
+[
+62,
+"AB ATK"
+],
+[
+63,
+"AB DEC"
+],
+[
+64,
+"AB END"
+],
+[
+65,
+"AB DEL"
+]
+],
+"WAVE_DEST": [
+[
+33,
+"TUN1"
+],
+[
+34,
+"WAV1"
+],
+[
+37,
+"PD1"
+],
+[
+38,
+"LEV1"
+],
+[
+39,
+"TUN2"
+],
+[
+40,
+"WAV2"
+],
+[
+43,
+"PD2"
+],
+[
+44,
+"LEV2"
+],
+[
+36,
+"OFS1"
+],
+[
+35,
+"TBL1"
+],
+[
+45,
+"MOD"
+],
+[
+47,
+"RSET"
+],
+[
+42,
+"OFS2"
+],
+[
+41,
+"TBL2"
+],
+[
+46,
+"DRIF"
+],
+[
+48,
+"ATK"
+],
+[
+49,
+"HOLD"
+],
+[
+50,
+"DEC"
+],
+[
+51,
+"NLEV"
+],
+[
+52,
+"BASE"
+],
+[
+53,
+"WDTH"
+],
+[
+54,
+"TYPE"
+],
+[
+55,
+"CHAR"
+],
+[
+56,
+"MAST"
+],
+[
+57,
+"FINE"
+]
+],
+"SWARM_DEST": [
+[
+33,
+"TUNE"
+],
+[
+36,
+"SWRM"
+],
+[
+34,
+"DET"
+],
+[
+37,
+"MIX"
+],
+[
+38,
+"M.OCT"
+],
+[
+35,
+"MAIN"
+],
+[
+39,
+"ANIM"
+],
+[
+40,
+"N.MOD"
+],
+[
+41,
+"PD"
+]
+],
+"DEF": {
+"tone": [
+190,
+239,
+186,
+206,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+70,
+77,
+32,
+84,
+79,
+78,
+69,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+112,
+0,
+112,
+0,
+112,
+0,
+0,
+0,
+1,
+0,
+3,
+0,
+3,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+3,
+0,
+0,
+120,
+63,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+32,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+32,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+8,
+0,
+127,
+0,
+32,
+0,
+96,
+0,
+24,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+110,
+0,
+1,
+0,
+1,
+0,
+63,
+0,
+39,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+100,
+0,
+0,
+0,
+0,
+0,
+13,
+0,
+14,
+15,
+255,
+255,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+186,
+206,
+240,
+12
+],
+"wave": [
+190,
+239,
+186,
+206,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+87,
+65,
+86,
+69,
+84,
+79,
+78,
+69,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+112,
+0,
+112,
+0,
+112,
+0,
+0,
+0,
+1,
+0,
+3,
+0,
+3,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+50,
+0,
+50,
+0,
+100,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+50,
+0,
+50,
+0,
+100,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+127,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+8,
+0,
+127,
+0,
+32,
+0,
+96,
+0,
+24,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+110,
+0,
+1,
+0,
+1,
+0,
+63,
+0,
+39,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+4,
+0,
+0,
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+100,
+0,
+0,
+0,
+0,
+0,
+13,
+0,
+14,
+15,
+255,
+255,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+186,
+206,
+240,
+12
+],
+"swarm": [
+190,
+239,
+186,
+206,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+83,
+87,
+65,
+82,
+77,
+69,
+82,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+112,
+0,
+112,
+0,
+112,
+0,
+0,
+0,
+1,
+0,
+3,
+0,
+3,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+64,
+0,
+70,
+0,
+80,
+0,
+80,
+0,
+127,
+0,
+2,
+0,
+15,
+0,
+20,
+0,
+50,
+0,
+0,
+0,
+0,
+0,
+32,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+32,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+64,
+0,
+0,
+0,
+0,
+0,
+127,
+0,
+0,
+0,
+0,
+0,
+8,
+0,
+127,
+0,
+32,
+0,
+96,
+0,
+24,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+64,
+0,
+110,
+0,
+1,
+0,
+1,
+0,
+63,
+0,
+39,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+4,
+0,
+0,
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+100,
+0,
+0,
+0,
+0,
+0,
+13,
+0,
+14,
+15,
+255,
+255,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+186,
+206,
+240,
+12
+],
+"drum": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+110,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+},
+"V": {
+"tune": 64,
+"stim": 12,
+"sdep": 30,
+"algo": 2,
+"opc": 0,
+"opab": 20,
+"fdbk": 20,
+"fold": 30,
+"rata": 12,
+"deca": 30,
+"enda": 10,
+"moda": 40,
+"ratb": 24,
+"decb": 25,
+"endb": 0,
+"modb": 30,
+"hold": 0,
+"dec": 45,
+"phc": 0,
+"lev": 100,
+"nrst": 0,
+"nrm": 0,
+"nhld": 0,
+"ndec": 52,
+"nbase": 70,
+"nwdth": 90,
+"gran": 0,
+"nlev": 100,
+"atk": 0,
+"dec_f": 64,
+"sus_f": 127,
+"rel_f": 64,
+"freq": 127,
+"reso": 0,
+"type": 0,
+"env": 64,
+"del_f": 0,
+"keyt": 0,
+"base": 0,
+"wdth": 127,
+"bwrt": 0,
+"rset_f": 1,
+"aatk": 0,
+"adec": 127,
+"asus": 127,
+"arel": 40,
+"arset": 0,
+"amode": 1,
+"ahold": 127,
+"l1spd": 0,
+"l1mult": 3,
+"l1fade": 0,
+"l1dest": 0,
+"l1wave": 0,
+"l1sph": 0,
+"l1mode": 0,
+"l1dep": 0,
+"l2spd": 0,
+"l2mult": 3,
+"l2fade": 0,
+"l2dest": 0,
+"l2wave": 0,
+"l2sph": 0,
+"l2mode": 0,
+"l2dep": 0,
+"l3spd": 0,
+"l3mult": 3,
+"l3fade": 0,
+"l3dest": 0,
+"l3wave": 0,
+"l3sph": 0,
+"l3mode": 0,
+"l3dep": 0,
+"br": 0,
+"over": 0,
+"srr": 0,
+"srrt": 0,
+"odrt": 0,
+"ftype": 0,
+"tbl": 0,
+"vsens": 64,
+"level": 110,
+"lfopoly": 0,
+"lfosync": 0,
+"oct": 0
+}
+}

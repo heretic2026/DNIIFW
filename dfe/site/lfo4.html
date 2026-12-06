@@ -1,0 +1,204 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Fourth LFO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<meta name="description" content="Add a fourth LFO page under [MOD] on the Digitone II.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tool.css">
+<style>
+  .params {
+    display: grid; gap: .5rem; margin-top: .6rem;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  }
+  .param {
+    background: var(--panel); border: 1px solid var(--accent);
+    border-radius: 8px; padding: .5rem .7rem; font-family: var(--mono);
+    font-size: .86rem; color: var(--accent); text-align: center;
+  }
+  .integrity { margin-top: .8rem; font-weight: 500; }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow"><a href="index.html">Digitone II Mods</a> / a fourth lfo</p>
+  <h1><span class="glyph" data-glyph="lfo4" aria-hidden="true"></span>A Fourth LFO</h1>
+  <p class="lede">
+    The Digitone&nbsp;II has three LFOs per track and an empty fourth page under
+    <code>[MOD]</code>. This fills it with a fourth LFO that behaves like the other
+    three. Select your firmware file. Then download a signed image.
+  </p>
+</header>
+
+<div class="note">
+  <p><strong>Make sure that you can go back to stock before you flash a modified file.</strong>
+  The Early Start-up Menu flashes the stock firmware over MIDI. Do this one time with the stock
+  file, <em>before</em> you flash a modified file. Back up your +Drive. No tool here can recover it.</p>
+  <p><strong>Go to 1.11 from 1.10E.</strong> If your unit has OS 1.10D, install the stock OS 1.10E
+  first. Then install OS 1.11, stock or modified. Do not go from 1.10D directly to 1.11.</p>
+</div>
+
+<div class="note">
+  <p><strong>Apply LFO4 last.</strong> LFO4 copies the parameter table of the instrument to a
+  new place with room for ten more records. From then on, the firmware reads the copy. A mod that
+  edits that table must be in the image <em>before</em> LFO4 makes the copy. If not, the edit
+  goes into a table that nothing reads.</p>
+  <p><strong>Combines with</strong> <a href="fx.html">FX Modulation</a>,
+  <a href="destinations.html">Modulation Destinations</a>, the
+  <a href="arp.html">MIDI Arpeggiator</a> and Arpeggiator p-locks (command line). Build those
+  first. Then load their download here. LFO4 also combines with <a href="lfo.html">LFO Waves</a>,
+  which must also come first, and with the <a href="boot.html">Boot Screen</a>, in either order.
+  All of them share one start-up loader and one appended area. This page adds LFO4 to the data
+  that the area already holds.</p>
+</div>
+
+<section class="changes">
+  <h2>Version and changes</h2>
+  <p>This mod is at <strong><!-- dnfw:version lfo4 -->v1.0.7<!-- /dnfw:version --></strong>.
+  What changed in each version, newest first.</p>
+<!-- dnfw:changes lfo4 -->
+<dl class="changes">
+  <dt><span class="version">v1.0.7</span> <time datetime="2026-11-14">2026-11-14</time></dt>
+  <dd><ul><li>On a busy pattern at a fast tempo, a short sound on one track could stop sounding while other tracks played. 1.0.5 added a check that held back a late update to the sound engine, and that check caused it. 1.0.7 removes the check.</li></ul></dd>
+  <dt><span class="version">v1.0.6</span> <time datetime="2026-11-09">2026-11-09</time></dt>
+  <dd><ul><li>A sound with LFO4 settings that are out of range now loads without an LFO4. Before, LFO4 used such settings as they were. A sound saved by another firmware, or a damaged project, can hold such settings.</li><li>When you open the LFO4 page and a track has such a sound, a box names the track: &quot;T3: LFO4 AREA HOLDS DATA LFO4 DIDN&#x27;T WRITE :)&quot;. Press YES or NO to close it. The box shows until you save the project and load it again.</li></ul></dd>
+  <dt><span class="version">v1.0.5</span> <time datetime="2026-11-08">2026-11-08</time></dt>
+  <dd><ul><li>A busy pattern with LFO4 could drop a beat, and a note could then keep sounding after STOP. LFO4 now uses much less processor time during playback, and a beat is no longer dropped.</li><li>LFO4 now runs on a voice only while the voice can be heard: until its AMP envelope has ended. A voice with REL or DEC at INF keeps LFO4. An LFO4 aimed at an FX parameter always runs.</li><li>LFO4 keeps its phase while a voice is silent, so a note without an LFO trig carries on from where the LFO would be.</li></ul></dd>
+  <dt><span class="version">v1.0.4</span> <time datetime="2026-10-28">2026-10-28</time></dt>
+  <dd><ul><li>A parameter the firmware does not know now gets stock&#x27;s fallback settings again. Two more places in the firmware now read LFO4&#x27;s settings from its own records. LFO4 operates as before.</li></ul></dd>
+  <dt><span class="version">v1.0.3</span> <time datetime="2026-10-27">2026-10-27</time></dt>
+  <dd><ul><li>With the COMB+ filter, the FILTER page now shows the correct LPF value. Before, it showed 1 after you changed LPF, while the sound used the value you set.</li><li>On a MIDI track, an LFO now modulates the CC values with that track&#x27;s own LFOs. Before, a MIDI track after track 1 could take its LFO values from another track.</li></ul></dd>
+  <dt><span class="version">v1.0.2</span> <time datetime="2026-10-15">2026-10-15</time></dt>
+  <dd><ul><li>You can now combine this mod with Waverider, in either order. LFO4 operates as before.</li></ul></dd>
+  <dt><span class="version">v1.0.1</span> <time datetime="2026-10-11">2026-10-11</time></dt>
+  <dd><ul><li>Projects you save or load with LFO4 no longer have LFO data written into them.</li></ul></dd>
+  <dt><span class="version">v1.0.0</span> <time datetime="2026-10-11">2026-10-11</time></dt>
+  <dd><ul><li>First numbered version.</li><li>Unavailable for now: song data can be damaged in projects used with it.</li></ul></dd>
+</dl>
+<!-- /dnfw:changes -->
+</section>
+
+<section class="combines">
+  <h2>Combines with</h2>
+  <p>The table below is the row of this mod in the
+  <a href="index.html#compatibility">compatibility table</a>. <code>dnfw mods matrix</code> generates it.</p>
+  <p>&#10003;: you can combine the two mods in either order. &#10003;*: you can combine them in one order
+  only. &#10007;: you cannot combine them. To see the reason, put the pointer on a cell.</p>
+  <p>One combination with this mod passed on an instrument: lfowaves, bootscreen and lfo4
+  (2026-09-30).</p>
+<!-- dnfw:matrix-row lfo4 -->
+<div class="scroll">
+<table class="matrix">
+  <thead><tr><th></th><th scope="col"><code>arpmodes</code></th><th scope="col"><code>arpplocks</code></th><th scope="col"><code>arpscale</code></th><th scope="col"><code>bootscreen</code></th><th scope="col"><code>degreetranspose</code></th><th scope="col"><code>directjump</code></th><th scope="col"><code>fxmod</code></th><th scope="col"><code>layermidi</code></th><th scope="col"><code>lfo4</code></th><th scope="col"><code>lfolength</code></th><th scope="col"><code>lfowaves</code></th><th scope="col"><code>midiarp</code></th><th scope="col"><code>moddest</code></th><th scope="col"><code>reloadconfirm</code></th><th scope="col"><code>sendloop</code></th><th scope="col"><code>songguard</code></th><th scope="col"><code>transients</code></th><th scope="col"><code>usbprobe</code></th><th scope="col"><code>waverider</code></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A fourth LFO <code>lfo4</code></th><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-order" title="fxmod must be applied first">&#10003;*</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-self">&mdash;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-order" title="lfowaves must be applied first">&#10003;*</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-order" title="moddest must be applied first">&#10003;*</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td><td class="mx-yes" title="disjoint bytes; applies in either order">&#10003;</td></tr>
+  </tbody>
+</table>
+</div>
+<!-- /dnfw:matrix-row -->
+  <p><!-- dnfw:combines lfo4 -->This mod combines with Arpeggiator SHUF and RAND, Arpeggiator p-locks, Arp offsets in scale, Boot screen, Degree transpose, Direct jump, Layering onto MIDI tracks, LFO ONE/HALF fix, Arpeggiator on MIDI tracks, Reload confirm, Send loop, Song guard, FM drum transients, USB SysEx probe (diagnostic) and Waverider, a sixth machine. This mod combines in one order only with LFO modulation of the FX (fxmod must be applied first), New LFO waveforms (lfowaves must be applied first) and More modulation destinations (moddest must be applied first). See the compatibility table<!-- /dnfw:combines -->.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="step-num">1</span><h2>Your firmware</h2></div>
+  <p>Use a Digitone&nbsp;II OS 1.11 <code>.syx</code> file from Elektron. You can also use an image
+  that FX Modulation, Modulation Destinations or the MIDI Arpeggiator built.</p>
+
+  <div class="drop" id="drop">
+    <p><label class="filebtn" for="syx">Choose a .syx file</label>
+      <input type="file" id="syx" accept=".syx,.SYX" hidden></p>
+    <p class="hint">or drag it here</p>
+  </div>
+
+  <div id="loaded" class="hidden">
+    <dl class="facts" id="facts"></dl>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section class="step hidden" id="step2">
+  <div class="step-head"><span class="step-num">2</span><h2>What it adds</h2></div>
+  <p>
+    A fourth page under <code>[MOD]</code>, with the controls of LFO1-3. Before it writes, the
+    page checks that each address this mod changes holds its stock bytes. If an image is different
+    anywhere, the page refuses it. It does not write the change in a place that only looks correct.
+  </p>
+  <div class="params" id="params"></div>
+
+  <dl class="facts">
+    <dt>Where</dt><dd>On a synth track: <code>[MOD]</code>, the fourth page. Its <code>DEST</code> browser works like LFO1-3's</dd>
+    <dt>Plays</dt><dd>Modulates on every voice, so polyphonic tracks and tracks that move between voices are modulated too</dd>
+    <dt>Keeps</dt><dd>Its settings are stored with the sound by SAVE PROJECT, and survive a power-cycle even without a save, like any stock parameter</dd>
+    <dt>Not included</dt><dd>MIDI: LFO4 has no NRPN numbers, so it cannot be set or recorded over MIDI.
+      P-locks: you can't lock an LFO4 parameter to a trig yet. When you try, the firmware shows
+      <q>Lock mem full!</q>. P-locks are planned for 1.1.0 (<a href="https://github.com/angellinares/dn2_firmware_explore/issues/350">issue #350</a>).</dd>
+    <dt>Writes</dt><dd id="writes">&mdash;</dd>
+  </dl>
+
+  <div class="note">
+    <p><strong>Confirmed on a Digitone&nbsp;II.</strong> The page opens with the stock LFO
+    controls, and its <code>DEST</code> browser works. LFO4 modulates on every voice. An explicit
+    SAVE PROJECT keeps its settings, and the settings stay after a power-cycle without a save.
+    This page applies exactly the bytes of that build. A byte-for-byte check runs when we package
+    the page.</p>
+    <p><strong>None of Elektron's data ships with it.</strong> The copied parameter table has the
+    320 stock records and the ten records of LFO4, which are the LFO3 records with five fields
+    changed. The page builds this table from <em>your</em> file when you push Build.</p>
+  </div>
+</section>
+
+<section class="step hidden" id="step3">
+  <div class="step-head"><span class="step-num">3</span><h2>Build it</h2></div>
+  <p>
+    The image is rebuilt, re-signed with the key derived from your own file, and
+    every integrity field is checked again. Nothing downloads unless all of them pass.
+  </p>
+  <div class="verdict" id="buildVerdict"></div>
+  <p class="integrity hidden" id="integrity"></p>
+</section>
+
+<div class="bar hidden" id="bar">
+  <button class="primary" id="buildBtn">Build firmware</button>
+  <button id="resetBtn">Start over</button>
+  <span class="status" id="status"></span>
+</div>
+
+<h2>Combining with other mods</h2>
+<p>
+  Each page applies one mod. To combine them, build on the other page first, then load
+  its download here: <strong>this one goes last</strong>. It writes 204 places in
+  section&nbsp;3 and appends 23.7&nbsp;KB to it.
+</p>
+<ul>
+  <li><strong><a href="fx.html">FX Modulation</a></strong>: combines, applied first. LFO4 carries its ten Chorus record masks into the copy of the table. In the emulator, every LFO page, LFO4 included, lists the 24 FX destinations. Nobody has aimed LFO4 at one yet. The FX page refuses an image that this page built.</li>
+  <li><strong><a href="destinations.html">Modulation Destinations</a></strong>: combines, applied first. Its thirteen opened destinations are carried into the copy. That page refuses an image this page has built.</li>
+  <li><strong><a href="arp.html">MIDI Arpeggiator</a></strong>: combines, in either order. No shared bytes.</li>
+  <li><strong>Arpeggiator p-locks</strong>: combines, from the command line only: <code>dnfw mods apply firmware.syx --mod arpplocks --mod lfo4</code>.</li>
+  <li><strong><a href="transients.html">Transient Swapper</a></strong>: combines. It only writes the DSP image.</li>
+  <li><strong><a href="lfo.html">LFO Waves</a></strong>: combines. Build LFO Waves first. Then load its download here. LFO Waves edits three records of the parameter table, and LFO4 copies that table. So the order matters, and the LFO Waves page refuses an image this page has built.</li>
+  <li><strong><a href="boot.html">Boot Screen</a></strong>: combines, in either order. Both add to the one appended area.</li>
+  <li><strong><a href="waverider.html">Waverider</a></strong>: combines, in either order. The platform writes the bounds both mods widen: the parameter count for LFO4, the machine count for Waverider.</li>
+</ul>
+<div class="note">
+  <p><strong>What "combines" means here.</strong> A check makes sure that the bytes of the two
+  mods do not overlap. A test compares the output of this page with the output of the command line,
+  byte for byte, alone and after FX Modulation. LFO4 passed on hardware alone. It also passed on
+  2026-09-30 in one combination: LFO Waves, Boot Screen and LFO4.</p>
+</div>
+
+<footer>
+  <p>
+    Part of <a href="https://github.com/angellinares/dn2_firmware_explore">dn2_firmware_explore</a>,
+    AGPL-3.0-or-later. Not affiliated with or endorsed by Elektron.
+  </p>
+  <p>Site build <span data-site-build>web-local</span>. Quote it when you report a problem with a build.</p>
+  <script type="module" src="js/build.js"></script>
+</footer>
+
+</div>
+
+<script type="module" src="js/app/lfo4-page.js"></script>
+<script type="module" src="js/app/glyphs-page.js"></script>

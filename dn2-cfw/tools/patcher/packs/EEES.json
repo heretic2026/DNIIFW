@@ -1,0 +1,23 @@
+{
+ "title": "Spring",
+ "description": "Base 0.3 with the spring reverb; Elektron's compressor, chorus and delay.",
+ "tested_on_unit": "",
+ "effects": [
+  "spng"
+ ],
+ "base": [
+  "djvu",
+  "key",
+  "onehalf",
+  "arp",
+  "midiarp",
+  "intro",
+  "usb",
+  "overbridge"
+ ],
+ "dsp": {
+  "code_bytes": 18978,
+  "state_bytes": null,
+  "load_percent": null
+ }
+}

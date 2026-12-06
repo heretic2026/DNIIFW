@@ -1,0 +1,21 @@
+{
+ "title": "The base alone",
+ "description": "Base 0.3 with every effect Elektron's: compressor, chorus, delay and reverb as on Elektron's OS.",
+ "tested_on_unit": "4 Nov 2026",
+ "effects": [],
+ "base": [
+  "djvu",
+  "key",
+  "onehalf",
+  "arp",
+  "midiarp",
+  "intro",
+  "usb",
+  "overbridge"
+ ],
+ "dsp": {
+  "code_bytes": 0,
+  "state_bytes": null,
+  "load_percent": null
+ }
+}

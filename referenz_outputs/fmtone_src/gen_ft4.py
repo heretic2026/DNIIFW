@@ -1,0 +1,6 @@
+import sys,json; sys.path.insert(0,'/home/claude/w/port/lift'); sys.path.insert(0,'/home/claude/w/port'); sys.path.insert(0,'/home/claude/w/dn2-cfw/tools/sharcvm')
+import fullblock as FB, lift
+U=set(json.load(open('/tmp/U_ft5.json')))
+f=FB.FullDSP(); vm=f.vm
+fs=lift.generate(vm,0x1c54c7,U,path='/home/claude/w/port/lift/ft_lift4.c')
+print({hex(e):len(v[0]) for e,v in fs.items()})

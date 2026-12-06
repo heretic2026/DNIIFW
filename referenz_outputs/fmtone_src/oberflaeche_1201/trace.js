@@ -1,0 +1,14 @@
+const fs=require('fs');
+(async()=>{let log=[];const imp={env:new Proxy({logz:(i)=>log.push(i)},{get:(t,k)=>{if(k==='logz')return t.logz;const n=String(k).replace(/^js_/,'');return Math[n]||(()=>0)}})};
+ const X=(await WebAssembly.instantiate(fs.readFileSync('/tmp/dn2t_i.wasm'),imp)).instance.exports;X.init();
+ const put=(a,b)=>{const m=new Uint8Array(X.memory.buffer),p=X.iobuf();let o=0;for(const s of [a,b]){const u=new TextEncoder().encode(s);m.set(u,p+o);o+=u.length;m[p+o++]=0}};
+ const st=JSON.parse(fs.readFileSync('/tmp/init.json','utf8'));put('state',JSON.stringify({...st,freq:64}));X.set();
+ X.midi(0x90,60,100);for(let b=0;b<30;b++)X.render();X.midi(0x80,60,0);for(let b=0;b<3000;b++)X.render();
+ log=[];X.render();const idle=new Set(log);
+ log=[];X.midi(0x90,60,100);const afterMidi=log.slice();log=[];X.render();const first=log.slice();log=[];X.render();const second=new Set(log);
+ const where=JSON.parse(fs.readFileSync('/tmp/where.json','utf8'));
+ const uniq=[...new Set(first)].filter(i=>!second.has(i));
+ console.log('midi:',[...new Set(afterMidi)].map(i=>where[i]).join(' '));
+ console.log('nur im 1. Block nach Note-On:',uniq.map(i=>i+'='+where[i]+' x'+first.filter(j=>j===i).length).join(' '));
+ console.log('Reihenfolge 1. Block:',first.map(i=>i).join(','));
+})();

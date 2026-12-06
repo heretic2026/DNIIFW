@@ -1,0 +1,75 @@
+1c3999  UNIMPL 21p_undoc16 form 21p_undoc16
+1c399a  ADD r5,r12,r7 ; R8 = DM(I4,M6)
+1c399d  FMUL r6,r1,r8 ; R8 = DM(I1,M6)
+1c39a0  FMUL r3,r0,r8
+1c39a2  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r8,r5,r0 imm=1536
+1c39a5  FADD r6,r3,r6
+1c39a7  FADD r1,r11,r1
+1c39a9  TRUNC r6,r6,r0
+1c39ab  FADD r0,r10,r0
+1c39ad  ADD r6,r12,r6
+1c39af  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r6,r6,r0 imm=1536
+1c39b2  SHIFTIMM a=0 b=0 c=0 imm=0 ; LSHIFT r12,r6,r0 imm=4080
+1c39b5  M4 = R12
+1c39b7  SHIFTIMM a=0 b=0 c=0 imm=0 ; FEXT r3,r6,r0 imm=1024
+1c39ba  FLOAT r3,r3,r0
+1c39bb  FMUL r5,r3,r13
+1c39be  I0 = I2 + M4 (sc2)
+1c39c1  R3 = DM(I0,M5)
+1c39c4  R12 = DM(pre I0,M6)
+1c39c7  R12 = R8 ; FSUB r6,r12,r3
+1c39ca  FMUL r6,r5,r6
+1c39cd  FADD r6,r6,r3
+1c39d0  DM(I5,M6) = R6
+1c39d3  FNEG r5,r6,r0
+1c39d6  FMUL r5,r2,r5
+1c39d9  FADD r2,r9,r2 ; DM(I3,M6) = R5
+1c39dc  I4 = I12
+1c39de  I5 = I12
+1c39e0  I3 = I12
+1c39e2  I2 = I12
+1c39e4  I12 = DM(pre I6,M7)
+1c39e6  DM(pre I4,8) = R14
+1c39e8  DM(pre I5,28) = R15
+1c39ea  DM(pre I3,29) = R4
+1c39ec  DM(pre I2,2) = R8
+1c39ee  I0 = DM(pre I6,-6)
+1c39f0  I1 = DM(pre I6,-5)
+1c39f2  I2 = DM(pre I6,-4)
+1c39f4  I3 = DM(pre I6,-3)
+1c39f6  I5 = DM(pre I6,-2)
+1c39f8  R3 = DM(pre I6,-16)
+1c39fa  R5 = DM(pre I6,-15)
+1c39fc  R6 = DM(pre I6,-14)
+1c39fe  R7 = DM(pre I6,-13)
+1c3a00  R9 = DM(pre I6,-12)
+1c3a02  R10 = DM(pre I6,-11)
+1c3a04  R11 = DM(pre I6,-10)
+1c3a06  R13 = DM(pre I6,-9)
+1c3a08  R14 = DM(pre I6,-8)
+1c3a0a  JUMP ind(12,14) (DB)
+1c3a0c  R15 = DM(pre I6,-7)
+1c3a0e  RFRAME a=0 b=0 c=0 imm=0
+1c3a0f  I7 = I7 + -18 (sc3)
+1c3a12  R2 = I1
+1c3a14  I4 = R4
+1c3a16  DM(pre I6,-8) = R2
+1c3a18  R2 = I2
+1c3a1a  DM(pre I6,-7) = R2
+1c3a1c  R2 = I3
+1c3a1e  DM(pre I6,-6) = R2
+1c3a20  R2 = I5
+1c3a22  DM(pre I6,-14) = R9
+1c3a24  DM(pre I6,-13) = R10
+1c3a26  PASS r11,r12,r0 ; DM(pre I6,-12) = R11
+1c3a29  DM(pre I6,-5) = R2
+1c3a2b  DM(pre I6,-18) = R3
+1c3a2d  DM(pre I6,-17) = R5
+1c3a2f  DM(pre I6,-16) = R6
+1c3a31  DM(pre I6,-15) = R7
+1c3a33  DM(pre I6,-11) = R13
+1c3a35  DM(pre I6,-10) = R14
+1c3a37  DM(pre I6,-9) = R15
+1c3a39  I5 = R8
+1c3a3b  R2 = 0x4c7fffff (6.71089e+07)
+1c3a3e  FLOAT r8,r11,r0 ; R0 = DM(pre I4,5)
